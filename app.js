@@ -42,7 +42,7 @@ R.home=()=>{const prog=S.get('prog',{});
  `<div class="card lock"><div class="num" style="opacity:.6">${ar(s.n)}</div><div class="t"><b>سورة ${s.name}</b><small>التسجيل قادم قريبًا</small></div><small>قريبًا</small></div>`).join('')+`<div style="flex:1"></div><div style="text-align:center;font-size:10px;color:#888;margin:10px 16px">© جميع الحقوق محفوظة لمركز الحكمة وموقعه</div>`+nav('h')};
 R.surah=n=>{const s=SURAHS.find(x=>x.n==n);st.cur=s;
  app.innerHTML=head('سورة '+s.name,'اضغط على الآية لتحديدها • ▶ للاستماع',1)+
- `<div class="q" style="text-align:center;font-size:24px;margin:14px 14px 0;color:#1f7c50">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`+s.ayat.map((a,i)=>`<div class="ay ${st.sel.has(i)?'sel':''}"><button class="pl" onclick="playOne(${i})">▶</button><div class="q" onclick="tog(${i})">${a} ﴿${ar(i+1)}﴾</div></div>`).join('')+
+ ''+s.ayat.map((a,i)=>`<div class="ay ${st.sel.has(i)?'sel':''}"><button class="pl" onclick="playOne(${i})">▶</button><div class="q" onclick="tog(${i})">${a} ﴿${ar(i+1)}﴾</div></div>`).join('')+
  `<div style="flex:1"></div><div class="stick"><div class="note">${st.sel.size?`اخترتَ ${ar(st.sel.size)} آية`:'اختر آية أو أكثر للترديد'}</div><button class="btn" ${st.sel.size?'':'disabled style="opacity:.5"'} onclick="location.hash='#/setup'">رَدِّد الآيات المختارة</button></div>`+nav('h')};
 window.tog=i=>{st.sel.has(i)?st.sel.delete(i):st.sel.add(i);R.surah(st.cur.n)};
 R.setup=()=>{const idx=[...st.sel].sort((a,b)=>a-b);
