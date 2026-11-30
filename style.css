@@ -75,3 +75,9 @@ header.top+.ay,header.top+div{margin-top:14px}
 .praise img{width:230px;mix-blend-mode:normal;border-radius:36px;border:5px solid #fff;box-shadow:0 6px 0 #ead3d9;background:#f7f1e3}
 .praise .star{font-size:50px}
 .num,.card:nth-of-type(3n+2) .num,.card:nth-of-type(3n) .num{box-shadow:0 3px 0 rgba(0,0,0,.2)}
+
+.reppanel{margin:10px 14px;background:#fff;border-radius:22px;padding:12px 12px 4px;box-shadow:0 4px 0 #d9e6ef;border:3px solid var(--coral)}
+.reppanel .rh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.reppanel .ric{font-size:30px}.reppanel .rh b{font-size:20px;color:var(--coral)}.reppanel .rh small{color:#555;font-size:13px;width:100%}
+.reppanel .rr{display:flex;gap:10px;margin:10px 0 2px}.reppanel label{flex:1;font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.reppanel select{font-family:inherit;font-size:20px;font-weight:800;padding:10px;border-radius:14px;border:2px solid #cfe0ee;background:#F3FAFF}
+.reppanel .btn{margin:10px 0 8px;width:100%}
