@@ -96,7 +96,7 @@ R.setup=()=>{const idx=[...st.sel].sort((a,b)=>a-b);
  <div style="flex:1"></div><button class="btn" onclick="start()">ابدأ الترديد ▶</button>`+nav('h')};
 // ---- audio engine (placeholder timing until real recordings exist)
 let aud=null,timer=null;
-const AUDV=1;function audSrc(sn,i){return `a${sn}-${i+1}.mp3?r=${AUDV}`}
+const AUDV=1,AUDVS={};function audSrc(sn,i){return `a${sn}-${i+1}.mp3?r=${AUDVS[sn]||AUDV}`}
 function playAyah(sn,i,words){return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res()}};
  if(SURAHS.find(x=>x.n==sn).noaudio){timer=setTimeout(fin,(1200+words*350)/(window.SPEED||1));return}
  const a=new Audio(audSrc(sn,i));aud=a;a.onended=fin;a.onerror=()=>{timer=setTimeout(fin,(1200+words*350)/(window.SPEED||1))};a.play().catch(()=>{timer=setTimeout(fin,(1200+words*350)/(window.SPEED||1))});
@@ -175,7 +175,7 @@ if(qp.get('demo')=='mic'){window.MediaRecorder=window.MediaRecorder||function(){
 if(qp.get('demo')=='quiz'){G.k='quiz';G.t0=Date.now();G.fix=5;G.n=1;location.hash='#/play';quiz()}
 if(qp.get('demo')=='order'){G.k='order';G.t0=Date.now();location.hash='#/play';order();G.pos=1;G.sh=shuffle(G.seq);paintOrder()}
 if(qp.get('demo')){st.cur=SURAHS.find(x=>x.n==78);if(qp.get('demo')=='sel'){st.sel=new Set([0,1])}if(qp.get('demo')=='setup'){st.sel=new Set([0,1])}if(qp.get('demo')=='run'){st.sel=new Set([0,1]);st.count=5;setTimeout(()=>{start()},100)}}
-route();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=16',{updateViaCache:'none'}).catch(()=>{});
+Promise.race([fetch('audio.json',{cache:'no-store'}).then(r=>r.json()),new Promise((_,no)=>setTimeout(no,2500))]).then(j=>{for(const [n,o] of Object.entries(j.s||{})){const x=SURAHS.find(y=>y.n==+n);if(x){delete x.noaudio;x.aud=true;AUDVS[+n]=o.v||1}}}).catch(()=>{}).then(()=>route());
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=17',{updateViaCache:'none'}).catch(()=>{});
 if(qp.get('pre')){st.sel=new Set([0,1])}
 if(qp.get('run')){st.cur=SURAHS.find(x=>x.n==qp.get('run'));st.sel=new Set([0,1,2]);st.count=3;setTimeout(()=>start(),150)}
