@@ -1,0 +1,131 @@
+const R={};
+const $=s=>document.querySelector(s), app=$('#app');
+const S={get(k,d){try{return JSON.parse(localStorage.getItem('hk_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('hk_'+k,JSON.stringify(v))}};
+const qp=new URLSearchParams(location.search); if(qp.get('g'))S.set('gender',qp.get('g'));
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+if(qp.get('seed')){S.set('prog',{78:{stars:2,ayat:[0,1,2,3,4,5]},99:{stars:1,ayat:[0,1,2]}});S.set('bal',60);S.set('earn',{d:new Date().toISOString().slice(0,10),s:60})}
+if(qp.get('off'))S.set('games',false);
+let st={sel:new Set(),count:5,gapx:1,mode:'both',run:null};
+const gender=()=>S.get('gender',null);
+const PRAISE={boy:{h:'أحسنتَ يا بطل!',s:n=>`ما شاء الله، رددتَ الآيات ${n}`,again:'أعِد المحاولة يا بطل'},girl:{h:'أحسنتِ يا بطلة!',s:n=>`ما شاء الله، رددتِ الآيات ${n}`,again:'أعِدي المحاولة يا بطلة'}};
+function gOn(){return S.get('games',true)}
+function earn(sec){if(!gOn())return 0;const t=new Date().toISOString().slice(0,10);let e=S.get('earn',{d:t,s:0});if(e.d!=t)e={d:t,s:0};const g=Math.max(0,Math.min(sec,180-e.s));e.s+=g;S.set('earn',e);S.set('bal',S.get('bal',0)+g);return g}
+function learned(){return (S.get('prog',{})[S.get('gs',78)]||{ayat:[]}).ayat.slice().sort((a,b)=>a-b)}
+function fmt(sec){const m=Math.floor(sec/60),r=sec%60;return m?`${ar(m)} د${r?' و'+ar(r)+' ث':''}`:`${ar(r)} ث`}
+function micOn(){return S.get('mic',true)&&navigator.mediaDevices&&window.MediaRecorder}
+function micBtn(){return `<div style="text-align:center"><button onclick="toggleRec()" style="border:0;width:96px;height:96px;border-radius:28px;background:${st.rec?'#c62828':'var(--coral)'};box-shadow:0 6px 0 #a33b27;margin:14px 0 6px;cursor:pointer"><svg width="46" height="54" viewBox="0 0 56 64"><rect x="18" y="2" width="20" height="38" rx="10" fill="#fff"/><path d="M8 30 Q8 50 28 50 Q48 50 48 30" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="25" y="50" width="6" height="12" fill="#fff"/></svg></button><div style="font-size:14px;font-weight:800">${st.rec?'يسجّل الآن… اضغط للإيقاف':'اضغط وسجّل صوتك'}</div><div style="font-size:11px;color:#777">اختياري • يبقى على جهازك فقط</div></div>`}
+let mr=null,chunks=[];
+window.toggleRec=async()=>{if(st.rec){mr.stop();return}
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(stream);chunks=[];mr.ondataavailable=e=>chunks.push(e.data);
+  mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(st.myrec)URL.revokeObjectURL(st.myrec);st.myrec=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));st.rec=false;st.recAyah=st.lastAyah;location.hash='#/listen'};
+  mr.start();st.rec=true;const cur=document.querySelector('.q');paintMicOnly()}catch(e){alert('لم يتم السماح بالميكروفون. يمكنك المتابعة بدونه.')}};
+function paintMicOnly(){const b=document.querySelector('button[onclick="toggleRec()"]');if(b)b.style.background='#c62828'}
+window.pauseRun=()=>{if(st.run)st.run.stop=true;stopAll()};
+R.listen=()=>{const s=SURAHS[0],i=st.lastAyah??0;
+ app.innerHTML=head('استمع لنفسك','قارن بين الشيخ وصوتك',1)+`<div class="card" style="cursor:default;justify-content:center;margin-top:18px"><div class="q" style="font-size:26px;text-align:center">${s.ayat[i]} ﴿${ar(i+1)}﴾</div></div>
+ <div class="card" style="cursor:default"><button class="pl" onclick="playOne(${i})">▶</button><b style="font-size:14px;margin-inline-start:auto">الشيخ</b></div>
+ <div class="card" style="cursor:default"><button class="pl" style="background:var(--coral)" onclick="${st.myrec?`new Audio(st.myrec).play()`:''}">▶</button><b style="font-size:14px;margin-inline-start:auto">صوتي</b></div>
+ <div style="text-align:center;font-size:17px;font-weight:800;color:var(--teal);margin:14px">${gender()=='girl'?'ما شاء الله! استمعتِ لنفسكِ':'ما شاء الله! استمعتَ لنفسك'}</div>
+ <div class="chips" style="justify-content:center"><button class="chip" onclick="start()">أعِد الترديد</button><button class="chip" onclick="if(st.myrec)URL.revokeObjectURL(st.myrec);st.myrec=null;location.hash='#/s/${s.n}'">احذف تسجيلي</button></div>
+ <div style="flex:1"></div><div class="note">التسجيل يبقى في ذاكرة الهاتف المؤقتة فقط ويُحذف عند إغلاق التطبيق • لا رفع ولا مشاركة. التطبيق لا يحكم على صحة التلاوة: المعلّم هو من يصحّح.</div>`+nav('h')};
+function nav(a){return `<nav class="nav"><a href="#/" class="${a=='h'?'on':''}">الرئيسية</a>${gOn()?`<a href="#/games" class="${a=='g'?'on':''}">الألعاب</a>`:''}<a href="#/parents" class="${a=='p'?'on':''}">ركن الأهل</a></nav>`}
+function stars(n,t=3){return `<span class="stars">${'★'.repeat(n)}<i>${'★'.repeat(t-n)}</i></span>`}
+function head(title,sub,back){return `<header class="top">${back?`<button class="back" onclick="history.back()">رجوع ›</button>`:''}<img class="pf" src="face.jpg" alt=""><h1>${title}</h1><p>${sub||''}</p></header>`}
+R.pick=()=>app.innerHTML=head('أهلًا بك!','مرة واحدة فقط، لتكون كلمات التشجيع مناسبة لك')+
+ `<div style="height:20px"></div><button class="card" style="width:calc(100% - 28px);border:0;font-family:inherit" onclick="setG('boy')"><div class="t" style="text-align:center"><b style="font-size:22px">أنا ولد</b><small>تسمع: «أحسنتَ يا بطل»</small></div></button>
+ <button class="card" style="width:calc(100% - 28px);border:0;font-family:inherit" onclick="setG('girl')"><div class="t" style="text-align:center"><b style="font-size:22px">أنا بنت</b><small>تسمعين: «أحسنتِ يا بطلة»</small></div></button>
+ <div class="note">يُحفظ اختيارك على هذا الجهاز فقط. بدون اسم وبدون حساب.</div>`;
+window.setG=g=>{S.set('gender',g);location.hash='#/'};
+R.home=()=>{const prog=S.get('prog',{});
+ const g=gender()||'boy';app.innerHTML=`<header class="kid"><div class="hero"><img class="frame" src="face.jpg" alt=""><div class="tx"><h1>المصحف المعلم للأطفال</h1><b style="font-size:13px;color:#444">للشيخ محمد إبراهيم السكندري</b><small>تطبيق تابع لمركز الحكمة وموقعه</small></div></div></header><div class="runbox" style="margin-top:6px"><img class="mas" src="${g}.jpg" alt=""><div class="bubble">${g=='boy'?'يلا يا بطل، نحفظ سورة جديدة!':'يلا يا بطلة، نحفظ سورة جديدة!'}</div></div><div class="sec">جزء عمّ • رحلتك</div>`+
+ SURAHS.map(s=>s.ready?`<div class="card" onclick="location.hash='#/s/${s.n}'"><div class="num">${ar(s.n)}</div><div class="t"><b>سورة ${s.name}</b><small>${ar(s.count)} آية${s.sample?' • نسخة تجريبية':''}</small></div>${stars(Math.min(3,prog[s.n]?.stars||0))}</div>`:
+ `<div class="card lock"><div class="num" style="opacity:.6">${ar(s.n)}</div><div class="t"><b>سورة ${s.name}</b><small>التسجيل قادم قريبًا</small></div><small>قريبًا</small></div>`).join('')+`<div style="flex:1"></div><div style="text-align:center;font-size:10px;color:#888;margin:10px 16px">© جميع الحقوق محفوظة لمركز الحكمة وموقعه</div>`+nav('h')};
+R.surah=n=>{const s=SURAHS.find(x=>x.n==n);st.cur=s;
+ app.innerHTML=head('سورة '+s.name,'اضغط على الآية لتحديدها • ▶ للاستماع',1)+
+ `<div class="q" style="text-align:center;font-size:24px;margin:14px 14px 0;color:#1f7c50">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>`+s.ayat.map((a,i)=>`<div class="ay ${st.sel.has(i)?'sel':''}"><button class="pl" onclick="playOne(${i})">▶</button><div class="q" onclick="tog(${i})">${a} ﴿${ar(i+1)}﴾</div></div>`).join('')+
+ `<div style="flex:1"></div><div class="stick"><div class="note">${st.sel.size?`اخترتَ ${ar(st.sel.size)} آية`:'اختر آية أو أكثر للترديد'}</div><button class="btn" ${st.sel.size?'':'disabled style="opacity:.5"'} onclick="location.hash='#/setup'">رَدِّد الآيات المختارة</button></div>`+nav('h')};
+window.tog=i=>{st.sel.has(i)?st.sel.delete(i):st.sel.add(i);R.surah(st.cur.n)};
+R.setup=()=>{const idx=[...st.sel].sort((a,b)=>a-b);
+ app.innerHTML=head('إعدادات الترديد',idx.length?`من الآية ${ar(idx[0]+1)} إلى ${ar(idx[idx.length-1]+1)}`:'',1)+
+ `<div class="sec">كم مرة نردّد؟</div><div class="chips">${[3,5,10,20].map(c=>`<button class="chip ${st.count==c?'on':''}" onclick="st.count=${c};R.setup()">${ar(c)}</button>`).join('')}</div>
+ <div class="sec">وقفة الترديد (بعد قراءة الشيخ)</div><div class="chips">${[[1,'وقفة الشيخ'],[1.6,'وقفة أطول'],[2.4,'وقفة طويلة']].map(([g,l])=>`<button class="chip ${st.gapx==g?'on':''}" onclick="st.gapx=${g};R.setup()">${l}</button>`).join('')}</div>
+ <div class="sec">ماذا أسمع؟</div><div class="chips">${[['both','الشيخ ثم أنا أردّد'],['only','الشيخ فقط']].map(([m,l])=>`<button class="chip ${st.mode==m?'on':''}" onclick="st.mode='${m}';R.setup()">${l}</button>`).join('')}</div>
+ <div style="flex:1"></div><button class="btn" onclick="start()">ابدأ الترديد ▶</button>`+nav('h')};
+// ---- audio engine (placeholder timing until real recordings exist)
+let aud=null,timer=null;
+function audSrc(sn,i){return `a${sn}-${i+1}.mp3`}
+function playAyah(sn,i,words){return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res()}};
+ const a=new Audio(audSrc(sn,i));aud=a;a.onended=fin;a.onerror=()=>{timer=setTimeout(fin,(1200+words*350)/(window.SPEED||1))};a.play().catch(()=>{timer=setTimeout(fin,(1200+words*350)/(window.SPEED||1))});
+ a.onloadedmetadata=()=>{a.dataset.d=a.duration*1000}})}
+function stopAll(){if(aud){aud.pause();aud=null}clearTimeout(timer);if(st.run)st.run.stop=true}
+const sleep=ms=>new Promise(r=>{timer=setTimeout(r,ms/(window.SPEED||1))});
+window.playOne=async i=>{stopAll();const s=st.cur;await playAyah(s.n,i,s.ayat[i].split(' ').length)};
+window.start=async()=>{stopAll();const s=st.cur,idx=[...st.sel].sort((a,b)=>a-b);st.starting=true;
+ if(location.hash!='#/run'){location.hash='#/run';await new Promise(r=>setTimeout(r,60))}
+ const run=st.run={stop:false};st.starting=false;
+ for(let rep=1;rep<=st.count&&!run.stop;rep++){
+  for(const i of idx){if(run.stop)return;paintRun(s,idx,i,rep,'يقرأ الشيخ…');const w=s.ayat[i].split(' ').length;
+   await playAyah(s.n,i,w);if(run.stop)return;
+   if(st.mode=='both'){paintRun(s,idx,i,rep,'دورك الآن، رَدِّد');await sleep((1200+w*350)*st.gapx)}}}
+ if(!run.stop){const p=S.get('prog',{});const o=p[s.n]||{stars:0,ayat:[]};o.stars=Math.min(3,o.stars+1);o.ayat=[...new Set([...o.ayat,...idx])];p[s.n]=o;S.set('prog',p);S.set('gs',s.n);
+  const d=S.get('days',[]);const t=new Date().toISOString().slice(0,10);if(!d.includes(t))S.set('days',[...d,t]);
+  const gain=earn(20*idx.length);st.last={n:idx.length,rep:st.count,gain};location.hash='#/praise'}};
+function paintRun(s,idx,i,rep,msg){st.lastAyah=i;if(location.hash!='#/run')return;const tot=st.count*idx.length,done=(rep-1)*idx.length+idx.indexOf(i);
+ app.innerHTML=head('الترديد',`المرة ${ar(rep)} من ${ar(st.count)}`)+`<div class="card" style="margin-top:20px;justify-content:center;text-align:center;cursor:default"><div class="q" style="font-size:28px">${s.ayat[i]} ﴿${ar(i+1)}﴾</div></div>
+ <div class="runbox"><img class="mas" src="${gender()||'boy'}.jpg" alt=""><div class="bubble">${msg}</div></div><div class="bar"><div style="width:${done/tot*100}%"></div></div><div style="flex:1"></div>
+ ${micOn()&&msg.startsWith('دورك')?micBtn():''}<div style="flex:1"></div>${s.sample?'<div class="note">صوت تجريبي (توقيت فقط) إلى أن يصل تسجيل الشيخ</div>':''}${st.myrec?`<button class="btn teal" onclick="pauseRun();location.hash='#/listen'">استمع لنفسك</button>`:''}<button class="btn white" onclick="stopAll();history.back()">إيقاف</button>`}
+R.run=()=>{if(!st.starting&&(!st.run||st.run.stop))location.hash='#/'};
+R.praise=()=>{const g=gender()||'boy',P=PRAISE[g],l=st.last||{n:2,rep:5};
+ app.innerHTML=`<div class="praise" style="background:${g=='boy'?'#FFF1C9':'#FFE9EC'}"><div style="height:24px"></div><div class="pop"><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+ <img class="pop" src="${g}.jpg" alt=""><div class="big pop" style="color:${g=='boy'?'#F26B4F':'#7E57C2'}">${P.h}</div>
+ <div style="font-size:17px;margin:8px 20px;color:#444">${P.s(ar(l.rep)+' مرات')}</div>${l.gain?`<div class="note" style="background:#fff">كسبتَ ${fmt(l.gain)} وقت لعب ★</div>`:''}<div style="flex:1"></div>
+ <button class="btn teal" onclick="location.hash='#/s/${st.cur?.n||78}'">الآيات التالية</button><button class="btn white" onclick="start()">${P.again}</button></div>`};
+R.parents=()=>{const p=S.get('prog',{}),d=S.get('days',[]);
+ app.innerHTML=head('ركن الأهل','متابعة بسيطة • بدون حساب • بدون إعلانات')+`<div class="sec">التقدّم</div>
+ ${SURAHS.filter(x=>x.ready).map(x=>{const o=p[x.n];return `<div class="card"><div class="t"><b>سورة ${x.name}</b><small>${ar(o?.ayat.length||0)} من ${ar(x.count)} آية تم ترديدها</small></div>${stars(o?.stars||0)}</div>`}).join('')}
+ <div class="sec">أيام الحفظ</div><div class="card"><div class="t"><b>${ar(d.length)} يومًا</b></div></div>
+ <div class="sec">اسم الطفل</div><div class="chips"><button class="chip ${gender()=='boy'?'on':''}" onclick="setG('boy')">ولد</button><button class="chip ${gender()=='girl'?'on':''}" onclick="setG('girl')">بنت</button></div>
+ <div class="sec">الألعاب</div><div class="chips"><button class="chip ${gOn()?'on':''}" onclick="S.set('games',true);R.parents()">مفعّلة</button><button class="chip ${!gOn()?'on':''}" onclick="S.set('games',false);R.parents()">متوقفة</button></div><div class="sec">تسجيل صوت الطفل (الميكروفون)</div><div class="chips"><button class="chip ${S.get('mic',true)?'on':''}" onclick="S.set('mic',true);R.parents()">مفعّل</button><button class="chip ${!S.get('mic',true)?'on':''}" onclick="S.set('mic',false);R.parents()">متوقف</button></div><div class="sec">عمر الطفل (لمستوى الأسئلة)</div><div class="chips">${[[2,'٥-٦'],[3,'٧-٩'],[4,'١٠+']].map(([c,l])=>`<button class="chip ${S.get('lvl',3)==c?'on':''}" onclick="S.set('lvl',${c});R.parents()">${l}</button>`).join('')}</div><div class="sec">عن التطبيق</div><div class="card" style="cursor:default"><div class="t"><b>المصحف المعلم للأطفال</b><small>للشيخ محمد إبراهيم السكندري • تطبيق تابع لمركز الحكمة وموقعه (alhikma-center.github.io)<br>تسجيلات بصوت الشيخ محمد إبراهيم • حلقات أونلاين وفي البيت كمان أينما كنت<br>التطبيق مجاني، بلا إعلانات، يعمل بدون إنترنت بعد أول فتح. لا نجمع أي بيانات.<br>© جميع الحقوق محفوظة لمركز الحكمة وموقعه.</small></div></div>`+nav('p')};
+const SUR=()=>SURAHS.find(x=>x.n==S.get('gs',78))||SURAHS[0];
+const fe=(x)=>x
+function bank(){return `<div class="card" style="background:#FFF1C9;cursor:default"><div class="num" style="background:var(--sun)">★</div><div class="t"><b>رصيدك: ${fmt(S.get('bal',0))} لعب</b><small>كل آية ترددها = ٢٠ ثانية (حتى ٣ دقائق في اليوم)</small></div></div><div class="bar" style="margin:4px 30px"><div style="width:${Math.min(100,S.get('bal',0)/180*100)}%;background:var(--sun)"></div></div>`}
+R.games=()=>{const L=learned(),can=L.length>=1&&S.get('bal',0)>0;
+ const g=(ic,col,t,sub,go,ok)=>`<div class="card ${ok?'':'lock'}" ${ok?`onclick="${go}"`:''}><div class="num" style="background:${col};color:#fff;font-size:22px">${ic}</div><div class="t"><b>${t}</b><small>${sub}</small></div></div>`;
+ app.innerHTML=head('ركن الألعاب',L.length?'ألعاب من الآيات التي حفظتَها':'رَدِّد آيات أولًا لتفتح الألعاب')+bank()+`<div class="sec">اختر لعبة</div>`+
+ g('؟','#1F8A8A','أكمل الآية','الكلمة الناقصة في آخر الآية',"startGame('quiz')",can)+g('⇅','#F26B4F','رتّب الآيات','رتّب الآيات المتتالية',"startGame('order')",can&&L.length>=2)+g('✿','#43A047','حديقة النور',`في حديقتك ${ar(L.length)} شجرة`,"location.hash='#/garden'",L.length>0)+
+ (S.get('bal',0)<=0?'<div class="note">انتهى رصيد اللعب. رَدِّد آيات جديدة لتكسب وقتًا</div>':'')+`<div style="flex:1"></div><div style="text-align:center;font-size:11px;color:#777;margin:6px 20px">لا نقاط تُسحب منك أبدًا • بلا مؤقّت ضاغط • بلا مقارنة مع غيرك</div>`+nav('g')};
+function tree(c){return `<svg width="64" height="76" viewBox="0 0 64 76"><rect x="27" y="46" width="10" height="26" rx="3" fill="#8D6E63"/><rect x="8" y="6" width="48" height="46" rx="20" fill="${c}"/><rect x="18" y="14" width="14" height="10" rx="5" fill="#fff" opacity=".25"/></svg>`}
+R.garden=()=>{const L=learned(),cols=['#43A047','#2E9E6B','#66BB6A','#7CB342'];
+ app.innerHTML=head('حديقة النور','كل آية حفظتَها شجرة',1)+`<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:18px 14px;background:linear-gradient(#DFF3F0,#EFE6CF 60%);margin:14px;border-radius:22px;min-height:300px;align-content:start">${L.map((x,i)=>`<div style="text-align:center" class="pop">${tree(cols[i%4])}<div style="font-size:11px;color:#555;margin-top:-6px">${ar(x+1)}</div></div>`).join('')}</div><div class="note">${ar(L.length)} شجرة من ${ar(SUR().ayat.length)} • سورة النبأ</div>`+nav('g')};
+const G={};
+window.startGame=k=>{G.k=k;G.t0=Date.now();G.n=0;nextQ()};
+function charge(){const d=Math.round((Date.now()-G.t0)/1000);S.set('bal',Math.max(0,S.get('bal',0)-d));G.t0=Date.now()}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function nextQ(){charge();if(S.get('bal',0)<=0&&G.n>0)return endGame();G.n++;location.hash='#/play';G.k=='quiz'?quiz():order()}
+function endGame(){location.hash='#/games'}
+function lastW(a){const w=a.split(' ');return w[w.length-1]}
+function quiz(){const L=learned(),A=SUR().ayat,i=G.fix??L[Math.floor(Math.random()*L.length)],a=A[i],w=a.split(' '),ans=w.pop(),pre=w.join(' ');
+ const lvl=S.get('lvl',3),pool=[...new Set(A.map(lastW).filter(x=>x!=ans))];const opts=shuffle([ans,...shuffle(pool).slice(0,lvl-1)]);G.ans=ans;G.i=i;
+ app.innerHTML=head('أكمل الآية','سورة النبأ',0)+`<div style="height:26px"></div><div class="q" style="text-align:center;font-size:30px">${pre} <span id="bl" style="display:inline-block;min-width:110px;border-bottom:4px dashed var(--coral);color:var(--teal)">&nbsp;</span></div>
+ <div id="fb" style="text-align:center;font-weight:800;color:var(--teal);margin:12px;min-height:26px"></div>`+opts.map(o=>`<div class="ay" style="justify-content:center;cursor:pointer" onclick="pick(this,'${o}')"><div class="q" style="flex:none">${o}</div></div>`).join('')+`<div style="flex:1"></div><div id="nx"></div><button class="btn white" onclick="charge();location.hash='#/games'">خروج</button>`}
+window.pick=(el,o)=>{if(o==G.ans){el.style.background='#DDF1EE';el.style.outline='3px solid var(--teal)';$('#bl').textContent=G.ans;$('#fb').textContent=(gender()=='girl'?'أحسنتِ! هذا هو الصواب':'أحسنتَ! هذا هو الصواب');$('#nx').innerHTML='<button class="btn teal" onclick="nextQ()">التالي</button>'}else{el.style.opacity=.35;$('#fb').textContent='حاول مرة أخرى'}}
+function order(){const L=learned(),A=SUR().ayat;let st0=Math.max(0,L.length-3);const seq=L.slice(L.length>3?Math.floor(Math.random()*(L.length-2)):0).slice(0,3);G.seq=seq;G.pos=0;G.sh=shuffle(seq);if(G.sh.join()==seq.join()&&seq.length>1)G.sh.reverse();paintOrder()}
+function paintOrder(){const A=SUR().ayat;
+ app.innerHTML=head('رتّب الآيات','اضغط الآية التي تأتي بعد ذلك',0)+`<div style="height:10px"></div>`+G.seq.map((x,k)=>`<div class="ay" style="${k<G.pos?'background:#DDF1EE':'outline:3px dashed var(--coral)'};justify-content:center"><div class="q" style="flex:none;font-size:21px">${k<G.pos?A[x]+' ﴿'+ar(x+1)+'﴾':'؟'}</div></div>`).join('')+`<div class="sec">الآيات المبعثرة</div>`+
+ G.sh.filter(x=>!G.seq.slice(0,G.pos).includes(x)).map(x=>`<div class="ay" style="justify-content:center;cursor:pointer" onclick="place(${x},this)"><div class="q" style="flex:none;font-size:20px">${A[x]}</div></div>`).join('')+`<div class="note">${G.pos==G.seq.length?(gender()=='girl'?'أحسنتِ! الترتيب صحيح':'أحسنتَ! الترتيب صحيح'):'إن أخطأتَ تعود الآية مكانها، جرّب مرة أخرى'}</div><div style="flex:1"></div>${G.pos==G.seq.length?'<button class="btn teal" onclick="nextQ()">التالي</button>':''}<button class="btn white" onclick="charge();location.hash=\'#/games\'">خروج</button>`}
+window.place=(x,el)=>{if(x==G.seq[G.pos]){G.pos++;paintOrder()}else{el.style.opacity=.35;setTimeout(()=>el&&(el.style.opacity=1),600)}}
+R.play=()=>{if(!G.k)location.hash='#/games'};
+R.splash=()=>{app.innerHTML=`<div style="min-height:100vh;background:#3b2a1d;display:flex;flex-direction:column"><img src="cover.jpg" alt="المصحف المعلم للأطفال" style="width:100%;display:block"><div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:6px 0 10px;background:linear-gradient(#5a3f2a,#3b2a1d)"><button class="btn" style="margin:6px 24px;width:calc(100% - 48px)" onclick="sessionStorage.setItem('splash','1');route()">ابدأ ▶</button><div style="text-align:center;color:#d9c7ac;font-size:11px;margin-top:6px">تطبيق تابع لمركز الحكمة وموقعه • © جميع الحقوق محفوظة</div></div></div>`};
+function route(){stopAll();if(!sessionStorage.getItem('splash')&&!qp.get('skip')&&!location.hash.startsWith('#/s'))return R.splash();const h=location.hash||'#/';if(!gender()&&!h.startsWith('#/praise'))return R.pick();
+ const m=h.match(/^#\/s\/(\d+)/);if(m)return R.surah(m[1]);
+ if(h=='#/setup')return R.setup();if(h=='#/run')return R.run();if(h=='#/praise')return R.praise();if(h=='#/parents')return R.parents();if(h=='#/listen')return R.listen();if(h=='#/games'&&gOn())return R.games();if(h=='#/garden')return R.garden();if(h=='#/play')return R.play();R.home()}
+addEventListener('hashchange',route);
+if(qp.get('demo')=='listen'){st.lastAyah=0;st.myrec='x';location.hash='#/listen'}
+if(qp.get('demo')=='mic'){window.MediaRecorder=window.MediaRecorder||function(){};navigator.mediaDevices=navigator.mediaDevices||{};st.sel=new Set([0,1]);st.count=5;setTimeout(()=>{start()},100)}
+if(qp.get('demo')=='quiz'){G.k='quiz';G.t0=Date.now();G.fix=5;G.n=1;location.hash='#/play';quiz()}
+if(qp.get('demo')=='order'){G.k='order';G.t0=Date.now();location.hash='#/play';order();G.pos=1;G.sh=shuffle(G.seq);paintOrder()}
+if(qp.get('demo')){st.cur=SURAHS[0];if(qp.get('demo')=='sel'){st.sel=new Set([0,1])}if(qp.get('demo')=='setup'){st.sel=new Set([0,1])}if(qp.get('demo')=='run'){st.sel=new Set([0,1]);st.count=5;setTimeout(()=>{start()},100)}}
+route();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(qp.get('pre')){st.sel=new Set([0,1])}
+if(qp.get('run')){st.cur=SURAHS.find(x=>x.n==qp.get('run'));st.sel=new Set([0,1,2]);st.count=3;setTimeout(()=>start(),150)}
