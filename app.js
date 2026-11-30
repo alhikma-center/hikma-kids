@@ -69,7 +69,7 @@ R.surah=async n=>{n=+n;const s0=SURAHS.find(x=>x.n==n);st.cur=s0;
  `<div style="flex:1"></div>`+nav('h')};
 function pgs(s,only){const [a,b]=s.pg;if(only!=null)return [s.vp[only]||a];if(b-a<3){const r=[];for(let p=a;p<=b;p++)r.push(p);return r}return [st.pg]}
 function isLong(s){return s.pg[1]-s.pg[0]>=3}
-function mpLines(p,cur,sel,n,tap){const L=MP[p]||[];return L.map((o,k)=>{if(o.h){const nx=L[k+1];return nx&&nx.w&&+nx.w[0][0].split(':')[0]==n?`<div class="mh">سورة ${o.h}</div>${o.b?`<div class="mb">${BISM}</div>`:''}`:''}
+function mpLines(p,cur,sel,n,tap){const L=MP[p]||[];return (p==1&&n==1?'<div class="mh">سورة الفاتحة</div>':'')+L.map((o,k)=>{if(o.h){const nx=L[k+1];return nx&&nx.w&&+nx.w[0][0].split(':')[0]==n?`<div class="mh">سورة ${o.h}</div>${o.b?`<div class="mb">${BISM}</div>`:''}`:''}
  if(!o.w.some(w=>+w[0].split(':')[0]==n))return '';
  return `<div class="ml">${o.w.map(([k,c,end])=>{const [sn,vn]=k.split(':').map(Number),mine=sn==n,i=vn-1;return `<span class="mw ${mine?'v':''} ${mine&&sel&&sel.has(i)?'sel':''} ${mine&&cur===i?'now':''}" ${mine?`data-i="${i}"`:''} ${mine&&tap?`onclick="playOne(${i})"`:''} style="font-family:p${p}">${c}</span>`}).join('')}</div>`}).join('')}
 function mpHTML(s,cur,sel,tap,only){const ps=pgs(s,only);let h=`<div class="mpage"><div class="minner">${ps.map(p=>mpLines(p,cur,sel,s.n,tap)).join('')}</div></div>`;
@@ -176,6 +176,6 @@ if(qp.get('demo')=='quiz'){G.k='quiz';G.t0=Date.now();G.fix=5;G.n=1;location.has
 if(qp.get('demo')=='order'){G.k='order';G.t0=Date.now();location.hash='#/play';order();G.pos=1;G.sh=shuffle(G.seq);paintOrder()}
 if(qp.get('demo')){st.cur=SURAHS.find(x=>x.n==78);if(qp.get('demo')=='sel'){st.sel=new Set([0,1])}if(qp.get('demo')=='setup'){st.sel=new Set([0,1])}if(qp.get('demo')=='run'){st.sel=new Set([0,1]);st.count=5;setTimeout(()=>{start()},100)}}
 route();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=15',{updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=16',{updateViaCache:'none'}).catch(()=>{});
 if(qp.get('pre')){st.sel=new Set([0,1])}
 if(qp.get('run')){st.cur=SURAHS.find(x=>x.n==qp.get('run'));st.sel=new Set([0,1,2]);st.count=3;setTimeout(()=>start(),150)}
