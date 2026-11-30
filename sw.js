@@ -1,6 +1,9 @@
-const V='hikma-v10',F=['./','index.html','style.css','app.js','data.js','manifest.json','boy.jpg','girl.jpg','icon.png','cover.jpg','face.jpg'];
+const V='hikma-v14',A='hikma-audio',F=['./','index.html','style.css','app.js','data.js','manifest.json','boy.jpg','girl.jpg','icon.png','cover.jpg','face.jpg','pages.js','hafs.woff2','p582.woff2','p583.woff2','p599.woff2','p603.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}))});
-self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!=V)await caches.delete(k);await self.clients.claim();for(const c of await self.clients.matchAll({type:'window'}))try{c.navigate(c.url)}catch(_){}})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!=V&&k!=A)await caches.delete(k);await self.clients.claim();for(const c of await self.clients.matchAll({type:'window'}))try{c.navigate(c.url)}catch(_){}})()));
+async function audio(r){const c=await caches.open(A);let m=await c.match(r.url);if(!m){const res=await fetch(r.url);if(res.ok)await c.put(r.url,res.clone());m=res}
+ const rg=r.headers.get('range');if(!rg||m.status!=200)return m;const b=await m.arrayBuffer();const x=/bytes=(\d*)-(\d*)/.exec(rg);let s=+x[1]||0,e=x[2]?+x[2]:b.byteLength-1;e=Math.min(e,b.byteLength-1);
+ return new Response(b.slice(s,e+1),{status:206,headers:{'Content-Type':'audio/mpeg','Content-Range':'bytes '+s+'-'+e+'/'+b.byteLength,'Content-Length':String(e-s+1)}})}
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET')return;
- if(r.url.includes('/audio/')||/\.mp3($|\?)/.test(r.url)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{const c=res.clone();caches.open(V).then(ch=>ch.put(r,c));return res})));return}
+ if(/\.mp3($|\?)/.test(r.url)){e.respondWith(audio(r).catch(()=>Response.error()));return}
  e.respondWith(fetch(r,{cache:'no-store'}).then(res=>{const c=res.clone();caches.open(V).then(ch=>ch.put(r,c));return res}).catch(()=>caches.match(r,{ignoreSearch:true})))});
