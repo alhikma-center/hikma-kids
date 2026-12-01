@@ -112,3 +112,23 @@ header.top+.ay,header.top+div{margin-top:14px}
 .jgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 14px}.jt{border:0;font-family:inherit;background:#fff;border-radius:18px;padding:10px 4px;box-shadow:0 3px 0 #e2d6bf;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.jt b{font-size:22px;color:var(--teal)}.jt small{font-size:12px;color:#555}.jt.amma{background:var(--coral);grid-column:1/-1;flex-direction:row;justify-content:center;gap:10px;box-shadow:0 3px 0 #d4543a}.jt.amma b,.jt.amma small{color:#fff}.jt.amma small{font-size:16px;font-weight:800}
 .pager{display:flex;align-items:center;justify-content:space-between;margin:2px 14px 6px;gap:8px}.pager button{border:0;font-family:inherit;font-weight:800;font-size:14px;padding:9px 12px;border-radius:14px;background:#fff;color:var(--teal);box-shadow:0 3px 0 #e2d6bf;cursor:pointer}.pager button:disabled{opacity:.35}.pager span{font-weight:800;color:#7a5a16;font-size:14px;text-align:center}.pager small{font-weight:400;color:#777}
 .dlbox.soft{border-color:#e6c36a;background:#fffaf0}.dlbox.soft .dli{color:#d9a21c}
+
+/* language toggle (v19) */
+body{position:relative}
+#langbtn{position:absolute;top:3px;left:50%;transform:translateX(-50%);z-index:20;border:0;background:rgba(255,255,255,.92);color:#1f7c50;font:800 11px/1 system-ui,'Noto Kufi Arabic',sans-serif;padding:4px 12px;border-radius:10px;box-shadow:0 2px 0 #d9e6ef;cursor:pointer}
+/* English / LTR layout (v19). Quran text stays right-to-left. */
+html[dir=ltr] body{direction:ltr;font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif}
+html[dir=ltr] .q,html[dir=ltr] .mpage,html[dir=ltr] .ml,html[dir=ltr] .mh,html[dir=ltr] .mb,html[dir=ltr] .mw{direction:rtl}
+html[dir=ltr] .hero .tx{text-align:left}
+html[dir=ltr] .back{right:auto;left:12px}
+html[dir=ltr] .bubble:after{right:auto;left:40px}
+html[dir=ltr] .runbox .bubble:after{left:-8px;right:auto}
+html[dir=ltr] .btn span[style*="margin-left"]{margin-left:0!important;margin-right:8px}
+html[dir=ltr] .t b{font-size:17px}
+html[dir=ltr] .chip{font-size:16px;padding:12px 18px}
+html[dir=ltr] .btn{font-size:18px}
+html[dir=ltr] .tb{font-size:14px}
+html[dir=ltr] .pf{left:auto;right:14px}
+header.top{padding-top:28px}
+html[dir=ltr] header.top{padding-left:84px;padding-right:84px}
+html[dir=ltr] header.top h1{font-size:22px}
