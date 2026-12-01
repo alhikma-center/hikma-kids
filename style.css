@@ -132,3 +132,9 @@ html[dir=ltr] .pf{left:auto;right:14px}
 header.top{padding-top:28px}
 html[dir=ltr] header.top{padding-left:84px;padding-right:84px}
 html[dir=ltr] header.top h1{font-size:22px}
+/* language toggle on phones (v20): at the side, lower, clear border */
+@media (max-width:700px){
+#langbtn{top:56px;left:auto;transform:none;inset-inline-start:12px;inset-inline-end:auto;font-size:12px;padding:5px 9px;border:2px solid #2FA36B;border-radius:14px;background:#fff;box-shadow:0 2px 0 #1f7c50}
+body:has(header.kid) #langbtn{top:170px;inset-inline-start:auto;inset-inline-end:14px}
+body:has(img[src*="cover"]) #langbtn{top:86px;inset-inline-start:12px;inset-inline-end:auto}
+}
