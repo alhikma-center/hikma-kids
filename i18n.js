@@ -86,7 +86,11 @@ var D={
 'ابدأ ▶':'Start ▶','✔ السور التي فتحتَها من قبل تعمل بدون إنترنت':'✔ Surahs you opened before work offline',
 'ويمكنك تحميل الصوت من داخل السورة عند توفره':'You can download the audio inside the surah when available',
 'حاول مرة أخرى':'Try again','سور القرآن الكريم (114)':'Surahs of the Holy Quran (114)',
-'؟':'?','٥-٦':'5-6','٧-٩':'7-9'
+'؟':'?','⌂ الرئيسية':'⌂ Home','● تسجيل صوتي':'● Record my voice','■ إيقاف التسجيل':'■ Stop recording','يسجّل الآن…':'Recording…','تم حذف تسجيلك':'Your recording was deleted','لا يوجد تسجيل':'No recording',
+'نكمل تلقائيًا لما تسكت':'We move on by ourselves when you stop talking','خلصت ✓':'Done ✓','لم نستطع تشغيل الميكروفون، سننتقل بوقت ثابت':'Could not start the microphone, moving on with a fixed pause',
+'متى ننتقل للآية التالية؟':'When do we move to the next ayah?','لما أسكت (بالميكروفون)':'When I stop talking (microphone)','بعد وقفة ثابتة':'After a fixed pause',
+'نسمعك بالميكروفون لنعرف أنك خلصت لما تسكت. الصوت لا يُسجَّل ولا يُرفع':'We listen through the microphone to know you finished when you go quiet. The sound is not recorded or uploaded.',
+'٥-٦':'5-6','٧-٩':'7-9'
 };
 var DK={};Object.keys(D).forEach(function(k){DK[core(k)]=D[k]});
 // the splash button and the "tryagain" phrase also appear in answers
