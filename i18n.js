@@ -90,7 +90,50 @@ var D={
 'نكمل تلقائيًا لما تسكت':'We move on by ourselves when you stop talking','خلصت ✓':'Done ✓','لم نستطع تشغيل الميكروفون، سننتقل بوقت ثابت':'Could not start the microphone, moving on with a fixed pause',
 'متى ننتقل للآية التالية؟':'When do we move to the next ayah?','لما أسكت (بالميكروفون)':'When I stop talking (microphone)','بعد وقفة ثابتة':'After a fixed pause',
 'نسمعك بالميكروفون لنعرف أنك خلصت لما تسكت. الصوت لا يُسجَّل ولا يُرفع':'We listen through the microphone to know you finished when you go quiet. The sound is not recorded or uploaded.',
-'٥-٦':'5-6','٧-٩':'7-9'
+'٥-٦':'5-6','٧-٩':'7-9',
+/* v22 */
+'النجوم اللي جمعتها تفضل معاك دايمًا':'The stars you collect stay with you forever',
+'وصلت هدف اليوم، ما شاء الله!':'You reached today\u2019s goal, mashallah!',
+'وصلت هدف اليوم':'You reached today\u2019s goal',
+'أصوات جزء عمّ':'Juz Amma audio',
+'تسجيلات الشيخ لسه بتتسجل. أول ما تجهز هتلاقي هنا زرار واحد يحمّل أصوات جزء عمّ كلها على الجهاز وتشتغل بدون إنترنت':'The Sheikh\u2019s recordings are still being made. Once they are ready, one button here downloads all of Juz Amma\u2019s audio to the device and it works with no internet.',
+'كل الأصوات محمّلة':'All the audio is downloaded',
+'تحميل أصوات جزء عمّ':'Download Juz Amma audio',
+'حمّل الكل':'Download all',
+'اقرأ الآية واختر الكلمة الناقصة':'Read the ayah and pick the missing word',
+'اسمع الآية':'Listen to the ayah',
+'شوف نتيجتك':'See your result','العب تاني':'Play again',
+'نجوم جديدة:':'New stars:',
+'مساحة الأهل':'Parents\u2019 area',
+'للأهل فقط: اكتب ناتج الجمع لتدخل':'For parents only: type the answer to the sum to enter',
+'دخول':'Enter',
+'الإجابة غير صحيحة، جرّب سؤال جديد':'Wrong answer, here is a new question',
+'رجوع للرئيسية':'Back to home',
+'للأهل فقط • بدون حساب • بدون إعلانات':'For parents only • no account • no ads',
+'اليوم':'Today','نجوم اليوم':'Stars today','إجمالي النجوم':'Total stars','تحديات الشهادة':'Certificate challenges',
+'آخر ٧ أيام':'Last 7 days','الشهادة':'Certificate','شهادة التقدير':'Certificate of achievement',
+'الأصوات بدون إنترنت':'Audio for offline use',
+'اسم الطفل (اختياري)':'Child\u2019s name (optional)',
+'يظهر على الشهادة فقط':'Appears on the certificate only',
+'الهدف اليومي':'Daily goal','كلمات التشجيع':'Words of encouragement',
+'وضع اللابتوب':'Laptop mode','تلقائي':'Automatic',
+'وضع اللابتوب بيكبّر الأزرار والخطوط ويوسّع الشاشة، وبيخلي الأسهم ولوحة المفاتيح تشتغل':'Laptop mode makes the buttons and text bigger, widens the screen, and lets the arrow keys and keyboard work.',
+'شهادتي':'My certificate',
+'كمّل التحديات الخمسة ونجيب لك الشهادة':'Finish the five challenges and we will make your certificate',
+'أكملت سورة كاملة':'You finished a whole surah',
+'ثلاث سور فيها تقدم':'Three surahs with progress',
+'عشر نجوم في يوم واحد':'Ten stars in one day',
+'خمس وعشرون نجمة':'Twenty-five stars',
+'لعبة كاملة':'A full game',
+'تم':'Done','لسه':'Not yet',
+'مبروك! خلّصت التحديات الخمسة':'Well done! You finished the five challenges',
+'اطبع الشهادة':'Print the certificate',
+'تقدر تطبعها، أو تحفظها PDF من نافذة الطباعة':'You can print it, or save it as a PDF from the print window',
+'مركز الحكمة لتحفيظ القرآن الكريم':'Markaz Al-Hikma for Quran memorisation',
+'بطلنا الصغير':'Our little champion','بطلتنا الصغيرة':'Our little champion',
+'أتمّ التحديات الخمسة في تطبيق «المصحف المعلم للأطفال»':'Completed the five challenges in The Teaching Mushaf for Kids',
+'⌨ الأسهم للتنقل بين الصفحات • ١-٤ لاختيار الإجابة • Esc للرجوع':'Arrows to move between pages • 1-4 to pick an answer • Esc to go back',
+'⤓ ثبّت التطبيق على سطح المكتب':'Install the app on the desktop'
 };
 var DK={};Object.keys(D).forEach(function(k){DK[core(k)]=D[k]});
 // the splash button and the "tryagain" phrase also appear in answers
@@ -121,6 +164,19 @@ var R=[
  [/^جار التحميل: (\d+) من (\d+)$/,'Downloading: $1 of $2'],
  [/^[\u0600-\u06FF ]*تحميل: (\d+) من (\d+)$/,'Downloading: $1 of $2']
 ];
+R.unshift(
+ [/^(\d+) \+ (\d+) =$/,'$1 + $2 = ?'],
+ [/^هدف اليوم: (\d+) من (\d+) نجوم$/,'Today\u2019s goal: $1 of $2 stars'],
+ [/^هدف اليوم (\d+) نجوم • لو ما وصلش الهدف مفيش أي خسارة$/,'Today\u2019s goal: $1 stars • if the goal is missed nothing is lost'],
+ [/^السؤال (\d+) من (\d+)، (\d+) نجمة$/,'Question $1 of $2, $3 stars'],
+ [/^أجبت (\d+) من (\d+) صح • (.+)$/,function(m,a,b,c){return 'You answered '+a+' of '+b+' right • '+c}],
+ [/^(\d+) من (\d+) تحديات مكتملة$/,'$1 of $2 challenges done'],
+ [/^(\d+) نجوم$/,'$1 stars'],
+ [/^وردّد (\d+) آية من كتاب الله$/,'and repeated $1 ayahs of the Book of Allah'],
+ [/^وجمع (\d+) نجمة$/,'and collected $1 stars'],
+ [/^المحفوظ (\d+) من (\d+) مقطع( • (\d+) ميجا)?$/,function(m,a,b,c,d){return 'Saved '+a+' of '+b+' clips'+(d?' • '+d+' MB':'')}],
+ [/^جارٍ التحميل: (\d+) من (\d+) • (\d+) ميجا$/,'Downloading: $1 of $2 • $3 MB']
+);
 function tr(t){var d=digits(t),c=core(d);if(!/[\u0600-\u06FF]/.test(d)){return d}
  var lead=d.match(/^\s*/)[0],trail=d.match(/\s*$/)[0];
  if(DK[c]!==undefined)return lead+DK[c]+trail;

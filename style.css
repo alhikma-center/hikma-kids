@@ -142,6 +142,7 @@ body:has(img[src*="cover"]) #langbtn{top:86px;inset-inline-start:12px;inset-inli
 /* v21: sticky bottom nav, home button, explicit record/stop, silence sensing */
 .nav{position:sticky;bottom:0;z-index:15;box-shadow:0 -3px 10px rgba(0,0,0,.06)}
 .nav a{padding:6px 14px;font-size:14px}
+.back,.homeb{white-space:nowrap}
 .homeb{position:absolute;right:12px;top:50px;background:#fff;color:#2689b2;font:800 12px/1 inherit;font-family:inherit;border:0;border-radius:14px;padding:7px 12px;cursor:pointer;box-shadow:0 2px 0 #2689b2}
 html[dir=ltr] .homeb{right:auto;left:12px}
 header.top:has(.homeb){min-height:128px}
@@ -162,3 +163,99 @@ body:has(img[src*="cover"]) #langbtn{top:86px;inset-inline-start:12px;inset-inli
 .runbox .mas{width:64px}.runbox{gap:8px}.lvbar{margin:4px 40px;height:8px}.bar{margin:6px 40px}
 @media (max-width:700px){body:has(header.top:not(:has(.homeb))) #langbtn{top:66px}}
 header.top:not(:has(.homeb)){min-height:0}
+
+/* ================= v22: stars, daily goal, quiz cards, parent gate, certificate, laptop mode ================= */
+.goalcard{margin:10px 14px 0;background:#fff;border-radius:22px;padding:10px 12px;box-shadow:0 4px 0 #d9e6ef;border:3px solid var(--sun)}
+.gr{display:flex;align-items:center;gap:10px}.gst{font-size:26px;color:var(--sun);line-height:1}
+.gt{flex:1}.gt b{display:block;font-size:15px}.gt small{font-size:11px;color:#777}
+.gbar{height:12px;background:#f0e6cf;border-radius:8px;margin-top:8px;overflow:hidden}.gbar i{display:block;height:100%;background:var(--sun);border-radius:8px;transition:width .3s}
+.qprog{text-align:center;font-size:12px;color:#777;font-weight:700;margin-top:10px}
+.listen{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 14px}
+.listen .pl.big{min-width:60px;height:60px;font-size:22px;border-radius:22px;box-shadow:0 4px 0 #c9573a}
+.listen b{font-size:14px;color:#2689b2}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 14px}
+.qcard{border:3px solid #fff;background:#fff;border-radius:22px;padding:14px 8px;font-family:inherit;font-size:20px;font-weight:800;color:var(--ink);box-shadow:0 4px 0 #d9e6ef;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:66px}
+.qcard .qn{font-size:11px;color:#7a8a96;background:#eef4f8;border-radius:8px;padding:2px 6px;flex:none}
+.qcard.ok{background:#DDF1EE;outline:3px solid var(--green);color:#1f7c50}
+.qcard.bad{opacity:.35}
+.blank{display:inline-block;min-width:110px;border-bottom:4px dashed var(--coral);color:var(--teal)}
+.blank.filled{border-bottom-style:solid}
+.fb{text-align:center;font-weight:800;color:var(--teal);margin:6px 12px;min-height:26px;font-size:15px}
+.fb .got{color:var(--sun);font-size:22px}
+.gate{margin:18px 14px;background:#fff;border-radius:26px;padding:16px;box-shadow:0 5px 0 #d9e6ef;border:3px solid #fff;text-align:center}
+.gate .gt2{font-size:20px;font-weight:800;color:#2689b2}
+.gate p{font-size:13px;color:#666;margin:6px 0 12px}
+.gate .gq{font-size:30px;font-weight:800;color:var(--coral);margin:6px 0 12px}
+.tin{font-family:inherit;font-size:20px;font-weight:800;text-align:center;padding:12px;border-radius:16px;border:2px solid #cfe0ee;background:#F3FAFF;width:calc(100% - 28px);margin:0 14px;display:block}
+.gate .tin{width:60%;margin:0 auto 6px}
+.gfb{color:#c62828;font-weight:800;font-size:13px;min-height:18px;margin:4px 0}
+.pstat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 14px}
+.pstat>div{background:#fff;border-radius:18px;padding:8px 4px;text-align:center;box-shadow:0 3px 0 #d9e6ef}
+.pstat b{display:block;font-size:20px;color:#2689b2}.pstat small{font-size:10px;color:#777}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 14px;align-items:end}
+.wd{text-align:center}.wd b{display:block;font-size:12px;color:#2689b2}
+.wd .wb{height:60px;background:#fff;border-radius:10px;display:flex;align-items:flex-end;overflow:hidden;box-shadow:0 3px 0 #d9e6ef}
+.wd .wb i{display:block;width:100%;background:var(--sun);border-radius:10px 10px 0 0;min-height:2px}
+.wd small{display:block;font-size:9px;color:#777;margin-top:3px}
+.kbdhint{text-align:center;font-size:11px;color:#7a8a96;margin:6px 16px}
+.cert{margin:14px;background:#FFFDF3;border:6px double #c9a24a;border-radius:18px;padding:18px 14px;text-align:center;box-shadow:0 6px 0 #e2d6bf}
+.cert .crown{color:var(--sun);font-size:26px;letter-spacing:6px}
+.cert .ct{font-size:28px;font-weight:800;color:#7a5a16;margin:6px 0 2px}
+.cert .csub{font-size:12px;color:#8a6a22}
+.cert .cname{font-size:26px;font-weight:800;color:var(--teal);margin:16px 0 6px;border-bottom:3px dashed #e6c36a;padding-bottom:8px}
+.cert .ctext{font-size:15px;line-height:2;color:#3a3a3a}
+.cert .cfoot{display:flex;justify-content:space-between;gap:10px;margin-top:18px;font-size:12px;color:#6b5200;border-top:2px solid #e6c36a;padding-top:8px}
+.instb{position:fixed;bottom:14px;inset-inline-start:14px;z-index:40;border:0;font-family:inherit;font-weight:800;font-size:13px;background:#fff;color:#2689b2;padding:10px 14px;border-radius:16px;box-shadow:0 4px 0 #d9e6ef;cursor:pointer}
+/* laptop mode */
+body.lap{max-width:none;background:linear-gradient(#DFF4FF 0,#FFF8E7 320px)}
+body.lap #app{max-width:880px;margin:0 auto;width:100%;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+body.lap .btn{font-size:21px;padding:17px}
+body.lap .chip{font-size:19px;padding:14px 24px}
+body.lap .card{padding:16px}
+body.lap .t b{font-size:21px}body.lap .t small{font-size:13px}
+body.lap .q{font-size:30px}
+body.lap .qcard{font-size:24px;min-height:76px}
+body.lap .qgrid{grid-template-columns:1fr 1fr;gap:14px}
+body.lap .nav a{font-size:16px;padding:8px 26px}
+body.lap .mpage{max-width:720px;margin:12px auto}
+body.lap .card:hover,body.lap .qcard:hover,body.lap .chip:hover,body.lap .btn:hover{filter:brightness(.97)}
+body.lap .qcard:focus-visible,body.lap .btn:focus-visible,body.lap .chip:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+body.lap .mas{width:120px}body.lap .frame{width:128px;height:128px}
+body.lap .week .wb{height:90px}
+body.lap .cert{max-width:640px;margin:18px auto}
+@media print{
+ body{background:#fff!important;max-width:none}
+ header.top,.nav,.btn,#langbtn,.homeb,.back,.note,.instb{display:none!important}
+ #app{min-height:0}
+ .cert{margin:0 auto;max-width:640px;box-shadow:none;page-break-inside:avoid}
+}
+
+.qfoot{display:flex;gap:8px;align-items:stretch;margin:6px 14px 10px}
+.qfoot>div{flex:1;display:flex}.qfoot .btn{margin:0;width:auto;flex:1}
+body.lap .hero .tx{text-align:center}
+body.lap .qfoot{margin-bottom:20px}
+
+/* room for the stacked back/home buttons in inner-page headers */
+header.top:has(.homeb){padding-left:96px;padding-right:96px;padding-top:30px}
+html[dir=ltr] header.top:has(.homeb){padding-left:96px;padding-right:96px}
+@media (max-width:380px){header.top:has(.homeb){padding-left:88px;padding-right:88px}}
+.qgrid{margin:8px 14px}
+
+/* compact quiz so it fits a small phone without scrolling */
+.qprog{margin-top:6px}
+.listen{margin:4px 14px}
+.listen .pl.big{min-width:52px;height:52px;font-size:20px}
+.qgrid{gap:8px;margin:8px 14px}
+.qcard{min-height:58px;padding:10px 6px;font-size:19px}
+.qfoot{margin:6px 14px 6px}
+.fb{margin:4px 12px;min-height:24px}
+
+/* v22 fixes: math question direction, headers without a home button clear the photo */
+.gq{direction:ltr;unicode-bidi:isolate}
+header.top:not(:has(.homeb)){padding-left:82px;padding-right:82px}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.dlrow{display:flex;align-items:center;gap:8px;margin:8px 14px 0;background:#fff;border-radius:18px;padding:8px 10px;box-shadow:0 3px 0 #d9e6ef;border:2px solid var(--green)}
+.dlrow .dli{font-size:20px;color:var(--green);font-weight:900;width:24px;text-align:center}
+.dlrow .dlt{flex:1}.dlrow .dlt b{display:block;font-size:14px}.dlrow .dlt small{font-size:11px;color:#777}
+.dlrow .chip{flex:none;padding:8px 16px;font-size:15px}

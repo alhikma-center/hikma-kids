@@ -1,1 +1,25 @@
-{"name":"المصحف المعلم للأطفال","short_name":"المصحف المعلم","lang":"ar","dir":"rtl","start_url":"./","display":"standalone","background_color":"#FAF2E5","theme_color":"#1F8A8A","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}
+{
+ "name": "المصحف المعلم للأطفال",
+ "short_name": "المصحف المعلم",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#FFF8E7",
+ "theme_color": "#1F8A8A",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ],
+ "description": "المصحف المعلم للأطفال: تحفيظ القرآن بصوت الشيخ محمد إبراهيم السكندري، مع ترديد الآيات وتكرارها وألعاب من الآيات المحفوظة. بدون حساب وبدون إعلانات.",
+ "scope": "./",
+ "orientation": "any",
+ "categories": [
+  "education",
+  "kids"
+ ]
+}

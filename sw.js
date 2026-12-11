@@ -1,4 +1,4 @@
-const V='hikma-v21',A='hikma-audio',F=['./','index.html','style.css','app.js','i18n.js','data.js','manifest.json','boy.jpg','girl.jpg','icon.png','cover.jpg','cover-en.jpg','face.jpg','hafs.woff2'];
+const V='hikma-v22',A='hikma-audio',F=['./','index.html','style.css','app.js','i18n.js','data.js','manifest.json','boy.jpg','girl.jpg','icon.png','cover.jpg','cover-en.jpg','face.jpg','hafs.woff2'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!=V&&k!=A)await caches.delete(k);await self.clients.claim();for(const c of await self.clients.matchAll({type:'window'}))try{c.navigate(c.url)}catch(_){}})()));
 async function audio(r){const c=await caches.open(A);let m=await c.match(r.url);if(!m){const res=await fetch(r.url);if(res.ok)await c.put(r.url,res.clone());m=res}
