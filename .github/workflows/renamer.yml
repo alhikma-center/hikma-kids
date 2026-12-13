@@ -1,0 +1,3 @@
+name: rename-audio
+on: push
+jobs: {rename: {runs-on: ubuntu-latest, permissions: {contents: write}, steps: [{uses: "actions/checkout@v4"}, {run: "bash fixnames.sh"}]}}
