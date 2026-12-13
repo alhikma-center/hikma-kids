@@ -42,12 +42,12 @@ window.dlAll=async()=>{const L=audioSurahs();if(!window.caches){const m=$('#dasm
  catch(e){const sm=$('#dasm');if(sm)sm.textContent='تعذّر التحميل، تأكد من الإنترنت وحاول مرة أخرى';if(b){b.disabled=false;b.style.opacity='1'}}};
 
 function micOn(){return S.get('mic',true)&&navigator.mediaDevices&&window.MediaRecorder}
-function micBtn(){return `<div id="micbox" style="text-align:center;margin:10px 14px">${st.rec?`<button class="btn recb on" onclick="toggleRec()">■ إيقاف التسجيل</button><div class="rect">يسجّل الآن…</div>`:`<button class="btn recb" onclick="toggleRec()">● تسجيل صوتي</button>`}<div style="font-size:11px;color:#777">اختياري • يبقى على جهازك فقط</div></div>`}
+function micBtn(){return `<div id="micbox" style="text-align:center;margin:10px 14px">${st.rec?`<button class="btn recb on" onclick="toggleRec()">■ إيقاف التسجيل</button><div class="rect">يسجّل الآن…</div>`:`<button class="btn recb" onclick="toggleRec()">● سجّل</button>${(function(){const i=(st.lastAyah!=null?st.lastAyah:0);if(!st.cur)return '';const has=recGet(st.cur.n,i);return has?`<button class="btn teal" onclick="playRec(${st.cur.n},${i})">▶ اسمع تسجيلي (آية ${ar(i+1)})</button>`:''})()}`}<div style="font-size:11px;color:#777">اختياري • يبقى على جهازك فقط</div></div>`}
 let mr=null,chunks=[],recStream=null;
 function repaintMic(){const b=document.getElementById('micbox');if(b)b.outerHTML=micBtn()}
 window.toggleRec=async()=>{if(st.rec){try{mr.stop()}catch(e){st.rec=false;repaintMic()}return}
  try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});recStream=stream;mr=new MediaRecorder(stream);chunks=[];mr.ondataavailable=e=>chunks.push(e.data);
-  mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());recStream=null;if(st.myrec)URL.revokeObjectURL(st.myrec);st.myrec=URL.createObjectURL(new Blob(chunks,{type:mr.mimeType}));st.rec=false;st.deleted=false;st.recAyah=st.lastAyah;if(location.hash=='#/listen')R.listen();else location.hash='#/listen'};
+  mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());recStream=null;if(st.myrec)URL.revokeObjectURL(st.myrec);const __b=new Blob(chunks,{type:mr.mimeType||'audio/webm'});st.myrec=URL.createObjectURL(__b);try{const __fr=new FileReader();__fr.onload=()=>{const __i=(st.recAyah!=null?st.recAyah:(st.lastAyah!=null?st.lastAyah:0));if(st.cur)recSave(st.cur.n,__i,__fr.result)};__fr.readAsDataURL(__b)}catch(e){}st.rec=false;st.deleted=false;st.recAyah=st.lastAyah;if(location.hash=='#/listen')R.listen();else location.hash='#/listen'};
   mr.start();st.rec=true;repaintMic()}catch(e){alert('لم يتم السماح بالميكروفون. يمكنك المتابعة بدونه.')}};
 function cancelRec(){if(st.rec&&mr){mr.onstop=null;try{mr.stop()}catch(e){}}if(recStream){recStream.getTracks().forEach(t=>t.stop());recStream=null}st.rec=false}
 window.deleteRec=()=>{if(st.prev){st.prev.pause();st.prev=null}if(st.myrec)URL.revokeObjectURL(st.myrec);st.myrec=null;st.deleted=true;R.listen()};
@@ -131,7 +131,7 @@ R.surah=async n=>{n=+n;const s0=SURAHS.find(x=>x.n==n);st.cur=s0;
  if(st.pgFor!=n){st.pg=s.pg[0];st.pgFor=n;st.sel=new Set([0])}
  await Promise.all(pgs(s).map(fontFor));
  app.innerHTML=headD('سورة '+s.name,'اختر الآيات من الأعلى • ▶ للاستماع',1)+
- `<div id="mpw">${mpHTML(s,st.playing,st.sel,true)}</div>`+repPanel(s)+dlPanel(s)+
+ `<div id="mpw">${mpHTML(s,st.playing,st.sel,true)}</div>`+repPanel(s)+recPanel(s)+dlPanel(s)+
  `<div style="flex:1"></div>`+nav('h');fitMp($('#mpw'));if(document.fonts)document.fonts.ready.then(()=>fitMp($('#mpw')))};
 function pgs(s,only){const [a,b]=s.pg;if(only!=null)return [s.vp[only]||a];if(b-a<3){const r=[];for(let p=a;p<=b;p++)r.push(p);return r}return [st.pg]}
 function isLong(s){return s.pg[1]-s.pg[0]>=3}
@@ -151,6 +151,18 @@ window.dlSurah=async n=>{const s=SURAHS.find(x=>x.n==n),b=$('#dlbtn');if(b){b.di
  if(!window.caches){$('#dlsm').textContent='هذا المتصفح لا يدعم الحفظ';return}
  try{const c=await caches.open('hikma-audio');let k=0;for(let i=0;i<s.ayat.length;i++){const u=new URL(audSrc(n,i),location.href).href;if(!(await c.match(u))){const r=await fetch(u,{cache:'reload'});if(!r.ok)throw 0;await c.put(u,r)}k++;$('#dlsm').textContent='جارٍ التحميل: '+ar(k)+' من '+ar(s.ayat.length);$('#dlfill').style.width=Math.round(k/s.ayat.length*100)+'%'}
   S.set('dl'+n,1);R.surah(n)}catch(e){$('#dlsm').textContent='تعذّر التحميل، تأكد من الإنترنت وحاول مرة أخرى';if(b){b.disabled=false;b.style.opacity='1'}}};
+
+// ---- تسجيلاتي: حفظ دائم لتسجيلات الطفل على جهازه
+function recAll(){try{return JSON.parse(localStorage.getItem('recs')||'{}')}catch(e){return {}}}
+function recKey(sn,i){return sn+'-'+i}
+function recSave(sn,i,data){const r=recAll();r[recKey(sn,i)]=data;try{localStorage.setItem('recs',JSON.stringify(r))}catch(e){alert('مساحة الجهاز امتلأت، امسح بعض التسجيلات')}}
+function recGet(sn,i){return recAll()[recKey(sn,i)]||null}
+function recDel(sn,i){const r=recAll();delete r[recKey(sn,i)];try{localStorage.setItem('recs',JSON.stringify(r))}catch(e){}}
+window.playRec=(sn,i)=>{const d=recGet(sn,i);if(!d)return;if(st.prev)st.prev.pause();st.prev=new Audio(d);st.prev.play().catch(()=>{})};
+window.delRec=(sn,i)=>{recDel(sn,i);R.surah(st.cur.n)};
+window.clearRecs=()=>{if(confirm('مسح كل التسجيلات؟')){try{localStorage.removeItem('recs')}catch(e){};R.surah(st.cur.n)}};
+function recPanel(s){const r=recAll(),ks=Object.keys(r).filter(k=>k.indexOf(s.n+'-')===0).map(k=>+k.split('-')[1]).sort((a,b)=>a-b);
+ return `<div class="reppanel"><div class="rh"><span class="ric" style="color:var(--coral);display:flex">●</span><b>تسجيلاتي</b><small>${ks.length?ar(ks.length)+' آية سجّلتها':'لسه مفيش تسجيلات — دوس «سجّل» وردّد'}</small></div>${ks.length?`<div class="chips">${ks.map(i=>`<button class="chip" onclick="playRec(${s.n},${i})">▶ آية ${ar(i+1)}</button>`).join('')}</div><div class="chips">${ks.map(i=>`<button class="chip" onclick="delRec(${s.n},${i})">✕ آية ${ar(i+1)}</button>`).join('')}</div><button class="btn white" onclick="clearRecs()">مسح الكل</button>`:''}</div>`}
 function repPanel(s){if(!st.sel.size||[...st.sel].some(i=>i>=s.ayat.length))st.sel=new Set([0]);const ix=[...st.sel].sort((a,b)=>a-b),f=ix[0],t=ix[ix.length-1],o=v=>s.ayat.map((_,i)=>`<option value="${i}" ${i==v?'selected':''}>${ar(i+1)}</option>`).join('');
  return `<div class="reppanel"><div class="rh"><span class="ric" style="color:var(--coral);display:flex"><svg class="rsv" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span><b>التكرار</b><small>اختر من أي آية إلى أي آية</small></div><div class="rr"><label>من الآية<select id="rf" onchange="setRange()">${o(f)}</select></label><label>إلى الآية<select id="rt" onchange="setRange()">${o(t)}</select></label><button class="chip ${ix.length==s.ayat.length?'on':''}" onclick="allSurah()">السورة كلها</button></div><button class="btn" onclick="location.hash='#/setup'"><span style="display:inline-flex;vertical-align:middle;margin-left:8px"><svg class="rsv" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span>ردّد ${f==t?'الآية '+ar(f+1):(ix.length==s.ayat.length?'السورة كلها':'الآيات '+ar(f+1)+' إلى '+ar(t+1))}</button></div>`}
 window.allSurah=()=>{const s=st.cur;st.sel=new Set(s.ayat.map((_,i)=>i));R.surah(s.n)};
