@@ -462,3 +462,9 @@ header.top h1{max-width:50%!important;font-size:19px!important}
 header.top:has(.pf) h1{max-width:48%!important}
 @media (max-width:365px){header.top h1{font-size:17.5px!important;max-width:46%!important}}
 .chips:has(> .chip:nth-child(3)):not(:has(> .chip:nth-child(4))){display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+
+/* v39: زر الرئيسية في الهيدر اتشال — التنقل من الشريط السفلي، والعنوان لوحده في النص */
+header.top .homeb{display:none!important}
+header.top h1{max-width:74%!important;font-size:19px!important}
+header.top:has(.pf) h1{max-width:64%!important}
+@media (max-width:365px){header.top h1{font-size:17.5px!important;max-width:70%!important}header.top:has(.pf) h1{max-width:60%!important}}
