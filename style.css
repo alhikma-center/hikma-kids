@@ -492,3 +492,6 @@ header.top:has(.pf) h1{max-width:50%!important}
 
 /* v43: مسافة كافية تحت شارة اللغة عشان ما تتراكبش مع المحتوى */
 header.top + .mpage,header.top + .hero,header.top + .sec,header.top + .runbox{margin-top:58px!important}
+
+/* v44: أول بلوك بعد الهيدر ينزل تحت شارة اللغة (البلوك مش .mpage مباشرة) */
+#app > header.top + div{margin-top:58px!important}
