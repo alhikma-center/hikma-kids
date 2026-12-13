@@ -468,3 +468,19 @@ header.top .homeb{display:none!important}
 header.top h1{max-width:74%!important;font-size:19px!important}
 header.top:has(.pf) h1{max-width:64%!important}
 @media (max-width:365px){header.top h1{font-size:17.5px!important;max-width:70%!important}header.top:has(.pf) h1{max-width:60%!important}}
+
+/* v40: عنوان 20px على الشاشات العادية، 17.5px تحت 365 */
+header.top h1{font-size:20px!important;max-width:74%!important}
+header.top:has(.pf) h1{font-size:20px!important;max-width:64%!important}
+@media (max-width:365px){header.top h1,header.top:has(.pf) h1{font-size:17.5px!important}}
+
+/* v41: إصلاحات مراجعة الشيخ — زر رجوع واضح، صورة مش مقصوصة، شارة اللغة تحت الهيدر، الشريط السفلي مش بيغطي حاجة */
+header.top .pf{object-fit:cover!important;object-position:50% 18%!important;left:10px!important;top:6px!important;width:52px!important;height:52px!important;border-radius:14px!important}
+header.top .back{display:inline-flex!important;position:absolute!important;right:10px!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;background:transparent!important;color:#fff!important;border:0!important;box-shadow:none!important;font-size:15px!important;font-weight:800!important;padding:6px 8px!important;min-height:40px!important;align-items:center!important;justify-content:center!important;z-index:6!important;opacity:1!important}
+html[dir=ltr] header.top .back{right:auto!important;left:10px!important}
+header.top h1{max-width:56%!important}
+header.top:has(.pf) h1{max-width:54%!important}
+@media (max-width:365px){header.top h1,header.top:has(.pf) h1{font-size:17px!important;max-width:50%!important}}
+#app{padding-bottom:84px!important}
+#langbtn{top:72px!important;left:auto!important;right:10px!important;inset-inline-start:auto!important;inset-inline-end:10px!important;height:24px!important;font-size:11px!important;padding:4px 10px!important;border-radius:12px!important;border:2px solid #2FA36B!important;background:#fff!important;box-shadow:0 2px 0 #1f7c50!important;line-height:1!important}
+header.top + .mpage,header.top + .hero,header.top + .sec,header.top + .runbox{margin-top:46px!important}
