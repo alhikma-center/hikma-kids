@@ -439,3 +439,15 @@ header.top h1{font-size:20px!important}
 
 /* v34: مجموعة التكرار (6 أزرار) شبكة 3×2 بأزرار 64px في النص */
 .chips:has(> .chip:nth-child(6)){display:grid!important;grid-template-columns:repeat(3,64px)!important;justify-content:center!important;gap:8px!important}
+
+/* v36: إصلاح قص العنوان + مكان زر اللغة + زرار التكرار مش كبير */
+header.top h1{line-height:1.6!important;overflow:visible!important;max-width:58%!important}
+.reppanel .btn{height:44px!important;min-height:44px!important;padding:0 12px!important;font-size:15px!important;font-weight:800!important;border-radius:13px!important;box-shadow:0 3px 0 #d4543a!important;margin:8px 0 4px!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.reppanel .btn svg{width:18px!important;height:18px!important}
+@media (max-width:700px){
+#langbtn{top:66px!important;left:10px!important;inset-inline-start:10px!important;inset-inline-end:auto!important;height:22px!important;font-size:10.5px!important;padding:3px 9px!important;border-radius:11px!important;border:2px solid #2FA36B!important;background:#fff!important;box-shadow:0 2px 0 #1f7c50!important;line-height:1!important}
+header.top + .mpage{margin-top:42px!important}
+header.top + .hero{margin-top:42px!important}
+header.top + .sec{margin-top:42px!important}
+body:has(header.kid) #langbtn{top:66px!important;inset-inline-start:10px!important;inset-inline-end:auto!important}
+}
