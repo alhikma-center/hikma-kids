@@ -406,3 +406,24 @@ header.top .back,header.top .homeb{color:#0B2B36!important;background:#fff!impor
 #app.hm header.top .back,#app.hm header.top .homeb{background:#F0DCA4!important;color:#1A1206!important}
 .chips{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
 .chip{width:100%;text-align:center}
+
+/* تصميم الهيدر: سطر واحد مرتب — رجوع يمين، الرئيسية شمال، والعنوان تحتهم */
+header.top{position:relative!important;min-height:0!important;padding:44px 16px 16px!important}
+header.top .back{position:absolute!important;right:12px!important;top:10px!important;background:transparent!important;color:#fff!important;box-shadow:none!important;border:0!important;font-weight:800!important;font-size:14px!important;opacity:1!important;padding:4px 6px!important}
+header.top .homeb{position:absolute!important;left:12px!important;right:auto!important;top:10px!important;background:transparent!important;color:#fff!important;box-shadow:none!important;border:0!important;font-weight:800!important;font-size:14px!important;padding:4px 6px!important}
+#app.hm header.top .back,#app.hm header.top .homeb{background:transparent!important;color:#fff!important}
+header.top:has(.homeb){min-height:0!important;padding-left:16px!important;padding-right:16px!important}
+/* أزرار متساوية */
+.chips{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(88px,1fr))!important;gap:8px!important;align-items:stretch!important}
+.chip{width:100%!important;text-align:center!important;white-space:nowrap!important;font-size:14px!important;padding:12px 6px!important;height:100%!important}
+
+/* QA: هيدر 64px مرتب + أزرار 3 أعمدة بارتفاع موحد */
+header.top{height:64px!important;min-height:64px!important;padding:0 14px!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;border-radius:0 0 22px 22px!important}
+header.top h1{font-size:19px!important;line-height:1.1!important;margin:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:62%!important}
+header.top p{display:none!important}
+header.top .back{position:absolute!important;left:10px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;background:transparent!important;color:#fff!important;border:0!important;box-shadow:none!important;font-size:14px!important;font-weight:800!important;padding:6px!important;opacity:1!important}
+header.top .homeb{position:absolute!important;right:10px!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;background:transparent!important;color:#fff!important;border:0!important;box-shadow:none!important;font-size:20px!important;font-weight:800!important;padding:6px 8px!important}
+html[dir=ltr] header.top .back{left:auto!important;right:10px!important}
+html[dir=ltr] header.top .homeb{right:auto!important;left:10px!important}
+.chips{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+.chip{min-height:48px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:15px!important;white-space:nowrap!important;padding:6px 4px!important;width:100%!important}
