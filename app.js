@@ -86,7 +86,8 @@ R.listen=()=>{const s=st.cur||SUR(),i=st.lastAyah??0,has=!!st.myrec;
 function nav(a){return `<nav class="nav"><a href="#/" class="${a=='h'?'on':''}">الرئيسية</a>${gOn()?`<a href="#/games" class="${a=='g'?'on':''}">الألعاب</a>`:''}<a href="#/parents" class="${a=='p'?'on':''}">ركن الأهل</a></nav>`}
 function stars(n,t=3){return `<span class="stars">${'★'.repeat(n)}<i>${'★'.repeat(t-n)}</i></span>`}
 window.goBack=()=>{if(history.length>1)history.back();else location.hash='#/'};
-function head(title,sub,back){app.className='';return `<header class="top">${back?`<button class="back" onclick="goBack()">رجوع ›</button><button class="homeb" onclick="location.hash='#/'">⌂ الرئيسية</button>`:''}<img class="pf" src="face.jpg?v=15" alt=""><h1>${title}</h1><p>${sub||''}</p></header>`}
+function head(title,sub,back){app.className='';return `<header class="top">${back?`<button class="back" onclick="goBack()">رجوع ›</button><button class="homeb" onclick="location.hash='#/'">⌂ الرئيسية</button>`:''}<img class="pf" src="face2.jpg?v=16" alt=""><h1>${title}</h1><p>${sub||''}</p></header>`}
+function headD(t,s,b){const h=head(t,s,b);app.className='dk';return h.replace('<header class="top">','<header class="top dk">')}
 R.pick=()=>{app.className='';app.innerHTML=head('أهلًا بك!','مرة واحدة فقط، لتكون كلمات التشجيع مناسبة لك')+
  `<div style="height:20px"></div><button class="card" style="width:calc(100% - 28px);border:0;font-family:inherit" onclick="setG('boy')"><div class="t" style="text-align:center"><b style="font-size:22px">أنا ولد</b><small>تسمع: «أحسنتَ يا بطل»</small></div></button>
  <button class="card" style="width:calc(100% - 28px);border:0;font-family:inherit" onclick="setG('girl')"><div class="t" style="text-align:center"><b style="font-size:22px">أنا بنت</b><small>تسمعين: «أحسنتِ يا بطلة»</small></div></button>
@@ -105,8 +106,8 @@ R.home=()=>{const prog=S.get('prog',{});const tab=st.tab||'amma';
  if(tab=='amma')body=`<div class="sec">جزء عمّ • ابدأ من هنا</div>`+SURAHS.filter(x=>x.n>=78).map(x=>scard(x,prog)).join('');
  else if(tab=='juz')body=`<div class="sec">اختر الجزء</div><div class="jgrid">${JUZ.map((_,k)=>`<button class="jt ${k==29?'amma':''}" onclick="location.hash='#/j/${k+1}'"><b>${ar(k+1)}</b><small>${k==29?'جزء عمّ':'الجزء '+JN[k]}</small></button>`).join('')}</div>`;
  else body=`<div class="sec">سور القرآن الكريم (١١٤)</div>`+SURAHS.map(x=>scard(x,prog)).join('');
- app.innerHTML=`<header class="kid"><div class="hero"><img class="frame" src="face.jpg?v=15" alt=""><div class="tx"><h1>المصحف المعلم للأطفال</h1><b style="font-size:13px;color:#444">للشيخ محمد إبراهيم السكندري</b><small>تطبيق تابع لمركز الحكمة وموقعه</small></div></div></header><div class="runbox" style="margin-top:6px"><img class="mas" src="${g}.jpg" alt=""><div class="bubble">${g=='boy'?'يلا يا بطل، نحفظ سورة جديدة!':'يلا يا بطلة، نحفظ سورة جديدة!'}</div></div>`+goalCard()+dlRow()+tabs+body+(lapOn()?`<div class="kbdhint">⌨ الأسهم للتنقل بين الصفحات • ١-٤ لاختيار الإجابة • Esc للرجوع</div>`:'')+`<div style="flex:1"></div><div style="text-align:center;font-size:10px;color:#888;margin:10px 16px">© جميع الحقوق محفوظة لمركز الحكمة وموقعه</div><div style="text-align:center;font-size:10px;color:#888;margin:0 16px 10px;line-height:1.7">خط المصحف: DigitalKhatt New Madina (رخصة حرة OFL)<br>نص المصحف: King Fahd Complex — Quran data provided by Quran Foundation (quran.com)</div>`+nav('h')};
-R.juz=j=>{j=+j;const prog=S.get('prog',{});app.innerHTML=head(jname(j),'اختر السورة',1)+juzSurahs(j).map(x=>scard(x,prog)).join('')+`<div style="flex:1"></div>`+nav('h')};
+ app.innerHTML=`<header class="kid"><div class="hero"><img class="frame" src="face2.jpg?v=16" alt=""><div class="tx"><h1>المصحف المعلم للأطفال</h1><b style="font-size:13px;color:#444">للشيخ محمد إبراهيم السكندري</b><small>تطبيق تابع لمركز الحكمة وموقعه</small></div></div></header><div class="runbox" style="margin-top:6px"><img class="mas" src="${g}.jpg" alt=""><div class="bubble">${g=='boy'?'يلا يا بطل، نحفظ سورة جديدة!':'يلا يا بطلة، نحفظ سورة جديدة!'}</div></div>`+goalCard()+dlRow()+tabs+body+(lapOn()?`<div class="kbdhint">⌨ الأسهم للتنقل بين الصفحات • ١-٤ لاختيار الإجابة • Esc للرجوع</div>`:'')+`<div style="flex:1"></div><div style="text-align:center;font-size:10px;color:#888;margin:10px 16px">© جميع الحقوق محفوظة لمركز الحكمة وموقعه</div><div style="text-align:center;font-size:10px;color:#888;margin:0 16px 10px;line-height:1.7">خط المصحف: DigitalKhatt New Madina (رخصة حرة OFL)<br>نص المصحف: King Fahd Complex — Quran data provided by Quran Foundation (quran.com)</div>`+nav('h')};
+R.juz=j=>{j=+j;const prog=S.get('prog',{});app.innerHTML=headD(jname(j),'اختر السورة',1)+juzSurahs(j).map(x=>scard(x,prog)).join('')+`<div style="flex:1"></div>`+nav('h')};
 const FL={},LD={};
 async function dkReady(){try{await document.fonts.load('16px dk');await document.fonts.ready}catch(e){}}
 function fontFor(){return dkReady()}
@@ -126,12 +127,12 @@ function loadScript(src){if(LD[src])return LD[src];return LD[src]=new Promise((o
 async function ensure(n){const s=SURAHS.find(x=>x.n==n);if(!s||s.vp)return s;const ps=[];if(!s.ayat)ps.push(loadScript(`t${n}.js`));const k0=Math.floor((s.pg[0]-1)/20),k1=Math.floor((s.pg[1]-1)/20);for(let k=k0;k<=k1;k++)ps.push(loadScript(`m${k}.js`));
  await Promise.all(ps);if(!s.ayat)s.ayat=TX[n];s.vp={};for(let p=s.pg[0];p<=s.pg[1];p++)for(const o of MP[p]||[])if(o.w)for(const w of o.w){const [a,b]=w[0].split(':').map(Number);if(a==n&&!(b-1 in s.vp))s.vp[b-1]=p}return s}
 R.surah=async n=>{n=+n;const s0=SURAHS.find(x=>x.n==n);st.cur=s0;
- if(!s0.vp){app.innerHTML=head('سورة '+s0.name,'جارٍ التحميل…',1)+'<div class="note" style="margin-top:40px">جارٍ تحميل صفحات السورة…</div>'+nav('h')}
- let s;try{s=await ensure(n)}catch(e){console.log('ENSURE',e&&e.message);app.innerHTML=head('سورة '+s0.name,'',1)+'<div class="note" style="margin-top:30px">تعذّر تحميل السورة. تأكد من الإنترنت وحاول مرة أخرى. السور التي فتحتها من قبل تعمل بدون إنترنت.</div><button class="btn teal" onclick="R.surah('+n+')">حاول مرة أخرى</button>'+nav('h');return}
+ if(!s0.vp){app.innerHTML=headD('سورة '+s0.name,'جارٍ التحميل…',1)+'<div class="note" style="margin-top:40px">جارٍ تحميل صفحات السورة…</div>'+nav('h')}
+ let s;try{s=await ensure(n)}catch(e){console.log('ENSURE',e&&e.message);app.innerHTML=headD('سورة '+s0.name,'',1)+'<div class="note" style="margin-top:30px">تعذّر تحميل السورة. تأكد من الإنترنت وحاول مرة أخرى. السور التي فتحتها من قبل تعمل بدون إنترنت.</div><button class="btn teal" onclick="R.surah('+n+')">حاول مرة أخرى</button>'+nav('h');return}
  if(location.hash!='#/s/'+n)return;
  if(st.pgFor!=n){st.pg=s.pg[0];st.pgFor=n;st.sel=new Set([0])}
  await Promise.all(pgs(s).map(fontFor));
- app.innerHTML=head('سورة '+s.name,'اختر الآيات من الأعلى • ▶ للاستماع',1)+
+ app.innerHTML=headD('سورة '+s.name,'اختر الآيات من الأعلى • ▶ للاستماع',1)+
  `<div id="mpw">${mpHTML(s,st.playing,st.sel,true)}</div>`+repPanel(s)+dlPanel(s)+
  `<div style="flex:1"></div>`+nav('h');fitMp($('#mpw'));if(document.fonts)document.fonts.ready.then(()=>fitMp($('#mpw')))};
 function pgs(s,only){const [a,b]=s.pg;if(only!=null)return [s.vp[only]||a];if(b-a<3){const r=[];for(let p=a;p<=b;p++)r.push(p);return r}return [st.pg]}
@@ -334,3 +335,30 @@ applyLap();
 window.addEventListener('resize',()=>fitMp($('#mpw')));
 window.addEventListener('orientationchange',()=>setTimeout(()=>fitMp($('#mpw')),300));
 
+R.home0=R.home;
+R.home=()=>{const prog=S.get('prog',{});const tab=st.tab||'amma';
+ const keys=Object.keys(prog).map(Number).filter(n=>SURAHS.some(x=>x.n==n)).sort((a,b)=>b-a);
+ const last=keys.length?keys[0]:78,ls=SURAHS.find(x=>x.n==last)||SURAHS[0];
+ const done=(prog[last]&&prog[last].ayat)?prog[last].ayat.length:0;
+ const pct=Math.round(done/Math.max(1,ls.count)*100);
+ const ready=SURAHS.filter(x=>x.ayat&&x.ayat.length).length;
+ const tabs=`<div class="tabs" id="hmtabs">${[['amma','جزء عمّ'],['juz','الأجزاء'],['all','كل السور']].map(([k,l])=>`<button class="tb ${tab==k?'on':''}" onclick="setTab('${k}')">${l}</button>`).join('')}</div>`;
+ let body='';
+ if(tab=='amma')body=`<div class="sec">جزء عمّ • ابدأ من هنا</div>`+SURAHS.filter(x=>x.n>=78).map(x=>scard(x,prog)).join('');
+ else if(tab=='juz')body=`<div class="sec">اختر الجزء</div><div class="jgrid">${JUZ.map((_,k)=>`<button class="jt ${k==29?'amma':''}" onclick="location.hash='#/j/${k+1}'"><b>${ar(k+1)}</b><small>${k==29?'جزء عمّ':'الجزء '+JN[k]}</small></button>`).join('')}</div>`;
+ else body=`<div class="sec">سور القرآن الكريم (١١٤)</div>`+SURAHS.map(x=>scard(x,prog)).join('');
+ const hh=`<div class="hh"><div class="glow"></div><div class="glow2"></div>
+  <div class="hd"><div class="mono">ح</div><div class="t">مركز الحكمة</div><button class="menu" onclick="document.getElementById('hmtabs').scrollIntoView({behavior:'smooth'})">☰</button></div>
+  <h1>المصحف المعلّم للأطفال</h1>
+  <div class="hero"><img src="portrait.jpg?v=16" alt=""><div class="tag" onclick="document.getElementById('langbtn').click()">${(document.documentElement.lang=='en'?'عربي':'English')}</div><div class="nm">الشيخ محمد إبراهيم السكندري</div></div>
+  <div class="glass" onclick="location.hash='#/s/${ls.n}'"><div class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+   <div class="tx"><b>أكمل من حيث وقفت</b><span>سورة ${ls.name} · الآية ${ar(done+1>ls.count?ls.count:done+1)}</span></div><div class="pc">${ar(pct)}٪</div></div>
+  <div class="stats"><div class="s"><b>${ar(30)}</b><span>جزء</span></div><div class="s"><b>${ar(114)}</b><span>سورة</span></div><div class="s"><b>${ar(ready)}</b><span>بصوت الشيخ</span></div></div>
+  <div class="lst">
+   <div class="lr" onclick="document.getElementById('hmtabs').scrollIntoView({behavior:'smooth'})"><div class="ic" style="background:rgba(47,163,107,.16)">📖</div><div class="lt"><b>الفهرس</b><span>١١٤ سورة · جزء عمّ جاهز</span></div><span style="color:rgba(255,255,255,.3)">‹</span></div>
+   <div class="lr" onclick="location.hash='#/games'"><div class="ic" style="background:rgba(200,162,74,.16)">★</div><div class="lt"><b>رحلة الكنز</b><span>لعبة تحفيز الحفظ</span></div><span style="color:rgba(255,255,255,.3)">‹</span></div>
+  </div>
+  <button class="cta" onclick="location.hash='#/s/${ls.n}'">▶ ابدأ الحفظ</button>
+ </div>`;
+ app.className='hm';
+ app.innerHTML=hh+tabs+body+(lapOn()?`<div class="kbdhint">⌨ الأسهم للتنقل بين الصفحات • ١-٤ لاختيار الإجابة • Esc للرجوع</div>`:'')+`<div style="flex:1"></div><div style="text-align:center;font-size:10px;color:rgba(255,255,255,.4);margin:10px 16px">© جميع الحقوق محفوظة لمركز الحكمة وموقعه</div><div style="text-align:center;font-size:10px;color:rgba(255,255,255,.35);margin:0 16px 10px;line-height:1.7">خط المصحف: DigitalKhatt New Madina (رخصة حرة OFL)<br>نص المصحف: King Fahd Complex — Quran data provided by Quran Foundation (quran.com)</div>`+nav('h')};
