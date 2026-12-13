@@ -350,7 +350,7 @@ R.home=()=>{const prog=S.get('prog',{});const tab=st.tab||'amma';
  const hh=`<div class="hh"><div class="glow"></div><div class="glow2"></div>
   <div class="hd"><div class="mono">ح</div><div class="t">مركز الحكمة</div><button class="menu" onclick="document.getElementById('hmtabs').scrollIntoView({behavior:'smooth'})">☰</button></div>
   <h1>المصحف المعلّم للأطفال</h1>
-  <div class="hero"><img src="portrait.jpg?v=16" alt=""><div class="tag" onclick="document.getElementById('langbtn').click()">${(document.documentElement.lang=='en'?'عربي':'English')}</div><div class="nm">الشيخ محمد إبراهيم السكندري</div></div>
+  <div class="hero"><img src="portrait.jpg?v=17" alt=""><div class="tag" onclick="document.getElementById('langbtn').click()">${(document.documentElement.lang=='en'?'عربي':'English')}</div><div class="nm">الشيخ محمد إبراهيم السكندري</div></div>
   <div class="glass" onclick="location.hash='#/s/${ls.n}'"><div class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
    <div class="tx"><b>أكمل من حيث وقفت</b><span>سورة ${ls.name} · الآية ${ar(done+1>ls.count?ls.count:done+1)}</span></div><div class="pc">${ar(pct)}٪</div></div>
   <div class="stats"><div class="s"><b>${ar(30)}</b><span>جزء</span></div><div class="s"><b>${ar(114)}</b><span>سورة</span></div><div class="s"><b>${ar(ready)}</b><span>بصوت الشيخ</span></div></div>
