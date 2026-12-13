@@ -158,7 +158,7 @@ window.setRange=()=>{let f=+$('#rf').value,t=+$('#rt').value;if(t<f)t=f;st.sel=n
 window.tog=i=>{if(st.sel.has(i)&&st.sel.size>1)st.sel.delete(i);else st.sel.add(i);R.surah(st.cur.n)};
 R.setup=()=>{const idx=[...st.sel].sort((a,b)=>a-b);
  app.innerHTML=head('إعدادات الترديد',idx.length?`من الآية ${ar(idx[0]+1)} إلى ${ar(idx[idx.length-1]+1)}`:'',1)+
- `<div class="sec">كم مرة نردّد؟</div><div class="chips">${[1,3,25].map(c=>`<button class="chip ${st.count==c?'on':''}" onclick="st.count=${c};R.setup()">${ar(c)}</button>`).join('')}</div>
+ `<div class="sec">كم مرة نردّد؟</div><div class="chips">${[1,2,3,5,10,20].map(c=>`<button class="chip ${st.count==c?'on':''}" onclick="st.count=${c};R.setup()">${ar(c)}</button>`).join('')}</div>
  <div class="sec">وقفة الترديد (بعد قراءة الشيخ)</div><div class="chips">${[[1,'وقفة الشيخ'],[1.6,'وقفة أطول'],[2.4,'وقفة طويلة']].map(([g,l])=>`<button class="chip ${st.gapx==g?'on':''}" onclick="st.gapx=${g};R.setup()">${l}</button>`).join('')}</div>
  <div class="sec">ماذا أسمع؟</div><div class="chips">${[['both','الشيخ ثم أنا أردّد'],['only','الشيخ فقط']].map(([m,l])=>`<button class="chip ${st.mode==m?'on':''}" onclick="st.mode='${m}';R.setup()">${l}</button>`).join('')}</div>
  ${micOn()&&st.mode=='both'?`<div class="sec">متى ننتقل للآية التالية؟</div><div class="chips">${[[true,'لما أسكت (بالميكروفون)'],[false,'بعد وقفة ثابتة']].map(([v,l])=>`<button class="chip ${S.get('auto',true)==v?'on':''}" onclick="S.set('auto',${v});R.setup()">${l}</button>`).join('')}</div><div class="note">نسمعك بالميكروفون لنعرف أنك خلصت لما تسكت. الصوت لا يُسجَّل ولا يُرفع.</div>`:''}
