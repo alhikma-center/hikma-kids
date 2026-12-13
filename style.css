@@ -394,3 +394,9 @@ body:has(#app .pk){background:#0A1519}
 body:has(#app .pk) #langbtn{display:block;top:18px;left:14px;right:auto;inset-inline-start:auto;inset-inline-end:auto;background:rgba(255,255,255,.12);color:#F0DCA4;border:0;font-size:10px;padding:6px 11px;border-radius:10px;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.pk .half .ic{animation:none}}
 @media (max-width:365px){.pk .half b{font-size:21px}.pk .half small{font-size:10.5px}.pk .half .ic{width:84px;height:84px}.pk .half{padding:140px 6px 120px}}
+
+/* header actions: back and home as two separate, tappable text buttons, no box around them */
+header.top .back{top:12px;right:12px;min-width:84px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+header.top .homeb{top:58px;right:12px;min-width:84px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+header.top .back,header.top .homeb{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html[dir=ltr] header.top .back,html[dir=ltr] header.top .homeb{right:auto;left:12px}
