@@ -489,3 +489,6 @@ header.top + .mpage,header.top + .hero,header.top + .sec,header.top + .runbox{ma
 header.top:has(.pf) .back{display:inline-flex!important;visibility:visible!important;opacity:1!important}
 header.top:has(.pf) h1{max-width:50%!important}
 @media (max-width:365px){header.top:has(.pf) h1{max-width:46%!important}}
+
+/* v43: مسافة كافية تحت شارة اللغة عشان ما تتراكبش مع المحتوى */
+header.top + .mpage,header.top + .hero,header.top + .sec,header.top + .runbox{margin-top:58px!important}
