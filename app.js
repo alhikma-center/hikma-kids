@@ -5,7 +5,7 @@ const qp=new URLSearchParams(location.search); if(qp.get('g'))S.set('gender',qp.
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 if(qp.get('seed')){S.set('prog',{78:{stars:2,ayat:[0,1,2,3,4,5]},99:{stars:1,ayat:[0,1,2]}});S.set('bal',60);S.set('earn',{d:new Date().toISOString().slice(0,10),s:60})}
 if(qp.get('off'))S.set('games',false);
-let st={sel:new Set(),count:1,gapx:1,mode:'both',run:null};
+let st={sel:new Set(),count:1,gapx:1,mode:'both',run:null,autoStop:true};
 const gender=()=>S.get('gender',null);
 const PRAISE={boy:{h:'أحسنتَ يا بطل!',s:n=>`ما شاء الله، رددتَ الآيات ${n}`,again:'أعِد المحاولة يا بطل'},girl:{h:'أحسنتِ يا بطلة!',s:n=>`ما شاء الله، رددتِ الآيات ${n}`,again:'أعِدي المحاولة يا بطلة'}};
 function gOn(){return S.get('games',true)}
@@ -66,14 +66,15 @@ function closeSense(){if(st.tick){clearInterval(st.tick);st.tick=null}const x=st
 function turn(s,idx,i,rep,w){const fixed=(1200+w*350)*st.gapx,run=st.run;
  if(!st.sense){paintRun(s,idx,i,rep,'دورك الآن، رَدِّد');return sleep(fixed)}
  paintRun(s,idx,i,rep,'دورك الآن، رَدِّد',true);st.skip=false;
- return new Promise(res=>{const t0=performance.now();let spoke=false,voiced=0,last=0,sp0=0;const HOLD=1500,noSpeech=fixed*1.5+2500;
+ return new Promise(res=>{const t0=performance.now();let spoke=false,voiced=0,last=0,sp0=0;const HOLD=(st.autoStop===false?1e9:2800),noSpeech=fixed*1.5+2500;
   const done=()=>{clearInterval(st.tick);st.tick=null;st.skip=false;res()};
   st.tick=setInterval(()=>{if(run.stop||!st.sense){clearInterval(st.tick);st.tick=null;return}
-   const now=performance.now(),el=now-t0,r=st.sense.rms();st.floor=Math.min(st.floor*1.0005+1e-6,r);const thr=Math.max(0.012,st.floor*3);
+   const now=performance.now(),el=now-t0,r=st.sense.rms();st.floor=Math.min(st.floor*1.0005+1e-6,r);const thr=Math.max(0.008,st.floor*2.2);
    const lv=document.getElementById('lvf');if(lv)lv.style.width=Math.min(100,r/thr*45)+'%';
    st.dbg={r:+r.toFixed(4),thr:+thr.toFixed(4),spoke,voiced,el:Math.round(el)};if(el<350)return;
    if(r>thr){voiced+=50;last=now;if(voiced>=250&&!spoke){spoke=true;sp0=now}}else if(voiced>0&&!spoke)voiced=Math.max(0,voiced-25);
-   if(st.skip||(spoke&&now-last>HOLD)||(spoke&&now-sp0>fixed*3+8000)||(!spoke&&el>noSpeech)||el>90000)done()},50)})}
+   if(st.skip||(spoke&&now-last>HOLD)||(spoke&&now-sp0>fixed*3+8000)||(!spoke&&el>noSpeech)||el>300000)done()},50)})}
+window.finishTurn=()=>{st.skip=true};
 window.pauseRun=()=>{if(st.run)st.run.stop=true;stopAll()};
 R.listen=()=>{const s=st.cur||SUR(),i=st.lastAyah??0,has=!!st.myrec;
  app.innerHTML=head('استمع لنفسك','قارن بين الشيخ وصوتك',1)+`<div class="card" style="cursor:default;justify-content:center;margin-top:18px"><div class="q" style="font-size:26px;text-align:center">${s.ayat[i]} ﴿${ar(i+1)}﴾</div></div>
@@ -171,7 +172,7 @@ window.tog=i=>{if(st.sel.has(i)&&st.sel.size>1)st.sel.delete(i);else st.sel.add(
 R.setup=()=>{const idx=[...st.sel].sort((a,b)=>a-b);
  app.innerHTML=head('إعدادات الترديد',idx.length?`من الآية ${ar(idx[0]+1)} إلى ${ar(idx[idx.length-1]+1)}`:'',1)+
  `<div class="sec">كم مرة نردّد؟</div><div class="chips">${[1,2,3,5,10,20].map(c=>`<button class="chip ${st.count==c?'on':''}" onclick="st.count=${c};R.setup()">${ar(c)}</button>`).join('')}</div>
- <div class="sec">وقفة الترديد (بعد قراءة الشيخ)</div><div class="chips">${[[1,'وقفة الشيخ'],[1.6,'وقفة أطول'],[2.4,'وقفة طويلة']].map(([g,l])=>`<button class="chip ${st.gapx==g?'on':''}" onclick="st.gapx=${g};R.setup()">${l}</button>`).join('')}</div>
+ <div class="sec">إيقاف تلقائي لما أسكت؟</div><div class="chips">${[[true,"نعم، أوقف لما أسكت"],[false,"لأ، أنا أوقف بنفسي"]].map(([v,l])=>`<button class="chip ${!!st.autoStop===v?"on":""}" onclick="st.autoStop=${v};R.setup()">${l}</button>`).join("")}</div><div class="sec">وقفة الترديد (بعد قراءة الشيخ)</div><div class="chips">${[[1,'وقفة الشيخ'],[1.6,'وقفة أطول'],[2.4,'وقفة طويلة']].map(([g,l])=>`<button class="chip ${st.gapx==g?'on':''}" onclick="st.gapx=${g};R.setup()">${l}</button>`).join('')}</div>
  <div class="sec">ماذا أسمع؟</div><div class="chips">${[['both','الشيخ ثم أنا أردّد'],['only','الشيخ فقط']].map(([m,l])=>`<button class="chip ${st.mode==m?'on':''}" onclick="st.mode='${m}';R.setup()">${l}</button>`).join('')}</div>
  ${micOn()&&st.mode=='both'?`<div class="sec">متى ننتقل للآية التالية؟</div><div class="chips">${[[true,'لما أسكت (بالميكروفون)'],[false,'بعد وقفة ثابتة']].map(([v,l])=>`<button class="chip ${S.get('auto',true)==v?'on':''}" onclick="S.set('auto',${v});R.setup()">${l}</button>`).join('')}</div><div class="note">نسمعك بالميكروفون لنعرف أنك خلصت لما تسكت. الصوت لا يُسجَّل ولا يُرفع.</div>`:''}
  <div style="flex:1"></div><button class="btn" onclick="start()">ابدأ الترديد ▶</button>`+nav('h')};
