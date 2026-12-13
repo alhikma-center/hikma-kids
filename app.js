@@ -86,11 +86,11 @@ R.listen=()=>{const s=st.cur||SUR(),i=st.lastAyah??0,has=!!st.myrec;
 function nav(a){return `<nav class="nav"><a href="#/" class="${a=='h'?'on':''}">الرئيسية</a>${gOn()?`<a href="#/games" class="${a=='g'?'on':''}">الألعاب</a>`:''}<a href="#/parents" class="${a=='p'?'on':''}">ركن الأهل</a></nav>`}
 function stars(n,t=3){return `<span class="stars">${'★'.repeat(n)}<i>${'★'.repeat(t-n)}</i></span>`}
 window.goBack=()=>{if(history.length>1)history.back();else location.hash='#/'};
-function head(title,sub,back){return `<header class="top">${back?`<button class="back" onclick="goBack()">رجوع ›</button><button class="homeb" onclick="location.hash='#/'">⌂ الرئيسية</button>`:''}<img class="pf" src="face.jpg?v=15" alt=""><h1>${title}</h1><p>${sub||''}</p></header>`}
-R.pick=()=>app.innerHTML=head('أهلًا بك!','مرة واحدة فقط، لتكون كلمات التشجيع مناسبة لك')+
+function head(title,sub,back){app.className='';return `<header class="top">${back?`<button class="back" onclick="goBack()">رجوع ›</button><button class="homeb" onclick="location.hash='#/'">⌂ الرئيسية</button>`:''}<img class="pf" src="face.jpg?v=15" alt=""><h1>${title}</h1><p>${sub||''}</p></header>`}
+R.pick=()=>{app.className='';app.innerHTML=head('أهلًا بك!','مرة واحدة فقط، لتكون كلمات التشجيع مناسبة لك')+
  `<div style="height:20px"></div><button class="card" style="width:calc(100% - 28px);border:0;font-family:inherit" onclick="setG('boy')"><div class="t" style="text-align:center"><b style="font-size:22px">أنا ولد</b><small>تسمع: «أحسنتَ يا بطل»</small></div></button>
  <button class="card" style="width:calc(100% - 28px);border:0;font-family:inherit" onclick="setG('girl')"><div class="t" style="text-align:center"><b style="font-size:22px">أنا بنت</b><small>تسمعين: «أحسنتِ يا بطلة»</small></div></button>
- <div class="note">يُحفظ اختيارك على هذا الجهاز فقط. بدون اسم وبدون حساب.</div>`;
+ <div class="note">يُحفظ اختيارك على هذا الجهاز فقط. بدون اسم وبدون حساب.</div>`;};
 window.setG=g=>{S.set('gender',g);location.hash='#/'};
 const JUZ=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
 const JN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون','عمّ'];
@@ -105,13 +105,24 @@ R.home=()=>{const prog=S.get('prog',{});const tab=st.tab||'amma';
  if(tab=='amma')body=`<div class="sec">جزء عمّ • ابدأ من هنا</div>`+SURAHS.filter(x=>x.n>=78).map(x=>scard(x,prog)).join('');
  else if(tab=='juz')body=`<div class="sec">اختر الجزء</div><div class="jgrid">${JUZ.map((_,k)=>`<button class="jt ${k==29?'amma':''}" onclick="location.hash='#/j/${k+1}'"><b>${ar(k+1)}</b><small>${k==29?'جزء عمّ':'الجزء '+JN[k]}</small></button>`).join('')}</div>`;
  else body=`<div class="sec">سور القرآن الكريم (١١٤)</div>`+SURAHS.map(x=>scard(x,prog)).join('');
- app.innerHTML=`<header class="kid"><div class="hero"><img class="frame" src="face.jpg?v=15" alt=""><div class="tx"><h1>المصحف المعلم للأطفال</h1><b style="font-size:13px;color:#444">للشيخ محمد إبراهيم السكندري</b><small>تطبيق تابع لمركز الحكمة وموقعه</small></div></div></header><div class="runbox" style="margin-top:6px"><img class="mas" src="${g}.jpg" alt=""><div class="bubble">${g=='boy'?'يلا يا بطل، نحفظ سورة جديدة!':'يلا يا بطلة، نحفظ سورة جديدة!'}</div></div>`+goalCard()+dlRow()+tabs+body+(lapOn()?`<div class="kbdhint">⌨ الأسهم للتنقل بين الصفحات • ١-٤ لاختيار الإجابة • Esc للرجوع</div>`:'')+`<div style="flex:1"></div><div style="text-align:center;font-size:10px;color:#888;margin:10px 16px">© جميع الحقوق محفوظة لمركز الحكمة وموقعه</div><div style="text-align:center;font-size:10px;color:#888;margin:0 16px 10px;line-height:1.7">شكرًا لمجمع الملك فهد لطباعة المصحف الشريف (نص المصحف وخطوطه)<br>Quran data provided by Quran Foundation (quran.com)</div>`+nav('h')};
+ app.innerHTML=`<header class="kid"><div class="hero"><img class="frame" src="face.jpg?v=15" alt=""><div class="tx"><h1>المصحف المعلم للأطفال</h1><b style="font-size:13px;color:#444">للشيخ محمد إبراهيم السكندري</b><small>تطبيق تابع لمركز الحكمة وموقعه</small></div></div></header><div class="runbox" style="margin-top:6px"><img class="mas" src="${g}.jpg" alt=""><div class="bubble">${g=='boy'?'يلا يا بطل، نحفظ سورة جديدة!':'يلا يا بطلة، نحفظ سورة جديدة!'}</div></div>`+goalCard()+dlRow()+tabs+body+(lapOn()?`<div class="kbdhint">⌨ الأسهم للتنقل بين الصفحات • ١-٤ لاختيار الإجابة • Esc للرجوع</div>`:'')+`<div style="flex:1"></div><div style="text-align:center;font-size:10px;color:#888;margin:10px 16px">© جميع الحقوق محفوظة لمركز الحكمة وموقعه</div><div style="text-align:center;font-size:10px;color:#888;margin:0 16px 10px;line-height:1.7">خط المصحف: DigitalKhatt New Madina (رخصة حرة OFL)<br>نص المصحف: King Fahd Complex — Quran data provided by Quran Foundation (quran.com)</div>`+nav('h')};
 R.juz=j=>{j=+j;const prog=S.get('prog',{});app.innerHTML=head(jname(j),'اختر السورة',1)+juzSurahs(j).map(x=>scard(x,prog)).join('')+`<div style="flex:1"></div>`+nav('h')};
 const FL={},LD={};
-function fontFor(p){if(FL[p])return FL[p];const loc=[582,583,599,603].includes(p),url=loc?`p${p}.woff2`:`https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p${p}.woff2`;
- let f;try{f=new FontFace('p'+p,`url(${url})`);document.fonts.add(f)}catch(e){return Promise.resolve()}
- return FL[p]=Promise.race([f.load(),new Promise(r=>setTimeout(r,7000))]).catch(()=>{delete FL[p];try{document.fonts.delete(f)}catch(_){}})}
-function loadScript(src){if(LD[src])return LD[src];return LD[src]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=src+'?v=15';e.onload=ok;e.onerror=()=>{delete LD[src];no(new Error(src))};document.head.appendChild(e)})}
+async function dkReady(){try{await document.fonts.load('16px dk');await document.fonts.ready}catch(e){}}
+function fontFor(){return dkReady()}
+function fitMp(w){if(!w)return;
+ const host=w.querySelector('.minner')||w,els=[...host.querySelectorAll('.ml')];if(!els.length)return;
+ if(!host.dataset.fs)host.dataset.fs=parseFloat(getComputedStyle(els[0]).fontSize)||20;
+ const base=parseFloat(host.dataset.fs);
+ const meas=()=>{let need=0,avail=0;els.forEach(el=>{if(el.clientWidth>avail)avail=el.clientWidth;let s=0;el.querySelectorAll('.mw').forEach(x=>s+=x.getBoundingClientRect().width);if(s>need)need=s});return{need,avail}};
+ const set=f=>host.querySelectorAll('.ml,.mh,.mb').forEach(el=>el.style.fontSize=f+'px');
+ set(base);
+ const m=meas();if(!(m.need>0&&m.avail>0))return;
+ let sc=Math.max(0.5,Math.min(1.15,m.avail*0.99/m.need));
+ set(+(base*sc).toFixed(2));
+ for(let k=0;k<3;k++){const x=meas();if(x.need<=x.avail)break;sc=sc*x.avail*0.99/x.need;set(+(base*sc).toFixed(2))}
+ document.title='DBG fs='+getComputedStyle(els[0]).fontSize+' need='+Math.round(need)+' avail='+Math.round(avail)+' sc='+sc.toFixed(3)+' doc='+document.documentElement.scrollWidth+'/'+window.innerWidth+' body='+document.body.clientWidth;}
+function loadScript(src){if(LD[src])return LD[src];return LD[src]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=src+'?v=16';e.onload=ok;e.onerror=()=>{delete LD[src];no(new Error(src))};document.head.appendChild(e)})}
 async function ensure(n){const s=SURAHS.find(x=>x.n==n);if(!s||s.vp)return s;const ps=[];if(!s.ayat)ps.push(loadScript(`t${n}.js`));const k0=Math.floor((s.pg[0]-1)/20),k1=Math.floor((s.pg[1]-1)/20);for(let k=k0;k<=k1;k++)ps.push(loadScript(`m${k}.js`));
  await Promise.all(ps);if(!s.ayat)s.ayat=TX[n];s.vp={};for(let p=s.pg[0];p<=s.pg[1];p++)for(const o of MP[p]||[])if(o.w)for(const w of o.w){const [a,b]=w[0].split(':').map(Number);if(a==n&&!(b-1 in s.vp))s.vp[b-1]=p}return s}
 R.surah=async n=>{n=+n;const s0=SURAHS.find(x=>x.n==n);st.cur=s0;
@@ -122,17 +133,18 @@ R.surah=async n=>{n=+n;const s0=SURAHS.find(x=>x.n==n);st.cur=s0;
  await Promise.all(pgs(s).map(fontFor));
  app.innerHTML=head('سورة '+s.name,'اختر الآيات من الأعلى • ▶ للاستماع',1)+
  `<div id="mpw">${mpHTML(s,st.playing,st.sel,true)}</div>`+repPanel(s)+dlPanel(s)+
- `<div style="flex:1"></div>`+nav('h')};
+ `<div style="flex:1"></div>`+nav('h');fitMp($('#mpw'));if(document.fonts)document.fonts.ready.then(()=>fitMp($('#mpw')))};
 function pgs(s,only){const [a,b]=s.pg;if(only!=null)return [s.vp[only]||a];if(b-a<3){const r=[];for(let p=a;p<=b;p++)r.push(p);return r}return [st.pg]}
 function isLong(s){return s.pg[1]-s.pg[0]>=3}
 function mpLines(p,cur,sel,n,tap){const L=MP[p]||[];return (p==1&&n==1?'<div class="mh">سورة الفاتحة</div>':'')+L.map((o,k)=>{if(o.h){const nx=L[k+1];return nx&&nx.w&&+nx.w[0][0].split(':')[0]==n?`<div class="mh">سورة ${o.h}</div>${o.b?`<div class="mb">${BISM}</div>`:''}`:''}
  if(!o.w.some(w=>+w[0].split(':')[0]==n))return '';
- return `<div class="ml">${o.w.map(([k,c,end])=>{const [sn,vn]=k.split(':').map(Number),mine=sn==n,i=vn-1;return `<span class="mw ${mine?'v':''} ${mine&&sel&&sel.has(i)?'sel':''} ${mine&&cur===i?'now':''}" ${mine?`data-i="${i}"`:''} ${mine&&tap?`onclick="playOne(${i})"`:''} style="font-family:p${p}">${c}</span>`}).join('')}</div>`}).join('')}
+ return `<div class="ml">${o.w.map(([k,c,end])=>{const [sn,vn]=k.split(':').map(Number),mine=sn==n,i=vn-1;return `<span class="mw ${mine?'v':''} ${mine&&sel&&sel.has(i)?'sel':''} ${mine&&cur===i?'now':''}" ${mine?`data-i="${i}"`:''} ${mine&&tap?`onclick="playOne(${i})"`:''}>${c}</span>`}).join('')}</div>`}).join('')}
 function mpHTML(s,cur,sel,tap,only){const ps=pgs(s,only);let h=`<div class="mpage"><div class="minner">${ps.map(p=>mpLines(p,cur,sel,s.n,tap)).join('')}</div></div>`;
  if(only==null&&isLong(s)){const k=st.pg-s.pg[0]+1,t=s.pg[1]-s.pg[0]+1;h+=`<div class="pager"><button onclick="goPg(-1)" ${st.pg<=s.pg[0]?'disabled':''}>→ السابقة</button><span>صفحة ${ar(st.pg)} <small>(${ar(k)} من ${ar(t)})</small></span><button onclick="goPg(1)" ${st.pg>=s.pg[1]?'disabled':''}>التالية ←</button></div>`}
  return h}
 function mushafPage(s,cur,sel,tap,only){return mpHTML(s,cur,sel,tap,only)}
-window.goPg=async d=>{const s=st.cur;st.pg=Math.max(s.pg[0],Math.min(s.pg[1],st.pg+d));await fontFor(st.pg);const w=$('#mpw');if(w)w.innerHTML=mpHTML(s,st.playing,st.sel,true)};
+function paintMp(w,html){if(!w)return;w.innerHTML=html;fitMp(w);if(document.fonts)document.fonts.ready.then(()=>fitMp(w))}
+window.goPg=async d=>{const s=st.cur;st.pg=Math.max(s.pg[0],Math.min(s.pg[1],st.pg+d));await fontFor(st.pg);paintMp($('#mpw'),mpHTML(s,st.playing,st.sel,true))};
 const HAS_AUD=n=>n==99||n==110;
 function dlPanel(s){if(s.noaudio)return `<div class="dlbox soft"><div class="dlr"><span class="dli">♡</span><div class="dlt"><b>الصوت قادم قريبًا بصوت الشيخ</b><small>الآن تقدر تقرأ السورة وتتابع الآيات وتكرّرها كما تحب</small></div></div></div>`;const d=S.get('dl'+s.n,0);
  return `<div class="dlbox" id="dlbox"><div class="dlr"><span class="dli">${d?'✔':'⬇'}</span><div class="dlt"><b>${d?'السورة محمّلة':'تحميل السورة بدون إنترنت'}</b><small id="dlsm">${d?'الصوت يعمل الآن بدون إنترنت':'اضغط لحفظ كل آيات السورة الصوتية على جهازك'}</small></div></div><div class="dlbar"><i id="dlfill" style="width:${d?100:0}%"></i></div>${d?'':`<button class="btn teal" id="dlbtn" onclick="dlSurah(${s.n})">تحميل السورة</button>`}</div>`}
@@ -162,7 +174,7 @@ function stopAll(){if(aud){aud.pause();aud=null}clearTimeout(timer);if(st.tick){
 const sleep=ms=>new Promise(r=>{timer=setTimeout(r,ms/(window.SPEED||1))});
 window.playOne=async i=>{stopAll();const s=st.cur;mark(i);await playAyah(s.n,i,s.ayat[i].split(' ').length);mark(-1)};
 async function mark(i){st.playing=i>=0?i:undefined;document.querySelectorAll('.mw.now').forEach(e=>e.classList.remove('now'));if(i<0)return;const c=st.cur,w=$('#mpw');
- if(w&&isLong(c)&&c.vp[i]&&c.vp[i]!=st.pg){st.pg=c.vp[i];await fontFor(st.pg);w.innerHTML=mpHTML(c,st.playing,st.sel,true)}
+ if(w&&isLong(c)&&c.vp[i]&&c.vp[i]!=st.pg){st.pg=c.vp[i];await fontFor(st.pg);paintMp(w,mpHTML(c,st.playing,st.sel,true))}
  const l=document.querySelectorAll(`.mw[data-i="${i}"]`);l.forEach(e=>e.classList.add('now'));if(l[0])l[0].scrollIntoView({block:'center',behavior:'smooth'})}
 window.start=async()=>{stopAll();const s=st.cur,idx=[...st.sel].sort((a,b)=>a-b);st.starting=true;
  if(st.mode=='both'&&S.get('auto',true)&&micOn())await openSense();else closeSense();
@@ -319,3 +331,6 @@ addEventListener('keydown',e=>{if(!lapOn())return;const t=e.target;if(t&&(t.tagN
  if(e.key==' '||e.key=='Enter'){const q=document.querySelector('.listen .pl.big');if(q){e.preventDefault();q.click();return}
   const p=document.querySelector('.runctl .btn.teal')||document.querySelector('.btn.teal')||document.querySelector('.btn');if(p&&h!='#/'){e.preventDefault();p.click()}}});
 applyLap();
+window.addEventListener('resize',()=>fitMp($('#mpw')));
+window.addEventListener('orientationchange',()=>setTimeout(()=>fitMp($('#mpw')),300));
+
