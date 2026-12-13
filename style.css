@@ -344,3 +344,30 @@ header.top.dk .pf{border-color:rgba(200,162,74,.55)}
 #app.hm .nav,#app.dk .nav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;z-index:30}
 
 body:has(#app.dk) #langbtn,body:has(#app.hm) #langbtn{background:rgba(255,255,255,.1);color:#F0DCA4;border:1px solid rgba(200,162,74,.4);box-shadow:none}
+
+/* v26: splash (start screen) in the Al-Hikma design */
+body:has(#app .sp){background:#0A1519}
+.sp{min-height:100vh;background:radial-gradient(70% 38% at 50% 26%,rgba(200,162,74,.20),transparent 62%),radial-gradient(80% 40% at 50% 108%,rgba(47,163,107,.16),transparent 65%),#0A1519;font-family:cairo,system-ui,sans-serif;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:0 20px 20px;box-sizing:border-box}
+.sp .sglow,.sp .sglow2{display:none}
+body:has(#app .sp) #langbtn{display:none}
+.sp .smid{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.sp .shd{display:flex;align-items:center;gap:10px;padding:16px 4px 10px;position:relative;z-index:2}
+.sp .smono{width:28px;height:28px;border-radius:9px;background:linear-gradient(160deg,#F0DCA4,#B58A33);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#20180A}
+.sp .st{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.45);font-weight:600}
+.sp .ssub{text-align:center;color:rgba(240,220,164,.85);font-size:11px;letter-spacing:3px;font-weight:600;margin-bottom:10px;position:relative;z-index:2}
+.sp .stitle{font-family:reem,system-ui,sans-serif;font-size:30px;line-height:1.45;text-align:center;color:#fff;margin:0 0 6px;font-weight:700;position:relative;z-index:2}
+.sp .sphoto{position:relative;margin:0 -4px;z-index:2}
+.sp .sphoto img{width:100%;aspect-ratio:1170/680;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(72% 62% at 50% 44%,#000 34%,rgba(0,0,0,.7) 62%,rgba(0,0,0,.12) 88%,transparent 100%);mask-image:radial-gradient(72% 62% at 50% 44%,#000 34%,rgba(0,0,0,.7) 62%,rgba(0,0,0,.12) 88%,transparent 100%)}
+.sp .snm{position:absolute;bottom:16px;right:22px;z-index:4;font-size:11px;color:#F0DCA4;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.sp .sfl{position:absolute;animation:sfl 6s ease-in-out infinite}
+@keyframes sfl{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-12px) rotate(6deg)}}
+.sp .sf1{top:30px;right:8px;width:22px;height:22px;animation-delay:.3s}
+.sp .sf2{top:64px;left:18px;width:20px;height:20px;animation-delay:1.2s}
+.sp .sf3{bottom:-40px;right:26px;width:22px;height:22px;animation-delay:.8s}
+.sp .sf4{bottom:-38px;left:30px;width:24px;height:24px;animation-delay:1.6s}
+.sp .sstart{margin:44px 4px 0;background:linear-gradient(170deg,#F7E8C0,#C8A24A 55%,#A87E2A);border-radius:16px;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px;color:#20180A;font-size:17px;font-weight:900;border:0;font-family:inherit;cursor:pointer;box-shadow:0 14px 30px rgba(200,162,74,.26);position:relative;z-index:2}
+.sp .sdot{width:26px;height:26px;border-radius:50%;background:rgba(32,24,10,.14);display:flex;align-items:center;justify-content:center;font-size:10px}
+.sp .snote{text-align:center;color:rgba(255,255,255,.72);font-size:12.5px;font-weight:700;margin:16px 6px 0;line-height:1.9;position:relative;z-index:2}
+.sp .snote span{font-weight:400;font-size:11.5px;color:rgba(255,255,255,.45)}
+.sp .scredit{text-align:center;color:rgba(255,255,255,.42);font-size:10.5px;margin-top:auto;padding-top:18px;position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.sp .sfl{animation:none}}
