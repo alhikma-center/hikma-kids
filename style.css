@@ -451,3 +451,8 @@ header.top + .hero{margin-top:42px!important}
 header.top + .sec{margin-top:42px!important}
 body:has(header.kid) #langbtn{top:66px!important;inset-inline-start:10px!important;inset-inline-end:auto!important}
 }
+
+/* v37: زر الرجوع مايتعارضش مع صورة الشيخ في الهيدر */
+header.top:has(.pf) .back{display:none!important}
+header.top .pf{top:6px!important;left:10px!important;width:52px!important;height:52px!important;border-radius:14px!important}
+header.top:has(.pf) h1{max-width:56%!important}
