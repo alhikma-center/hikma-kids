@@ -400,3 +400,9 @@ header.top .back{top:12px;right:12px;min-width:84px;min-height:40px;display:inli
 header.top .homeb{top:58px;right:12px;min-width:84px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
 header.top .back,header.top .homeb{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
 html[dir=ltr] header.top .back,html[dir=ltr] header.top .homeb{right:auto;left:12px}
+
+/* تباين واضح لأزرار التنقل + شبكة أزرار التكرار */
+header.top .back,header.top .homeb{color:#0B2B36!important;background:#fff!important;font-weight:800!important;opacity:1!important;border:0!important}
+#app.hm header.top .back,#app.hm header.top .homeb{background:#F0DCA4!important;color:#1A1206!important}
+.chips{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.chip{width:100%;text-align:center}
