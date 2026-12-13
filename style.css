@@ -436,3 +436,6 @@ header.top h1{font-size:20px!important}
 .sec{font-size:14px!important;font-weight:700!important;margin:12px 18px 0!important}
 .reppanel .rr{align-items:center!important}
 .reppanel .rr .chip{height:44px!important}
+
+/* v34: مجموعة التكرار (6 أزرار) شبكة 3×2 بأزرار 64px في النص */
+.chips:has(> .chip:nth-child(6)){display:grid!important;grid-template-columns:repeat(3,64px)!important;justify-content:center!important;gap:8px!important}
