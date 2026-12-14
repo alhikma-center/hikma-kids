@@ -522,3 +522,10 @@ header.top + .mpage,header.top + .hero,header.top + .sec,header.top + .runbox{ma
 #app:has(.praise){padding-bottom:0!important}
 .praise{padding-bottom:0!important}
 .praise>.nav{margin-top:4px!important;padding-bottom:14px!important}
+
+/* v50: شريط التنقل بعرض الشاشة على صفحة النجاح — وتقليل ارتفاع صفحة الإعدادات */
+.praise>.nav{align-self:stretch!important;width:100%!important}
+#app>.note{padding:6px 12px!important;font-size:13px!important}
+#app>.btn{padding:10px 14px!important;font-size:18px!important}
+.chips{margin:4px 14px!important;gap:4px!important}
+.sec{margin:6px 18px 0!important}
