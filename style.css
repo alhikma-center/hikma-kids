@@ -517,3 +517,8 @@ header.top + .mpage,header.top + .hero,header.top + .sec,header.top + .runbox{ma
 .praise .btn{margin:6px 14px!important;padding:12px!important;font-size:17px!important}
 .mw.sel{background:rgba(220,242,228,.55)!important}
 .mw.now{background:rgba(255,224,138,.5)!important;box-shadow:none!important;border-bottom:2px solid #d9a21c!important}
+
+/* v49: شاشة «أحسنت يا بطل» تملأ الشاشة بالكامل — من غير فراغ تحت شريط التنقل */
+#app:has(.praise){padding-bottom:0!important}
+.praise{padding-bottom:0!important}
+.praise>.nav{margin-top:4px!important;padding-bottom:14px!important}
