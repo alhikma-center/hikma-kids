@@ -499,3 +499,7 @@ header.top + .mpage,header.top + .hero,header.top + .sec,header.top + .runbox{ma
 /* v45: منطقة ضغط الآية تشمل سطرها كله + تلميح صغير */
 .mw.v{padding:12px 3px!important;margin:-12px -3px!important}
 .taphint{text-align:center;font-size:11.5px;color:#8a7a55;margin:4px 14px 0;font-weight:600}
+
+/* v47: إلغاء تمدد منطقة الضغط — كان بيعمل تراكب بين السطور ويغطي التظليل على الكلام */
+.mw.v{padding:0!important;margin:0!important}
+.mw{line-height:inherit}
