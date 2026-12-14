@@ -68,7 +68,7 @@ function turn(s,idx,i,rep,w){const fixed=(1200+w*350)*st.gapx,run=st.run;
  paintRun(s,idx,i,rep,'دورك الآن، رَدِّد',true);st.skip=false;
  return new Promise(res=>{const t0=performance.now();let spoke=false,voiced=0,last=0,sp0=0;const HOLD=(st.autoStop===false?1e9:2800),noSpeech=fixed*1.5+2500;
   const done=()=>{clearInterval(st.tick);st.tick=null;st.skip=false;res()};
-  st.tick=setInterval(()=>{if(run.stop||!st.sense){clearInterval(st.tick);st.tick=null;return}
+  st.tick=setInterval(()=>{if(run.stop||!st.sense){done();return}
    const now=performance.now(),el=now-t0,r=st.sense.rms();st.floor=Math.min(st.floor*1.0005+1e-6,r);const thr=Math.max(0.008,st.floor*2.2);
    const lv=document.getElementById('lvf');if(lv)lv.style.width=Math.min(100,r/thr*45)+'%';
    st.dbg={r:+r.toFixed(4),thr:+thr.toFixed(4),spoke,voiced,el:Math.round(el)};if(el<350)return;
@@ -121,7 +121,7 @@ function fitMp(w){if(!w)return;
  let sc=Math.max(0.5,Math.min(1.15,m.avail*0.99/m.need));
  set(+(base*sc).toFixed(2));
  for(let k=0;k<3;k++){const x=meas();if(x.need<=x.avail)break;sc=sc*x.avail*0.99/x.need;set(+(base*sc).toFixed(2))}
- document.title='DBG fs='+getComputedStyle(els[0]).fontSize+' need='+Math.round(need)+' avail='+Math.round(avail)+' sc='+sc.toFixed(3)+' doc='+document.documentElement.scrollWidth+'/'+window.innerWidth+' body='+document.body.clientWidth;}
+}
 function loadScript(src){if(LD[src])return LD[src];return LD[src]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=src+'?v=16';e.onload=ok;e.onerror=()=>{delete LD[src];no(new Error(src))};document.head.appendChild(e)})}
 async function ensure(n){const s=SURAHS.find(x=>x.n==n);if(!s||s.vp)return s;const ps=[];if(!s.ayat)ps.push(loadScript(`t${n}.js`));const k0=Math.floor((s.pg[0]-1)/20),k1=Math.floor((s.pg[1]-1)/20);for(let k=k0;k<=k1;k++)ps.push(loadScript(`m${k}.js`));
  await Promise.all(ps);if(!s.ayat)s.ayat=TX[n];s.vp={};for(let p=s.pg[0];p<=s.pg[1];p++)for(const o of MP[p]||[])if(o.w)for(const w of o.w){const [a,b]=w[0].split(':').map(Number);if(a==n&&!(b-1 in s.vp))s.vp[b-1]=p}return s}
@@ -179,10 +179,13 @@ R.setup=()=>{const idx=[...st.sel].sort((a,b)=>a-b);
 // ---- audio engine (placeholder timing until real recordings exist)
 let aud=null,timer=null;
 const AUDV=1,AUDVS={};function audSrc(sn,i){return `a${sn}-${i+1}.mp3?r=${AUDVS[sn]||AUDV}`}
-function playAyah(sn,i,words){return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res()}};
- if(SURAHS.find(x=>x.n==sn).noaudio){timer=setTimeout(fin,(1200+words*350)/(window.SPEED||1));return}
- const a=new Audio(audSrc(sn,i));aud=a;a.onended=fin;a.onerror=()=>{timer=setTimeout(fin,(1200+words*350)/(window.SPEED||1))};a.play().catch(()=>{timer=setTimeout(fin,(1200+words*350)/(window.SPEED||1))});
- a.onloadedmetadata=()=>{a.dataset.d=a.duration*1000}})}
+function playAyah(sn,i,words){return new Promise(res=>{let done=false,watch=null;const fin=()=>{if(!done){done=true;clearTimeout(watch);res()}};
+ const est=()=>(1200+words*350)/(window.SPEED||1),fail=()=>{timer=setTimeout(fin,est())};
+ if(SURAHS.find(x=>x.n==sn).noaudio){timer=setTimeout(fin,est());return}
+ const a=new Audio(audSrc(sn,i));aud=a;a.onended=fin;a.onerror=fail;
+ const arm=()=>{clearTimeout(watch);const d=(a.duration&&isFinite(a.duration)&&a.duration>0)?a.duration*1000+7000:Math.max(est()*3,12000);watch=setTimeout(fin,d)};
+ a.play().catch(()=>{setTimeout(()=>{a.play().catch(fail)},150)});
+ arm();a.onloadedmetadata=()=>{a.dataset.d=a.duration*1000;arm()}})}
 function stopAll(){if(aud){aud.pause();aud=null}clearTimeout(timer);if(st.tick){clearInterval(st.tick);st.tick=null}if(st.run)st.run.stop=true}
 const sleep=ms=>new Promise(r=>{timer=setTimeout(r,ms/(window.SPEED||1))});
 window.playOne=async i=>{stopAll();const s=st.cur;mark(i);await playAyah(s.n,i,s.ayat[i].split(' ').length);mark(-1)};
@@ -290,7 +293,7 @@ window.place=(x,el)=>{if(x==G.seq[G.pos]){G.pos++;paintOrder()}else{el.style.opa
 R.play=()=>{if(!G.k)location.hash='#/games'};
 R.splash=()=>{app.innerHTML=`<div class="sp"><div class="sglow"></div><div class="sglow2"></div><div class="shd"><div class="smono">ح</div><div class="st">مركز الحكمة</div></div><div class="smid"><svg class="sfl sf1" viewBox="0 0 24 24" fill="#F0DCA4"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg class="sfl sf2" viewBox="0 0 24 24" fill="#5ED3A6"><path d="M16.5 3a9.5 9.5 0 100 18 8 8 0 010-18z"/></svg><div class="ssub">حفظ وتلاوة</div><h1 class="stitle">المصحف المعلّم للأطفال</h1><div class="sphoto"><img src="portrait.jpg?v=17" alt="الشيخ محمد إبراهيم السكندري"><div class="snm">الشيخ محمد إبراهيم السكندري</div><svg class="sfl sf3" viewBox="0 0 24 24" fill="none" stroke="#C8A24A" stroke-width="1.6"><path d="M12 3v3M9 6h6l1 4H8zM9 10v7a3 3 0 006 0v-7M12 20v2"/></svg><svg class="sfl sf4" viewBox="0 0 24 24" fill="#F26B4F"><path d="M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg></div><button class="sstart" onclick="sessionStorage.setItem('splash','1');route()"><span class="sdot">▶</span> ابدأ</button><div class="snote">✔ السور التي فتحتَها من قبل تعمل بدون إنترنت<br><span>ويمكنك تحميل الصوت من داخل السورة عند توفره</span></div></div><div class="scredit">تطبيق تابع لمركز الحكمة وموقعه • © جميع الحقوق محفوظة</div></div>`};
 
-async function route(){stopAll();applyLap();maybeInstall();{const hh=location.hash||'#/';if(hh!='#/run'&&!st.starting)closeSense();if(hh!='#/run'&&hh!='#/listen')cancelRec()}if(!sessionStorage.getItem('splash')&&!qp.get('skip')&&!location.hash.startsWith('#/s'))return R.splash();const h=location.hash||'#/';if(!gender()&&!h.startsWith('#/praise'))return R.pick();
+async function route(){if((location.hash||'#/')!='#/run')stopAll();applyLap();maybeInstall();{const hh=location.hash||'#/';if(hh!='#/run'&&!st.starting)closeSense();if(hh!='#/run'&&hh!='#/listen')cancelRec()}if(!sessionStorage.getItem('splash')&&!qp.get('skip')&&!location.hash.startsWith('#/s'))return R.splash();const h=location.hash||'#/';if(!gender()&&!h.startsWith('#/praise'))return R.pick();
  const m=h.match(/^#\/s\/(\d+)/);if(m)return R.surah(m[1]);
  const mj=h.match(/^#\/j\/(\d+)/);if(mj)return R.juz(mj[1]);
  if(/^#\/(setup|run|praise|listen|games|garden|play|qdone|cert)/.test(h)){try{await Promise.all([ensure(S.get('gs',78)),st.cur&&ensure(st.cur.n)])}catch(e){}}
