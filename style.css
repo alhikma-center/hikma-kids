@@ -532,3 +532,6 @@ header.top + .mpage,header.top + .hero,header.top + .sec,header.top + .runbox{ma
 
 /* v51: شريط التنقل يلتصق بأسفل الشاشة — شيل الفراغ اللي كان تحته */
 #app:not(.hm):not(.dk){padding-bottom:0!important}
+
+/* v52: شريط التنقل معتم — مفيش كلام الصفحة بيبان من تحته */
+#app.hm .nav,#app.dk .nav{background:#0A1519!important}
