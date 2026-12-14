@@ -495,3 +495,7 @@ header.top + .mpage,header.top + .hero,header.top + .sec,header.top + .runbox{ma
 
 /* v44: أول بلوك بعد الهيدر ينزل تحت شارة اللغة (البلوك مش .mpage مباشرة) */
 #app > header.top + div{margin-top:58px!important}
+
+/* v45: منطقة ضغط الآية تشمل سطرها كله + تلميح صغير */
+.mw.v{padding:12px 3px!important;margin:-12px -3px!important}
+.taphint{text-align:center;font-size:11.5px;color:#8a7a55;margin:4px 14px 0;font-weight:600}

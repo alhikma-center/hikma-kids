@@ -132,7 +132,7 @@ R.surah=async n=>{n=+n;const s0=SURAHS.find(x=>x.n==n);st.cur=s0;
  if(st.pgFor!=n){st.pg=s.pg[0];st.pgFor=n;st.sel=new Set([0])}
  await Promise.all(pgs(s).map(fontFor));
  app.innerHTML=headD('سورة '+s.name,'اختر الآيات من الأعلى • ▶ للاستماع',1)+
- `<div id="mpw">${mpHTML(s,st.playing,st.sel,true)}</div>`+repPanel(s)+recPanel(s)+dlPanel(s)+
+ `<div id="mpw">${mpHTML(s,st.playing,st.sel,true)}</div><div class="taphint">اضغط على أي آية تسمعها لوحدها</div>`+repPanel(s)+recPanel(s)+dlPanel(s)+
  `<div style="flex:1"></div>`+nav('h');fitMp($('#mpw'));if(document.fonts)document.fonts.ready.then(()=>fitMp($('#mpw')))};
 function pgs(s,only){const [a,b]=s.pg;if(only!=null)return [s.vp[only]||a];if(b-a<3){const r=[];for(let p=a;p<=b;p++)r.push(p);return r}return [st.pg]}
 function isLong(s){return s.pg[1]-s.pg[0]>=3}
