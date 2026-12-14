@@ -503,3 +503,17 @@ header.top + .mpage,header.top + .hero,header.top + .sec,header.top + .runbox{ma
 /* v47: إلغاء تمدد منطقة الضغط — كان بيعمل تراكب بين السطور ويغطي التظليل على الكلام */
 .mw.v{padding:0!important;margin:0!important}
 .mw{line-height:inherit}
+
+/* v48: أزرار أصغر — شاشة نجاح من غير سكرول — تظليل خفيف */
+.chips{gap:6px!important;margin:6px 14px!important}
+.chip{min-width:52px!important;height:38px!important;min-height:38px!important;max-height:38px!important;font-size:14px!important;border-radius:11px!important;padding:0 10px!important;box-shadow:0 2px 0 #d9e6ef!important}
+.chips:has(> .chip:nth-child(6)){grid-template-columns:repeat(4,52px)!important;justify-content:center!important;gap:6px!important}
+.sec{font-size:13px!important;margin:9px 18px 0!important}
+.praise img{width:auto!important;max-height:26vh!important;max-width:70%!important;border-radius:26px!important;border-width:4px!important;box-shadow:0 4px 0 #ead3d9!important}
+.praise{padding-bottom:2px!important;gap:2px!important}
+.praise .star{font-size:34px!important;margin:0 2px!important}
+.praise h2{font-size:22px!important;margin:2px 0!important}
+.praise p{margin:2px 0!important;font-size:14px!important}
+.praise .btn{margin:6px 14px!important;padding:12px!important;font-size:17px!important}
+.mw.sel{background:rgba(220,242,228,.55)!important}
+.mw.now{background:rgba(255,224,138,.5)!important;box-shadow:none!important;border-bottom:2px solid #d9a21c!important}
