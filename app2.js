@@ -190,7 +190,7 @@ R.setup=()=>{const idx=[...st.sel].sort((a,b)=>a-b);
  <div style="flex:1"></div><button class="btn" onclick="start()">ابدأ الترديد ▶</button>`+nav('h')};
 // ---- audio engine (placeholder timing until real recordings exist)
 let aud=null,timer=null;
-const AUDV=1,AUDVS={};function audSrc(sn,i){return `a${sn}-${i+1}.mp3?r=${AUDVS[sn]||AUDV}`}
+const AUDV=1,AUDVS={};const AUDVF={78:10,79:9,80:9,81:8,83:6,84:10,85:8,86:7,87:9,88:8,89:9,90:7,91:9,92:7,93:7,94:8,95:7,96:8,97:7,98:9,99:9,100:9,101:7,102:7,103:7,104:7,105:8,106:7,107:8,108:7,109:7,110:7,111:7,112:7,113:8,114:8};Object.assign(AUDVS,AUDVF);function audSrc(sn,i){return `a${sn}-${i+1}.mp3?r=${AUDVS[sn]||AUDV}`}
 function playAyah(sn,i,words){return new Promise(res=>{let done=false,watch=null;const fin=()=>{if(!done){done=true;clearTimeout(watch);res()}};
  const est=()=>(1200+words*350)/(window.SPEED||1),fail=()=>{try{const b=document.querySelector('.runbox .bubble');if(b)b.textContent='تعذّر تحميل الصوت — جرّب تاني بعد التأكد من الإنترنت'}catch(_){}timer=setTimeout(fin,est())};
  if(SURAHS.find(x=>x.n==sn).noaudio){timer=setTimeout(fin,est());return}
