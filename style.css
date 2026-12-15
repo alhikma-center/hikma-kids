@@ -535,3 +535,26 @@ header.top + .mpage,header.top + .hero,header.top + .sec,header.top + .runbox{ma
 
 /* v52: شريط التنقل معتم — مفيش كلام الصفحة بيبان من تحته */
 #app.hm .nav,#app.dk .nav{background:#0A1519!important}
+
+.ssoon,.hsoon{display:flex;align-items:center;justify-content:center;gap:9px;margin:8px 0 2px;font-size:12.5px;font-weight:700;letter-spacing:.3px;color:#E7D3A3;opacity:.96;position:relative;z-index:2}
+.hsoon{margin:0 0 10px}
+.ssoon:before,.ssoon:after,.hsoon:before,.hsoon:after{content:"";width:22px;height:1px;background:rgba(200,162,74,.7)}
+
+/* v55: شاشة افتتاحية — الميم والقبة بتتحول لصورته، والصورة تستقر، وبعدها الاسم والعنوان */
+.sph{position:fixed;inset:0;background:#0A1519;overflow:hidden;font-family:cairo,system-ui,sans-serif;z-index:9999}
+.sphph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:31% 45%;opacity:0;will-change:transform,opacity}
+.sphveil{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(10,21,25,.78) 0%,rgba(10,21,25,.22) 24%,rgba(10,21,25,.04) 44%,rgba(10,21,25,.58) 68%,rgba(10,21,25,.95) 90%,#0A1519 100%)}
+.sphmk{position:absolute;left:50%;top:50%;width:330px;height:244px;margin:-122px 0 0 -165px;opacity:0;will-change:transform,opacity}
+.sphmk img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sphmk .m2{opacity:0}
+.sphtxt{position:absolute;left:0;right:0;bottom:8.5%;padding:0 26px;text-align:center}
+.sphctr{font-size:11.5px;letter-spacing:3px;color:rgba(240,220,164,.92);font-weight:600;opacity:0}
+.sphttl{font-family:reem,system-ui,sans-serif;font-size:31px;line-height:1.55;color:#fff;margin:8px 0 0;font-weight:700;text-shadow:0 6px 26px rgba(0,0,0,.6);opacity:0}
+.sphline{height:2px;width:0;margin:15px auto 0;background:linear-gradient(90deg,rgba(200,162,74,0),#C8A24A,rgba(200,162,74,0));border-radius:2px}
+.sphnm{font-size:12px;color:rgba(240,220,164,.95);font-weight:700;margin-top:13px;text-shadow:0 3px 12px rgba(0,0,0,.7);opacity:0}
+body:has(#app .sph) #langbtn{display:none}
+/* الأيقونة المعتمدة في الهيرو: القبة تتبدّل بالصورة وترجع */
+.mono.mk{position:relative;overflow:hidden;background:none!important;border-radius:9px}
+.mono.mk img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mono.mk img.d{opacity:0;animation:mksw 7s ease-in-out infinite}
+@keyframes mksw{0%,42%{opacity:0}50%,86%{opacity:1}100%{opacity:0}}

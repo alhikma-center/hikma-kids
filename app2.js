@@ -305,7 +305,25 @@ function paintOrder(){const A=SUR().ayat;
  G.sh.filter(x=>!G.seq.slice(0,G.pos).includes(x)).map(x=>`<div class="ay" style="justify-content:center;cursor:pointer" onclick="place(${x},this)"><div class="q" style="flex:none;font-size:20px">${noB(A[x])}</div></div>`).join('')+`<div class="note">${G.pos==G.seq.length?(gender()=='girl'?'أحسنتِ! الترتيب صحيح':'أحسنتَ! الترتيب صحيح'):'إن أخطأتَ تعود الآية مكانها، جرّب مرة أخرى'}</div><div style="flex:1"></div><div class="qfoot">${G.pos==G.seq.length?'<button class="btn teal" onclick="nextQ()">التالي</button>':''}<button class="btn white" onclick="charge();location.hash=\'#/games\'">خروج</button></div>`+nav('g')}
 window.place=(x,el)=>{if(x==G.seq[G.pos]){G.pos++;paintOrder()}else{el.style.opacity=.35;setTimeout(()=>el&&(el.style.opacity=1),600)}}
 R.play=()=>{if(!G.k)location.hash='#/games'};
-R.splash=()=>{app.innerHTML=`<div class="sp"><div class="sglow"></div><div class="sglow2"></div><div class="shd"><div class="smono">ح</div><div class="st">مركز الحكمة</div></div><div class="smid"><svg class="sfl sf1" viewBox="0 0 24 24" fill="#F0DCA4"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.9 5.9 20.4l1.5-6.8L2.2 9l6.9-.7z"/></svg><svg class="sfl sf2" viewBox="0 0 24 24" fill="#5ED3A6"><path d="M16.5 3a9.5 9.5 0 100 18 8 8 0 010-18z"/></svg><div class="ssub">حفظ وتلاوة</div><h1 class="stitle">المصحف المعلّم للأطفال</h1><div class="sphoto"><img src="portrait.jpg?v=17" alt="الشيخ محمد إبراهيم السكندري"><div class="snm">الشيخ محمد إبراهيم السكندري</div><svg class="sfl sf3" viewBox="0 0 24 24" fill="none" stroke="#C8A24A" stroke-width="1.6"><path d="M12 3v3M9 6h6l1 4H8zM9 10v7a3 3 0 006 0v-7M12 20v2"/></svg><svg class="sfl sf4" viewBox="0 0 24 24" fill="#F26B4F"><path d="M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg></div><button class="sstart" onclick="sessionStorage.setItem('splash','1');route()"><span class="sdot">▶</span> ابدأ</button><div class="snote">✔ السور التي فتحتَها من قبل تعمل بدون إنترنت<br><span>ويمكنك تحميل الصوت من داخل السورة عند توفره</span></div></div><div class="scredit">تطبيق تابع لمركز الحكمة وموقعه • © جميع الحقوق محفوظة</div></div>`};
+R.splash=()=>{clearTimeout(window.__spT);
+app.innerHTML=`<div class="sph"><img class="sphph" id="sphPh" src="portrait.jpg?v=18" alt=""><div class="sphveil" id="sphVeil"></div><div class="sphmk" id="sphMk"><img src="mark-dome.png?v=18" alt=""><img class="m2" id="sphMk2" src="mark-photo.png?v=18" alt=""></div><div class="sphtxt"><div class="sphctr" id="sphCtr">مركز الحكمة</div><h1 class="sphttl" id="sphTtl">المصحف المعلّم للأطفال</h1><div class="sphline" id="sphLine"></div><div class="sphnm" id="sphNm">الشيخ محمد إبراهيم السكندري</div></div></div>`;
+const S=(a,b,t)=>Math.max(0,Math.min(1,(t-a)/(b-a))),E=x=>x*x*(3-2*x);
+const ph=document.getElementById('sphPh'),mk=document.getElementById('sphMk'),mk2=document.getElementById('sphMk2'),vl=document.getElementById('sphVeil'),ct=document.getElementById('sphCtr'),tt=document.getElementById('sphTtl'),ln=document.getElementById('sphLine'),nm=document.getElementById('sphNm');
+const t0=performance.now();
+const step=()=>{if(!document.body.contains(ph))return;const t=(performance.now()-t0)/1000;
+ const sc=(0.9+0.1*E(S(0,0.53,t)))*(1+0.04*E(S(1.13,1.55,t)));
+ mk.style.opacity=(S(0,0.4,t)*(1-S(1.13,1.55,t))).toFixed(3); mk.style.transform='scale('+sc.toFixed(4)+')';
+ mk2.style.opacity=E(S(0.69,1.06,t)).toFixed(3);
+ ph.style.opacity=E(S(1.19,1.69,t)).toFixed(3);
+ ph.style.transform='scale('+(1.075-0.075*E(S(1.19,2.75,t))).toFixed(4)+')';
+ vl.style.opacity=E(S(1.25,1.78,t)).toFixed(3);
+ const c=S(1.58,2.05,t); ct.style.opacity=c.toFixed(3); ct.style.transform='translateY('+((1-E(c))*10).toFixed(2)+'px)';
+ const d=S(1.7,2.2,t); tt.style.opacity=d.toFixed(3); tt.style.transform='translateY('+((1-E(d))*15).toFixed(2)+'px)';
+ ln.style.width=(78*E(S(1.98,2.43,t))).toFixed(1)+'px';
+ const f=S(2.08,2.53,t); nm.style.opacity=f.toFixed(3); nm.style.transform='translateY('+((1-E(f))*10).toFixed(2)+'px)';
+ if(t<3.2)requestAnimationFrame(step);};
+requestAnimationFrame(step);
+window.__spT=setTimeout(()=>{if(document.querySelector('.sph')){sessionStorage.setItem('splash','1');route();}},2950);};
 
 async function route(){if((location.hash||'#/')!='#/run')stopAll();applyLap();maybeInstall();{const hh=location.hash||'#/';if(hh!='#/run'&&!st.starting)closeSense();if(hh!='#/run'&&hh!='#/listen')cancelRec()}if(!sessionStorage.getItem('splash')&&!qp.get('skip')&&!location.hash.startsWith('#/s'))return R.splash();const h=location.hash||'#/';if(!gender()&&!h.startsWith('#/praise'))return R.pick();
  const m=h.match(/^#\/s\/(\d+)/);if(m)return R.surah(m[1]);
@@ -378,8 +396,9 @@ R.home=()=>{const prog=S.get('prog',{});const tab=st.tab||'amma';
  else if(tab=='juz')body=`<div class="sec">اختر الجزء</div><div class="jgrid">${JUZ.map((_,k)=>`<button class="jt ${k==29?'amma':''}" onclick="location.hash='#/j/${k+1}'"><b>${ar(k+1)}</b><small>${k==29?'جزء عمّ':'الجزء '+JN[k]}</small></button>`).join('')}</div>`;
  else body=`<div class="sec">سور القرآن الكريم (١١٤)</div>`+SURAHS.map(x=>scard(x,prog)).join('');
  const hh=`<div class="hh"><div class="glow"></div><div class="glow2"></div>
-  <div class="hd"><div class="mono">ح</div><div class="t">مركز الحكمة</div><button class="menu" onclick="document.getElementById('hmtabs').scrollIntoView({behavior:'smooth'})">☰</button></div>
+  <div class="hd"><div class="mono mk"><img src="icon.png?v=18" alt=""><img class="d" src="icon-dome.png?v=18" alt=""></div><div class="t">مركز الحكمة</div><button class="menu" onclick="document.getElementById('hmtabs').scrollIntoView({behavior:'smooth'})">☰</button></div>
   <h1>المصحف المعلّم للأطفال</h1>
+  <div class="hsoon">ترقبوا النسخة الكاملة</div>
   <div class="hero"><img src="portrait.jpg?v=17" alt=""><div class="tag" onclick="document.getElementById('langbtn').click()">${(document.documentElement.lang=='en'?'عربي':'English')}</div><div class="nm">الشيخ محمد إبراهيم السكندري</div></div>
   <div class="glass" onclick="location.hash='#/s/${ls.n}'"><div class="pl"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
    <div class="tx"><b>أكمل من حيث وقفت</b><span>سورة ${ls.name} · الآية ${ar(done+1>ls.count?ls.count:done+1)}</span></div><div class="pc">${ar(pct)}٪</div></div>
