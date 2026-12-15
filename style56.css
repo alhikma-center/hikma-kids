@@ -1,0 +1,92 @@
+/* ===== v56: شاشة السورة الجديدة (الموك أب المعتمد ١٥/١٢) + الوضع الليلي/النهاري ===== */
+
+/* --- شريط الأدوات فوق المصحف --- */
+#app.sr{height:100vh!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+#app.sr.sr{padding-bottom:66px!important}
+#app.sr>header.top{flex:0 0 64px!important}
+#app.sr>header.top+div{margin-top:0!important}
+#app.sr header.top h1{max-width:48%!important}
+#app.sr .strip{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 14px 0;text-align:start}
+#app.sr .strip .hint{font-size:11.5px;color:#8a7a55;font-weight:600;flex:0 1 auto}
+#app.sr .ctrls{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+#app.sr .chipS{height:44px;border-radius:13px;background:#fff;color:#22343a;border:0;font-family:inherit;font-weight:800;font-size:13.5px;padding:0 12px;box-shadow:0 3px 0 #d9e6ef;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex:0 0 auto;cursor:pointer}
+#app.sr .chipS.on{background:var(--teal)!important;color:#fff!important;box-shadow:0 3px 0 #12656a!important}
+#app.sr .splitbtn{display:flex;flex:0 0 auto;height:44px;background:var(--teal);border-radius:13px;box-shadow:0 3px 0 #12656a;overflow:hidden}
+#app.sr .splitbtn button{border:0;background:transparent;color:#fff;font-family:inherit;font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 10px;cursor:pointer;white-space:nowrap}
+#app.sr .sb-div{width:1.5px;background:rgba(255,255,255,.42);margin:9px 0}
+#app.sr .sb-r{background:rgba(255,255,255,.12)!important;min-width:46px}
+#app.sr .sb-l.on{background:rgba(0,0,0,.2)!important}
+#app.sr .sb-r .dlp{font-style:normal;font-size:12px;font-weight:800}
+#app.sr .sb-r.done{background:rgba(255,255,255,.22)!important;color:#D9F7C6!important}
+#app.sr .soonlbl{font-size:11.5px;font-weight:700;color:#8a7a55}
+
+/* --- المصحف: المساحة الباقية، والسكرول جواه بس --- */
+#app.sr #mpw{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;display:block!important;-webkit-overflow-scrolling:touch}
+#app.sr #mpw .mpage{margin:8px 12px 10px!important}
+#app.sr #mpw .pager{position:sticky;bottom:0}
+
+/* --- كارت التكرار تحت + تسجيلاتي --- */
+#app.sr .reppanel{flex:0 0 auto!important;position:relative;margin:6px 14px 8px!important}
+.recmini{position:absolute;top:9px;inset-inline-end:11px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:#fff;opacity:.95;background:none;border:0;font-family:inherit;cursor:pointer;padding:2px}
+.recmini i{width:20px;height:20px;border-radius:50%;background:#E23B2E;display:inline-block;position:relative;box-shadow:0 0 0 3px rgba(226,59,46,.22)}
+.recmini i:after{content:"";position:absolute;inset:6px;background:#fff;border-radius:50%}
+.recmini.open{opacity:1;text-decoration:underline}
+.recbody{margin:6px 0 2px}
+.recbody .note{margin:4px 0;font-size:12px}
+
+/* --- زرار الليلي/النهاري --- */
+.themebtn{position:absolute;top:14px;left:64px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(200,162,74,.45);background:rgba(200,162,74,.16);color:#F0DCA4;display:flex;align-items:center;justify-content:center;padding:0;z-index:6;cursor:pointer}
+header.top .themebtn{top:50%!important;transform:translateY(-50%)!important;left:64px!important;right:auto!important}
+html[dir=ltr] header.top .themebtn{left:auto!important;right:64px!important}
+.hh .hd .themebtn.hb{position:static!important;transform:none!important;width:32px;height:32px;margin-inline-start:auto;margin-inline-end:4px;border-radius:50%}
+.hh .hd .themebtn.hb+.menu{margin-inline-start:0!important}
+
+/* --- شريط تنقل ثابت في الوضعين --- */
+#app.lt .nav{position:fixed!important;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;z-index:30}
+
+/* --- توست صغير بدون ما يزحزح الشاشة --- */
+#hktoast{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:99;background:rgba(18,30,36,.95);color:#fff;font-size:12.5px;font-weight:700;padding:9px 16px;border-radius:14px;opacity:0;transition:opacity .25s;pointer-events:none;max-width:82%;text-align:center;line-height:1.6}
+#hktoast.on{opacity:1}
+
+/* ================= الوضع النهاري ================= */
+html[data-theme=day] body{background:linear-gradient(#F7EACB 0,#FDF6E9 280px)!important}
+#app.lt{background:linear-gradient(#F7EACB 0,#FDF6E9 340px)!important;color:#22343a;min-height:100vh}
+#app.lt header.top{background:linear-gradient(#F4E4C1,#FBF2DE)!important;box-shadow:0 5px 0 #e6d3ac!important;border-bottom:1px solid #e6d3ac!important}
+#app.lt header.top h1{color:#4a3a1a!important}
+#app.lt header.top .back{color:#7a5a16!important}
+#app.lt .themebtn{border-color:rgba(122,90,22,.35)!important;background:rgba(255,255,255,.7)!important;color:#7a5a16!important}
+#app.lt .strip .hint{color:#7a6a45!important}
+#app.lt .chipS{background:#fff!important;color:#22343a!important;box-shadow:0 3px 0 #e2d6bf!important}
+#app.lt .chipS.on{background:var(--teal)!important;color:#fff!important;box-shadow:0 3px 0 #12656a!important}
+#app.lt .reppanel{background:#fff!important;border-color:var(--coral)!important;box-shadow:0 4px 0 #ecdcc8!important}
+#app.lt .reppanel .rh b{color:#22343a!important}
+#app.lt .reppanel .rh small,#app.lt .reppanel label{color:#7a6a45!important}
+#app.lt .reppanel select{background:#F8F2E4!important;color:#22343a!important;border-color:#e3d2ac!important}
+#app.lt .recmini{color:#8a2a1d!important}
+#app.lt .soonlbl{color:#8a7a55!important}
+#app.lt .nav{background:#fff!important;border-top:1px solid #eee!important;box-shadow:0 -3px 10px rgba(0,0,0,.05)!important}
+#app.lt .nav a{color:#6b7280!important}
+#app.lt .nav a.on{color:#B8860B!important}
+#app.lt .sec{color:#7a6a45!important}
+#app.lt .card{background:#fff!important;box-shadow:0 3px 0 #e2d6bf!important;border:0!important;color:#22343a}
+#app.lt .card .t b{color:#22343a!important}
+#app.lt .card .t small{color:#777!important}
+#app.lt .card .num{background:var(--sun)!important;color:#5a3b00!important}
+#app.lt .tabs .tb{background:#fff!important;color:#555!important;box-shadow:0 3px 0 #e2d6bf!important}
+#app.lt .tabs .tb.on{background:var(--coral)!important;color:#fff!important}
+/* الرئيسية في النهاري */
+#app.lt .hh h1{color:#4a3a1a!important}
+#app.lt .hh .hd .t{color:#8a7a55!important}
+#app.lt .hh .menu{color:#7a6a45!important}
+#app.lt .hh .glow,#app.lt .hh .glow2{display:none!important}
+#app.lt .hh .stats .s,#app.lt .hh .lst,#app.lt .hh .glass{background:#fff!important;border:1px solid #EBD9B4!important;backdrop-filter:none!important}
+#app.lt .hh .s b{color:#B8860B!important}
+#app.lt .hh .s span{color:#7a6a45!important}
+#app.lt .hh .lr .lt b{color:#22343a!important}
+#app.lt .hh .lr .lt span{color:#7a6a45!important}
+#app.lt .hh .lr+.lr{border-top:1px solid #F1E6CB!important}
+#app.lt .hh .glass .tx b{color:#22343a!important}
+#app.lt .hh .glass .tx span{color:#7a6a45!important}
+#app.lt .hh .glass .pc{color:#B8860B!important}
+#app.lt .hh .hero{border-color:#E2CE9E!important;box-shadow:0 12px 26px rgba(120,90,30,.18)!important}
+#app.lt .hh .soonlbl,#app.lt .hh .hsoon{color:#8a7a55!important}
