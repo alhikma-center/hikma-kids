@@ -192,9 +192,9 @@ R.setup=()=>{const idx=[...st.sel].sort((a,b)=>a-b);
 let aud=null,timer=null;
 const AUDV=1,AUDVS={};function audSrc(sn,i){return `a${sn}-${i+1}.mp3?r=${AUDVS[sn]||AUDV}`}
 function playAyah(sn,i,words){return new Promise(res=>{let done=false,watch=null;const fin=()=>{if(!done){done=true;clearTimeout(watch);res()}};
- const est=()=>(1200+words*350)/(window.SPEED||1),fail=()=>{timer=setTimeout(fin,est())};
+ const est=()=>(1200+words*350)/(window.SPEED||1),fail=()=>{try{const b=document.querySelector('.runbox .bubble');if(b)b.textContent='تعذّر تحميل الصوت — جرّب تاني بعد التأكد من الإنترنت'}catch(_){}timer=setTimeout(fin,est())};
  if(SURAHS.find(x=>x.n==sn).noaudio){timer=setTimeout(fin,est());return}
- const a=new Audio(audSrc(sn,i));aud=a;a.onended=fin;a.onerror=fail;
+ const a=new Audio(audSrc(sn,i));aud=a;a.onended=fin;let _rt=false;a.onerror=()=>{if(!_rt){_rt=true;try{a.src=audSrc(sn,i)+'&cb='+Date.now();a.play().catch(fail);arm()}catch(_){fail()}return}fail()};
  const arm=()=>{clearTimeout(watch);const d=(a.duration&&isFinite(a.duration)&&a.duration>0)?a.duration*1000+7000:Math.max(est()*3,12000);watch=setTimeout(fin,d)};
  a.play().catch(()=>{setTimeout(()=>{a.play().catch(fail)},150)});
  arm();a.onloadedmetadata=()=>{a.dataset.d=a.duration*1000;arm()}})}
@@ -337,7 +337,7 @@ if(qp.get('demo')=='quiz'){G.k='quiz';G.t0=Date.now();G.fix=5;G.n=1;location.has
 if(qp.get('demo')=='order'){G.k='order';G.t0=Date.now();location.hash='#/play';order();G.pos=1;G.sh=shuffle(G.seq);paintOrder()}
 if(qp.get('demo')){st.cur=SURAHS.find(x=>x.n==78);if(qp.get('demo')=='sel'){st.sel=new Set([0,1])}if(qp.get('demo')=='setup'){st.sel=new Set([0,1])}if(qp.get('demo')=='run'){st.sel=new Set([0,1]);st.count=5;setTimeout(()=>{start()},100)}}
 Promise.race([fetch('audio.json',{cache:'no-store'}).then(r=>r.json()),new Promise((_,no)=>setTimeout(no,2500))]).then(j=>{for(const [n,o] of Object.entries(j.s||{})){const x=SURAHS.find(y=>y.n==+n);if(x){delete x.noaudio;x.aud=true;AUDVS[+n]=o.v||1}}}).catch(()=>{}).then(()=>route());
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=22',{updateViaCache:'none'}).catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js?v=23',{updateViaCache:'none'}).catch(()=>{});
 if(qp.get('pre')){st.sel=new Set([0,1])}
 if(qp.get('run')){st.cur=SURAHS.find(x=>x.n==qp.get('run'));st.sel=new Set([0,1,2]);st.count=3;setTimeout(()=>start(),150)}
 
