@@ -214,12 +214,12 @@ window.start=async()=>{stopAll();const s=st.cur,idx=[...st.sel].sort((a,b)=>a-b)
    if(st.mode=='both'){await turn(s,idx,i,rep,w)}}}
  if(!run.stop){const p=S.get('prog',{});const o=p[s.n]||{stars:0,ayat:[]};o.stars=Math.min(3,o.stars+1);o.ayat=[...new Set([...o.ayat,...idx])];p[s.n]=o;S.set('prog',p);S.set('gs',s.n);
   const d=S.get('days',[]);const t=new Date().toISOString().slice(0,10);if(!d.includes(t))S.set('days',[...d,t]);
-  const gain=earn(20*idx.length);const sg=addStars(Math.min(idx.length,3));st.last={n:idx.length,rep:st.count,gain,stars:sg};location.hash='#/praise'}};
+  const gain=earn(20*idx.length);const ns=Math.min(idx.length,3);addStars(ns);st.last={n:idx.length,rep:st.count,gain,stars:ns};location.hash='#/praise'}};
 function micBanner(){if(st.sense)return '<div class="micb ok">🎤 الميكروفون شغال — رَدِّد بصوت واضح</div>';return '<div class="micb bad"><b>🎤 الميكروفون مش شغال</b><span>'+micHelp()+'</span><button onclick="retryMic()">جرّب الميكروفون تاني</button></div>'}
 window.retryMic=async()=>{await openSense();if(st._paint)paintRun(st._paint.s,st._paint.idx,st._paint.i,st._paint.rep,st._paint.msg,st._paint.auto)};
 function paintRun(s,idx,i,rep,msg,auto){st.lastAyah=i;st._paint={s,idx,i,rep,msg,auto};if(location.hash!='#/run')return;const tot=st.count*idx.length,done=(rep-1)*idx.length+idx.indexOf(i);
  app.innerHTML=head('الترديد',`المرة ${ar(rep)} من ${ar(st.count)}`)+`<div style="margin-top:8px;max-height:27vh;overflow:auto">${mpHTML(s,i,new Set(idx),false,i)}</div>
- <div class="runbox"><img class="mas" src="${gender()||'boy'}.jpg" alt=""><div class="bubble">${msg}</div></div><div class="bar"><div style="width:${done/tot*100}%"></div></div><div style="flex:1"></div>
+ <div class="runbox"><img class="mas" src="${gender()||'boy'}.jpg" alt=""><div class="bubble">${msg}</div></div><div class="bar"><div style="width:${done/tot*100}%"></div></div><div style="text-align:center;font-size:15px;font-weight:800;color:#1F8A5F;margin:10px 0 0">المرة ${ar(rep)} من ${ar(st.count)}</div><div style="flex:1"></div>
  ${auto?'<div class="lvbar"><i id="lvf"></i></div><div class="autot">نكمل تلقائيًا لما تسكت</div>':''}${auto&&msg.startsWith('دورك')?micBanner():''}<div class="runctl">${auto?'<button class="btn teal" onclick="st.skip=true">خلصت ✓</button>':''}${micOn()&&(msg.startsWith('دورك')||st.rec)?micBtn():''}</div><div style="flex:1"></div>${s.noaudio?'<div class="note">الصوت قادم قريبًا بصوت الشيخ</div>':''}${st.myrec?`<button class="btn teal" onclick="pauseRun();location.hash='#/listen'">استمع لنفسك</button>`:''}<button class="btn white" onclick="stopAll();goBack()">إيقاف</button>`+nav('h');const nw=document.querySelector('.mw.now');if(nw)nw.scrollIntoView({block:'nearest'})}
 R.run=()=>{if(!st.starting&&(!st.run||st.run.stop))location.hash='#/'};
 R.praise=()=>{const g=gender()||'boy',P=PRAISE[g],l=st.last||{n:2,rep:5};
