@@ -322,17 +322,26 @@ const step=()=>{if(!t0||!document.body.contains(ph))return;const t=(performance.
  ln.style.width=(78*E(S(1.98,2.43,t))).toFixed(1)+'px';
  const f=S(2.08,2.53,t); nm.style.opacity=f.toFixed(3); nm.style.transform='translateY('+((1-E(f))*10).toFixed(2)+'px)';
  if(t<3.2)requestAnimationFrame(step);};
-let spOn=false;const spGo=()=>{if(spOn)return;spOn=true;t0=performance.now();requestAnimationFrame(step);};
+let spOn=false,spT0=0,spDone=false,spAssets=false;
+const spGo=()=>{if(spOn)return;spOn=true;spT0=performance.now();t0=spT0;requestAnimationFrame(step);};
 let spN=0;const spOne=()=>{if(++spN>=3)spGo();};
 [ph,document.querySelector('#sphMk img'),mk2].forEach(im=>{if(!im)return spOne();if(im.complete&&im.naturalWidth)return spOne();im.addEventListener('load',spOne,{once:true});im.addEventListener('error',spOne,{once:true});});
 setTimeout(spGo,900);
-window.__spT=setTimeout(()=>{const sp=document.querySelector('.sph');if(!sp)return;
+try{let sc=0;['boy.jpg','girl.jpg'].forEach(u=>{const im=new Image();im.onload=im.onerror=()=>{if(++sc>=2)spAssets=true;};im.src=u;});}catch(e){spAssets=true;}
+const spReady=()=>{try{if(typeof SUR!=='function')return false}catch(e){return true}
+ try{if(document.fonts&&document.fonts.status!=='loaded')return false}catch(e){}
+ return spAssets;};
+const spFinish=()=>{if(spDone)return;spDone=true;const sp=document.querySelector('.sph');if(!sp)return;
  sessionStorage.setItem('splash','1');
  try{route();}catch(e){}
  try{if(sp.parentNode)sp.parentNode.removeChild(sp);document.body.appendChild(sp);
-  sp.style.transition='opacity .45s ease';requestAnimationFrame(()=>{sp.style.opacity='0';});
-  setTimeout(()=>{try{sp.parentNode&&sp.parentNode.removeChild(sp)}catch(e){}},700);}catch(e){}
-},3950);};
+  sp.style.transition='opacity .5s ease';requestAnimationFrame(()=>{sp.style.opacity='0';});
+  setTimeout(()=>{try{sp.parentNode&&sp.parentNode.removeChild(sp)}catch(e){}},750);}catch(e){}
+};
+const spCheck=()=>{if(spDone)return;const el=spOn?(performance.now()-spT0):0;
+ if(spOn&&((el>=3400&&spReady())||el>=7000))return spFinish();
+ window.__spT=setTimeout(spCheck,120);};
+window.__spT=setTimeout(spCheck,120);};
 
 async function route(){if((location.hash||'#/')!='#/run')stopAll();applyLap();maybeInstall();{const hh=location.hash||'#/';if(hh!='#/run'&&!st.starting)closeSense();if(hh!='#/run'&&hh!='#/listen')cancelRec()}if(!sessionStorage.getItem('splash')&&!qp.get('skip')&&!location.hash.startsWith('#/s'))return R.splash();const h=location.hash||'#/';if(!gender()&&!h.startsWith('#/praise'))return R.pick();
  const m=h.match(/^#\/s\/(\d+)/);if(m)return R.surah(m[1]);
