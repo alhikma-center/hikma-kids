@@ -5,7 +5,7 @@
  "dir": "rtl",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#FFF8E7",
+ "background_color": "#0A1519",
  "theme_color": "#1F8A8A",
  "icons": [
   {
@@ -13,6 +13,12 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
+  },
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ],
  "description": "المصحف المعلم للأطفال: تحفيظ القرآن بصوت الشيخ محمد إبراهيم السكندري، مع ترديد الآيات وتكرارها وألعاب من الآيات المحفوظة. بدون حساب وبدون إعلانات.",
