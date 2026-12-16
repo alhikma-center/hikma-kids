@@ -309,8 +309,8 @@ R.splash=()=>{clearTimeout(window.__spT);
 app.innerHTML=`<div class="sph"><img class="sphph" id="sphPh" src="portrait.jpg?v=18" alt=""><div class="sphveil" id="sphVeil"></div><div class="sphmk" id="sphMk"><img src="mark-dome.png?v=18" alt=""><img class="m2" id="sphMk2" src="mark-photo.png?v=18" alt=""></div><div class="sphtxt"><div class="sphctr" id="sphCtr">مركز الحكمة</div><h1 class="sphttl" id="sphTtl">المصحف المعلّم للأطفال</h1><div class="sphline" id="sphLine"></div><div class="sphnm" id="sphNm">الشيخ محمد إبراهيم السكندري</div></div></div>`;
 const S=(a,b,t)=>Math.max(0,Math.min(1,(t-a)/(b-a))),E=x=>x*x*(3-2*x);
 const ph=document.getElementById('sphPh'),mk=document.getElementById('sphMk'),mk2=document.getElementById('sphMk2'),vl=document.getElementById('sphVeil'),ct=document.getElementById('sphCtr'),tt=document.getElementById('sphTtl'),ln=document.getElementById('sphLine'),nm=document.getElementById('sphNm');
-const t0=performance.now();
-const step=()=>{if(!document.body.contains(ph))return;const t=(performance.now()-t0)/1000;
+let t0=0;
+const step=()=>{if(!t0||!document.body.contains(ph))return;const t=(performance.now()-t0)/1000;
  const sc=(0.9+0.1*E(S(0,0.53,t)))*(1+0.04*E(S(1.13,1.55,t)));
  mk.style.opacity=(S(0,0.4,t)*(1-S(1.13,1.55,t))).toFixed(3); mk.style.transform='scale('+sc.toFixed(4)+')';
  mk2.style.opacity=E(S(0.69,1.06,t)).toFixed(3);
@@ -322,8 +322,17 @@ const step=()=>{if(!document.body.contains(ph))return;const t=(performance.now()
  ln.style.width=(78*E(S(1.98,2.43,t))).toFixed(1)+'px';
  const f=S(2.08,2.53,t); nm.style.opacity=f.toFixed(3); nm.style.transform='translateY('+((1-E(f))*10).toFixed(2)+'px)';
  if(t<3.2)requestAnimationFrame(step);};
-requestAnimationFrame(step);
-window.__spT=setTimeout(()=>{if(document.querySelector('.sph')){sessionStorage.setItem('splash','1');route();}},2950);};
+let spOn=false;const spGo=()=>{if(spOn)return;spOn=true;t0=performance.now();requestAnimationFrame(step);};
+let spN=0;const spOne=()=>{if(++spN>=3)spGo();};
+[ph,document.querySelector('#sphMk img'),mk2].forEach(im=>{if(!im)return spOne();if(im.complete&&im.naturalWidth)return spOne();im.addEventListener('load',spOne,{once:true});im.addEventListener('error',spOne,{once:true});});
+setTimeout(spGo,900);
+window.__spT=setTimeout(()=>{const sp=document.querySelector('.sph');if(!sp)return;
+ sessionStorage.setItem('splash','1');
+ try{route();}catch(e){}
+ try{if(sp.parentNode)sp.parentNode.removeChild(sp);document.body.appendChild(sp);
+  sp.style.transition='opacity .45s ease';requestAnimationFrame(()=>{sp.style.opacity='0';});
+  setTimeout(()=>{try{sp.parentNode&&sp.parentNode.removeChild(sp)}catch(e){}},700);}catch(e){}
+},3950);};
 
 async function route(){if((location.hash||'#/')!='#/run')stopAll();applyLap();maybeInstall();{const hh=location.hash||'#/';if(hh!='#/run'&&!st.starting)closeSense();if(hh!='#/run'&&hh!='#/listen')cancelRec()}if(!sessionStorage.getItem('splash')&&!qp.get('skip')&&!location.hash.startsWith('#/s'))return R.splash();const h=location.hash||'#/';if(!gender()&&!h.startsWith('#/praise'))return R.pick();
  const m=h.match(/^#\/s\/(\d+)/);if(m)return R.surah(m[1]);
