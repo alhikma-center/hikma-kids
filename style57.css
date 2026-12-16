@@ -1,0 +1,78 @@
+/* ===== v57: مربعات بحجمها الوظيفي + تخطيط حقيقي للموبايل واللابتوب ===== */
+
+/* ---------- موبايل: صغّر الصناديق الكبيرة ---------- */
+@media (max-width:600px){
+ .hh{padding:0 12px!important}
+ .hh .hd{padding:10px 2px 6px!important}
+ .hh h1{font-size:19px!important;margin:0 0 4px!important;line-height:1.35!important}
+ .hh .hsoon{margin:0 0 8px!important;font-size:11px!important}
+ .hh .hero{aspect-ratio:auto!important;height:164px!important;border-radius:16px!important}
+ .hh .hero img{height:100%!important;object-fit:cover!important;object-position:50% 38%!important}
+ .hh .hero .nm{bottom:10px!important;right:10px!important;font-size:10px!important}
+ .hh .hero .tag{top:8px!important;left:8px!important;font-size:10px!important;padding:4px 9px!important}
+ .hh .glass{margin:-12px 8px 0!important;padding:8px 10px!important;border-radius:13px!important}
+ .hh .glass .tx b{font-size:12px!important}
+ .hh .glass .tx span{font-size:10px!important}
+ .hh .glass .pl{width:30px!important;height:30px!important;border-radius:9px!important}
+ .hh .stats{gap:6px!important;margin:8px 2px 0!important}
+ .hh .s{padding:6px 3px!important;border-radius:11px!important}
+ .hh .s b{font-size:14px!important}
+ .hh .s span{font-size:8.5px!important}
+ .hh .lst{margin:8px 2px 0!important}
+ .hh .lr{padding:9px 11px!important}
+ .hh .cta{margin:10px 2px 8px!important;padding:11px!important;font-size:14px!important;border-radius:14px!important}
+ .card{margin:7px 12px!important;padding:9px 12px!important;border-radius:16px!important}
+ .card .num{min-width:38px!important;height:38px!important;border-radius:11px!important;font-size:14px!important}
+ .card .t b{font-size:14.5px!important}
+ .card .t small{font-size:10.5px!important}
+ .sec{margin:9px 14px 0!important}
+ .tabs{margin:8px 12px 2px!important}
+ .tb{padding:8px 4px!important;font-size:13.5px!important;border-radius:13px!important}
+ .praise img{max-height:22vh!important}
+}
+
+/* ---------- لابتوب: تخطيط مختلف فعليًا ---------- */
+@media (min-width:1100px){
+ body{max-width:none!important}
+ #app,#app.hm,#app.dk,#app.lt{max-width:1180px!important;width:100%!important;margin:0 auto!important}
+
+ /* الرئيسية: شبكة عمودين + كروت السور في ٣ أعمدة */
+ #app.hm{display:block!important;padding:0 22px 84px!important;height:100vh!important;overflow-y:auto!important}
+ #app.hm>.card{display:inline-flex!important;width:calc(33.333% - 12px)!important;margin:5px!important;vertical-align:top!important}
+ #app.hm>div[style*="flex:1"]{display:none!important}
+ #app.hm>.sec{margin:8px 2px 0!important}
+ #app.hm>.tabs{margin:8px 0 2px!important}
+ #app.hm>.nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;max-width:1180px!important;margin:0 auto!important}
+
+ .hh{display:grid!important;grid-template-columns:360px minmax(0,1fr)!important;grid-auto-rows:min-content!important;gap:10px 20px!important;padding:0 2px!important;align-items:start!important}
+ .hh .hd{grid-column:1/-1!important;padding:10px 2px 2px!important}
+ .hh h1{grid-column:1/-1!important;font-size:23px!important;margin:0 0 2px!important;text-align:start!important;padding:0!important}
+ .hh .hsoon{grid-column:1/-1!important;justify-content:flex-start!important;margin:0 0 10px!important}
+ .hh .hsoon:before{display:none!important}
+ .hh .hero{grid-column:1!important;grid-row:4!important;height:210px!important;aspect-ratio:auto!important;border-radius:16px!important}
+ .hh .hero img{height:100%!important;object-fit:cover!important;object-position:50% 32%!important}
+ .hh .glass{grid-column:1!important;grid-row:5!important;margin:0!important}
+ .hh .stats{grid-column:2!important;grid-row:4!important;margin:0!important;gap:10px!important;align-self:start!important}
+ .hh .s{padding:12px 6px!important}
+ .hh .s b{font-size:19px!important}
+ .hh .s span{font-size:10px!important}
+ .hh .lst{grid-column:2!important;grid-row:4/6!important;margin:0!important;align-self:end!important}
+ .hh .cta{grid-column:1!important;grid-row:6!important;margin:0!important;align-self:start!important;height:auto!important;padding:14px!important;font-size:15px!important}
+
+ /* شاشة السورة: المصحف شمال والتحكم يمين */
+ #app.sr{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(320px,.9fr)!important;grid-template-rows:64px auto 1fr!important;gap:0 18px!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;overflow:hidden!important;padding:0 22px 74px!important}
+ #app.sr>header.top{grid-column:1/-1!important;grid-row:1!important}
+ #app.sr>.strip{grid-column:2!important;grid-row:2!important;margin:10px 0 0!important;align-self:start!important}
+ #app.sr>#mpw{grid-column:1!important;grid-row:2/4!important;height:auto!important;min-height:0!important;overflow-y:auto!important}
+ #app.sr>.reppanel{grid-column:2!important;grid-row:3!important;margin:10px 0 0!important;align-self:end!important;margin-bottom:6px!important}
+ #app.sr>.nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;max-width:1180px!important;margin:0 auto!important}
+ #app.sr .strip{flex-wrap:wrap!important;justify-content:flex-start!important}
+ #app.sr .ctrls{margin-inline-start:0!important}
+
+ /* شاشات تانية */
+ #app>.card{max-width:760px!important;margin:8px auto!important}
+ #app>.note{max-width:760px!important;margin:8px auto!important}
+ #app>.btn,#app>.chips,#app>.sec{max-width:760px!important;margin-left:auto!important;margin-right:auto!important}
+ .gate,.praise{max-width:560px!important;margin:0 auto!important}
+ #app>.nav{max-width:1180px!important;margin:0 auto!important}
+}
