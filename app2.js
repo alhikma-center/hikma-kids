@@ -307,6 +307,8 @@ window.place=(x,el)=>{if(x==G.seq[G.pos]){G.pos++;paintOrder()}else{el.style.opa
 R.play=()=>{if(!G.k)location.hash='#/games'};
 R.splash=()=>{clearTimeout(window.__spT);
 app.innerHTML=`<div class="sph"><img class="sphph" id="sphPh" src="portrait.jpg?v=18" alt=""><div class="sphveil" id="sphVeil"></div><div class="sphmk" id="sphMk"><img src="mark-dome.png?v=18" alt=""><img class="m2" id="sphMk2" src="mark-photo.png?v=18" alt=""></div><div class="sphtxt"><div class="sphctr" id="sphCtr">مركز الحكمة</div><h1 class="sphttl" id="sphTtl">المصحف المعلّم للأطفال</h1><div class="sphline" id="sphLine"></div><div class="sphnm" id="sphNm">الشيخ محمد إبراهيم السكندري</div></div></div>`;
+try{const bt=document.getElementById('boot');if(bt)bt.remove();}catch(e){}
+
 const S=(a,b,t)=>Math.max(0,Math.min(1,(t-a)/(b-a))),E=x=>x*x*(3-2*x);
 const ph=document.getElementById('sphPh'),mk=document.getElementById('sphMk'),mk2=document.getElementById('sphMk2'),vl=document.getElementById('sphVeil'),ct=document.getElementById('sphCtr'),tt=document.getElementById('sphTtl'),ln=document.getElementById('sphLine'),nm=document.getElementById('sphNm');
 let t0=0;
