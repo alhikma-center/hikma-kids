@@ -5,11 +5,35 @@ var L='ar';try{L=JSON.parse(localStorage.getItem('hk_lang'))||'ar'}catch(e){}
 var qp=new URLSearchParams(location.search);if(qp.get('lang')==='en'||qp.get('lang')==='ar'){L=qp.get('lang');try{localStorage.setItem('hk_lang',JSON.stringify(L))}catch(e){}}
 window.LANG=L;
 var de=document.documentElement;
-function setBtn(){var b=document.getElementById('langbtn');if(!b){b=document.createElement('button');b.id='langbtn';b.type='button';b.onclick=function(){try{localStorage.setItem('hk_lang',JSON.stringify(L=='en'?'ar':'en'))}catch(e){}location.reload()};document.body.appendChild(b)}
- b.textContent=L=='en'?'عربي':'English';b.setAttribute('aria-label',L=='en'?'التبديل إلى العربية':'Switch to English');b.lang=L=='en'?'ar':'en'}
+function setBtn(){var b=document.getElementById('langbtn');if(!b){b=document.createElement('button');b.id='langbtn';b.type='button';b.onclick=function(){try{window.hkSetLang(L=='en'?'ar':'en')}catch(e){}};document.body.appendChild(b)}
+ b.textContent=L=='en'?'عربي':'English';b.setAttribute('aria-label',L=='en'?'التبديل إلى العربية':'Switch to English');b.lang=L=='en'?'ar':'en';setTimeout(function(){try{if(window.hkFitTitle)window.hkFitTitle()}catch(e){}},80)}
 function ready(f){document.readyState=='loading'?document.addEventListener('DOMContentLoaded',f):f()}
-if(L!='en'){ready(setBtn);return}
-de.lang='en';de.dir='ltr';
+function placeBtn(){
+ try{
+  var b=document.getElementById('langbtn');if(!b){try{setBtn()}catch(e){}b=document.getElementById('langbtn')}if(!b)return;
+  var app=document.getElementById('app');if(!app)return;
+  var _h=location.hash||'';var onS=_h.indexOf('#/s/')===0||_h.indexOf('#/learn/')===0;
+  var hdTop=app.querySelector('.hh .hd');
+  if(hdTop&&hdTop.parentNode&&_h.indexOf('#/s/')!==0&&_h.indexOf('#/learn/')!==0){
+   if(b.parentNode!==hdTop)hdTop.appendChild(b);
+   b.classList.add('inhead');b.classList.add('intop');
+   return;
+  }
+  b.classList.remove('intop');
+  var hd=app.querySelector('header.top')||app.querySelector('header');
+  if(onS&&hd&&hd.parentNode){
+   var row=app.querySelector('.langrow');
+   if(!row){row=document.createElement('div');row.className='langrow';hd.parentNode.insertBefore(row,hd.nextSibling)}
+   if(b.parentNode!==row)row.appendChild(b);
+   b.classList.add('inhead');setTimeout(function(){try{if(window.hkFitTitle)window.hkFitTitle()}catch(e){}},90);
+  }else if(!onS&&b.classList.contains('inhead')){
+   b.classList.remove('inhead');try{document.body.appendChild(b)}catch(e){}
+   var r=app.querySelector('.langrow');if(r&&r.parentNode)r.parentNode.removeChild(r);
+  }
+ }catch(e){}
+}
+function applyDir(){try{de.lang=L=='en'?'en':'ar';de.dir=L=='en'?'ltr':'rtl'}catch(e){}}
+applyDir();
 var DIA=/[\u064B-\u0652\u0670\u0640\u06E1\u06D6-\u06ED]/g;
 var strip=function(s){return s.replace(DIA,'').replace(/\u00a0/g,' ')};
 var core=function(s){return strip(s).replace(/\s+/g,' ').trim().replace(/[.!…؟?:]+$/,'').trim()};
@@ -17,15 +41,16 @@ var EN=["Al-Fatihah","Al-Baqarah","Ali 'Imran","An-Nisa","Al-Ma'idah","Al-An'am"
 var SN={};(window.SURAHS||[]).forEach(function(s){SN[core(s.name)]=EN[s.n-1]});
 var JN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر','السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون','الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون','السابع والعشرون','الثامن والعشرون','التاسع والعشرون'];
 var JM={};JN.forEach(function(n,i){JM[core(n)]=i+1});
-function sur(n){n=core(n);return SN[n]||n}
-function fmt(t){return t.replace(/(\d+) د/,'$1 min').replace(/و ?(\d+) ث/,' $1 s').replace(/(\d+) ث/,'$1 s')}
+function norm2(t){return core(t).replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064a').replace(/\u0629/g,'\u0647').replace(/[\u064b-\u0652\u0670\u0640]/g,'')}
+var SN2={};Object.keys(SN).forEach(function(k){SN2[norm2(k)]=SN[k]});
+function sur(n){var k=core(n);if(SN[k])return SN[k];var k2=norm2(n);return SN2[k2]||n}
+function fmt(t){return t.replace(/(\d+)\s*دقيقة/g,'$1 min').replace(/(\d+)\s*دقائق/g,'$1 min').replace(/(\d+)\s*ثانية/g,'$1 s').replace(/(\d+)\s*ثواني/g,'$1 s').replace(/و\s*(\d+)\s*s/g,' $1 s')}
 var D={
-'المصحف المعلم للأطفال':'The Teaching Mushaf for Kids',
+'المصحف المرتل':'Al-Mushaf Al-Murattal',
 'للشيخ محمد إبراهيم السكندري':'By Sheikh Mohamed Ibrahim Al-Sakandary',
 'تطبيق تابع لمركز الحكمة وموقعه':'An app of Markaz Al-Hikma and its website',
 'تطبيق تابع لمركز الحكمة وموقعه • © جميع الحقوق محفوظة':'An app of Markaz Al-Hikma and its website • © All rights reserved',
 '© جميع الحقوق محفوظة لمركز الحكمة وموقعه':'© All rights reserved, Markaz Al-Hikma and its website.',
-'شكرًا لمجمع الملك فهد لطباعة المصحف الشريف (نص المصحف وخطوطه)':'Thanks to the King Fahd Glorious Quran Printing Complex for printing the Holy Mushaf (Quran text and fonts)',
 'يلا يا بطل، نحفظ سورة جديدة':"Let's go, champ! Let's learn a new surah!",
 'يلا يا بطلة، نحفظ سورة جديدة':"Let's go, champ! Let's learn a new surah!",
 'أحسنتَ يا بطل':'Well done, champ!','أحسنتِ يا بطلة':'Well done, champ!',
@@ -138,7 +163,7 @@ var D={
 var DK={};Object.keys(D).forEach(function(k){DK[core(k)]=D[k]});
 // the splash button and the "tryagain" phrase also appear in answers
 DK[core('حاول مرة أخرى')]='Try again';
-function digits(s){return s.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x660})}
+function digits(s){return s.replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-0x660}).replace(/\u066b/g,'.').replace(/\u066c/g,',')}
 var R=[
  [/^ما شاء الله، رددت الآيات (\d+) مرات$/,'Mashallah! You repeated the ayahs $1 times'],
  [/^تسمع: «?أحسنت يا بطل»?$/,'You will hear: \u201CWell done, champ!\u201D'],
@@ -177,19 +202,157 @@ R.unshift(
  [/^المحفوظ (\d+) من (\d+) مقطع( • (\d+) ميجا)?$/,function(m,a,b,c,d){return 'Saved '+a+' of '+b+' clips'+(d?' • '+d+' MB':'')}],
  [/^جارٍ التحميل: (\d+) من (\d+) • (\d+) ميجا$/,'Downloading: $1 of $2 • $3 MB']
 );
-function tr(t){var d=digits(t),c=core(d);if(!/[\u0600-\u06FF]/.test(d)){return d}
+
+/* ===== v2: تغطية الشاشات الجديدة ===== */
+var D2={
+'مركز الحكمة':'Markaz Al-Hikma',
+'الشيخ محمد إبراهيم السكندري':'Sheikh Mohamed Ibrahim Al-Sakandari',
+'جزء':'Juz','سورة':'Surah',
+'▶ ابدأ الحفظ':'▶ Start learning',
+'المصحف':'Mushaf','تعلّم':'Learn',
+'★ نجوم الحفظ: نجمة لكل مرة تتمّ فيها السورة كاملة (حتى 3 نجوم)':'★ Memorisation stars: one star each time you finish the whole surah (up to 3 stars)',
+'نص الصفحات:':'Page text:',
+'(رخصة MIT) • الخط:':'(MIT licence) • Font:',
+'(رخصة OFL)':'(OFL licence)',
+'نص الرخصة الكامل مضمّن داخل التطبيق في مجلد licenses':'The full licence text is bundled in the app, in the licenses folder',
+'كمّل من حيث وقفت':'Continue where you left off',
+'رجوع':'Back',
+'▶ استماع للسورة':'▶ Listen to the surah',
+'■ إيقاف الاستماع':'■ Stop listening',
+'الجزء الثلاثون':'Juz 30',
+'يسمع، يكرّر، يسجّل ويقارن':'Listen, repeat, record and compare','يسمع ويكرّر الآية آية آية':'Listen and repeat, ayah by ayah',
+'عدد التكرار لكل آية':'Repeats per ayah',
+'الآية السابقة':'Previous ayah','الآية اللي بعدها':'Next ayah',
+'▶ ابدأ':'▶ Start','■ إيقاف':'■ Stop',
+'● سجّل':'● Record','■ إيقاف التسجيل':'■ Stop recording',
+'● تسجيلاتي':'● My recordings','تسجيلاتي':'My recordings',
+'السرعة':'Speed','الصوت':'Volume',
+'مسح الكل':'Clear all','حذف':'Delete',
+'لسه مفيش تسجيلات — دوس «سجّل» وانت بتردّد وهتلاقيها هنا':'No recordings yet — tap “Record” while you repeat and they will appear here',
+'إيقاف تلقائي لما أسكت؟':'Auto-stop when I go quiet?',
+'نعم':'Yes','لأ':'No','خمس مرات':'Five times',
+'فهرس جزء عمّ':"Juz Amma index",
+'اضغط على اسم السورة تشغّلها كاملة • زر ⬇ يحمّلها للاستماع بدون إنترنت':'Tap a surah name to play it in full • the ⬇ button saves it for offline listening',
+'رحلة الكنز':'The treasure journey',
+'مفيش نقاط بتتخصم منك • مفيش مؤقّت • مفيش مقارنة بحد تاني':'No points are deducted • no timer • no comparison with anyone else',
+'المصادر والحقوق':'Sources and credits','التطبيق':'The app',
+'المصحف المرتل — مركز الحكمة':'Al-Mushaf Al-Murattal — Markaz Al-Hikma',
+'للشيخ محمد إبراهيم السكندري • تابع لمركز الحكمة وموقعه':'By Sheikh Mohamed Ibrahim Al-Sakandari • an app of Markaz Al-Hikma and its website',
+'التطبيق مجاني، بلا إعلانات، ويعمل بدون إنترنت بعد أول تحميل. لا نجمع أي بيانات.':'The app is free, has no ads, and works offline after the first download. We collect no data.',
+'© مركز الحكمة':'© Markaz Al-Hikma',
+'نص المصحف وتقسيم الصفحات':'Quran text and page layout',
+'DigitalKhatt — نص مصحف المدينة (604 صفحات)':'DigitalKhatt — Madinah mushaf text (604 pages)',
+'الرخصة: MIT • © 2020–present DigitalKhatt contributors':'Licence: MIT • © 2020–present DigitalKhatt contributors',
+'المصدر:':'Source:','نص الرخصة كامل داخل التطبيق:':'Full licence text inside the app:',
+'خط المصحف':'Mushaf font',
+'الرخصة: SIL Open Font License 1.1 • © 2020–2023 Amine Anane ومساهمو DigitalKhatt':'Licence: SIL Open Font License 1.1 • © 2020–2023 Amine Anane and DigitalKhatt contributors',
+'خطوط الواجهة':'Interface fonts',
+'الرخصة: SIL Open Font License 1.1 • من Google Fonts':'Licence: SIL Open Font License 1.1 • from Google Fonts',
+'تلاوة القرآن':'Quran recitation',
+'بصوت الشيخ محمد إبراهيم السكندري • © مركز الحكمة':'Recited by Sheikh Mohamed Ibrahim Al-Sakandari • © Markaz Al-Hikma',
+'حالة الصوت':'Audio status','باقي الأجزاء':'Other juz','صوتها لسه بيجهز':'audio still in progress','قريبًا':'Soon',
+'تنزيل المصحف كله':'Download the whole mushaf',
+'مساحة الأهل':"Parents' area",
+'للأهل فقط: اكتب ناتج الجمع لتدخل':"Parents only: type the answer to enter",
+'للأهل فقط • بدون حساب • بدون إعلانات':"Parents only • no account • no ads",
+'دخول':'Enter','رجوع للرئيسية':'Back to home',
+'الإجابة غير صحيحة، جرّب سؤال جديد':'Wrong answer, try a new question',
+'الجواب':'Answer',
+'متابعة بسيطة • بدون حساب • بدون إعلانات':'Simple follow-up • no account • no ads',
+'اليوم':'Today','نجوم اليوم':'Stars today','إجمالي النجوم':'Total stars','أيام الحفظ':'Memorisation days','تحديات الشهادة':'Certificate challenges',
+'آخر ٧ أيام':'Last 7 days','الشهادة':'Certificate','التقدّم':'Progress',
+'شهادة التقدير':'Certificate of achievement',
+'ابدأ بسورة وردّد آياتها لتظهر هنا':'Start with a surah and repeat its ayahs to see it here',
+'اختر الجزء':'Choose the juz','اختر السورة':'Choose the surah',
+'جزء عمّ • ابدأ من هنا':'Juz Amma • start here',
+'سور القرآن الكريم (١١٤)':'All surahs (114)',
+'سورة الفاتحة':'Al-Fatihah',
+'عن التطبيق':'About the app',
+'جارٍ التحميل…':'Loading…',
+'السورة محمّلة — بتعمل بدون إنترنت':'Surah saved — works offline',
+'تعذّر التحميل، تأكد من الإنترنت وحاول تاني':'Download failed, check your connection and try again',
+'تم تحميل السورة — تعمل بدون إنترنت':'Surah downloaded — works offline',
+'الصوت مش متاح للسورة دي':'Audio is not available for this surah',
+'تعذّر تشغيل الصوت — اتأكد من الإنترنت وحاول تاني':'Could not play the audio — check your connection and try again',
+'الميكروفون مش شغال':'Microphone is not working',
+'جرّب الميكروفون تاني':'Try the microphone again',
+'🎤 الميكروفون شغال — رَدِّد بصوت واضح':'🎤 Microphone is on — repeat in a clear voice',
+'اسمع تسجيلي':'Listen to my recording',
+'مستوى الصوت':'Volume level',
+'الوضع الليلي':'Night mode','الوضع النهاري':'Day mode',
+'الإعدادات':'Settings','البحث':'Search','التبديل إلى العربية':'Switch to Arabic',
+'نزّل صوت السورة للاستماع بدون إنترنت':'Download the surah audio for offline listening',
+'تحميل سورة ':'Download surah ',
+'متبقّي':'left','متنزّل':'saved','متنزّل بالكامل':'fully saved',
+'القراءة الليلية':'Night reading','خلفية سوداء ونص فاتح لصفحة المصحف':'Dark background with light text for the mushaf page',
+'شغال من النت':'working online','شغال من الجهاز':'working from the device',
+'قارن بين الشيخ وصوتك':"Compare the Sheikh's voice with yours",
+'الصوت قادم قريبًا بصوت الشيخ':'Audio is coming soon in the Sheikh\u2019s voice',
+'الصوت قادم':'Audio coming soon'
+};
+
+var D3={
+'اضبط القراءة على مزاجك':'Set up reading the way you like',
+'القراءة':'Reading','تنزيل الصوت':'Audio download','العرض':'Display',
+'مش متنزّل':'not saved','متنزّل':'saved','بينزل…':'downloading…','نزّل':'Download','كمّل':'Resume','امسح':'Remove',
+'بيانات الصفحة':'Page info','اسم السورة ورقم الصفحة والجزء تحت الصفحة':'Surah name, page number and juz under the page',
+'أثناء القراءة':'While reading','الإبقاء على الشاشة مفتوحة':'Keep the screen on','الشاشة ما تقفلش وانت بتقرأ':'The screen will not sleep while you read',
+'الإعدادات تتحفظ تلقائيًا وتفضل زي ما هي بعد ما تقفل التطبيق.':'Settings are saved automatically and stay as they are after you close the app.',
+'التنزيل متاح في تطبيق الموبايل':'Download is available in the mobile app',
+'سجّل':'Record','تسجيلي':'My recording','إعادة':'Repeat','وقفة':'Pause','تلاوة الشيخ':"Sheikh's recitation",
+'مدة الوقفة':'Pause length','تسجيل':'Recording',
+'62٫1 ميجا ·':'62.1 MB •'
+};
+Object.keys(D3).forEach(function(k){DK[core(k)]=D3[k]});
+R.unshift.apply(R,[
+ [/^(.+?) ميجا · (مش متنزل|مش متنزّل|متنزل|متنزّل|بينزل…)$/,function(m,a,b){return a+' MB • '+(DK[core(b)]||b)}],
+ [/^(.+?) ميجا للجزء كامل، أو سورة سورة من أيقونة الت(.+)$/,function(m,a){return tr(a)+' MB for the whole juz, or surah by surah from the download icon'}],
+ [/^(\d+)ث$/,'$1s'],
+ [/^([\d.]+) ميجا ·$/,'$1 MB •'],
+ [/^(\d+) شجرة من (\d+) • سورة (.+)$/,function(m,a,b,c){return a+' trees of '+b+' • Surah '+sur(c)}]
+]);
+Object.keys(D2).forEach(function(k){DK[core(k)]=D2[k]});
+R.unshift.apply(R,[
+ [/^سورة (\d+) (.+) • الآية (\d+)$/,function(m,n,a,v){return 'Surah '+n+' '+sur(a)+' • ayah '+v}],
+ [/^تعلم سورة (.+)$/,function(m,a){return 'Learn Surah '+sur(a)}],
+ [/^الآية (\d+) من (\d+)$/,'Ayah $1 of $2'],
+ [/^التكرار (\d+) من (\d+)$/,'Repetition $1 of $2'],
+ [/^▶ آية (\d+)$/,'▶ Ayah $1'],[/^✕ آية (\d+)$/,'✕ Ayah $1'],
+ [/^▶ اسمع تسجيلي \(آية (\d+)\)$/,'▶ Listen to my recording (ayah $1)'],
+ [/^اسمع تسجيلي \(آية (\d+)\)$/,'Listen to my recording (ayah $1)'],
+ [/^(\d+)٪$/,'$1%'],
+ [/^(\d+) من (\d+) تحديات$/,'$1 of $2 challenges'],
+ [/^رصيدك من وقت اللعب: (.+?) · كل آية تترددها تكسبك (.+?) لعب، بحد أقصى (.+?) في اليوم$/,function(m,a,b,c){return 'Your play balance: '+fmt(a)+' • every ayah you repeat earns you '+fmt(b)+' of play time, up to '+fmt(c)+' a day'}],
+ [/^رصيدك من وقت اللعب: (.+?) · كل آية تترددها تكسبك (.+)$/,function(m,a,b){return 'Your play balance: '+fmt(a)+' • every ayah you repeat earns you '+fmt(b)}],
+ [/^تنزيل المصحف كله · (.+?) ميجا$/,'Download the whole mushaf • $1 MB'],
+ [/^الجزء الثلاثون (.+?) ميجا · متنزّل$/,'Juz 30 $1 MB • saved'],
+ [/^الجزء الثلاثون (.+?) ميجا$/,'Juz 30 $1 MB'],
+ [/^تحميل سورة (.+)$/,function(m,a){return 'Download surah '+sur(a)}],
+ [/^سورة (.+) · الجزء (\d+)$/,function(m,a,b){return 'Surah '+sur(a)+' • juz '+b}]
+]);
+function tr(t){if(L!='en')return t;var d=digits(t),c=core(d);if(!/[\u0600-\u06FF]/.test(d)){return d}
  var lead=d.match(/^\s*/)[0],trail=d.match(/\s*$/)[0];
  if(DK[c]!==undefined)return lead+DK[c]+trail;
  for(var i=0;i<R.length;i++){if(R[i][0].test(c))return lead+c.replace(R[i][0],R[i][1])+trail}
+ if(d.indexOf(' · ')>-1){var ps=d.split(' · '),ch=false;var os=ps.map(function(x){var y=tr(x);if(y!==x)ch=true;return y});if(ch)return lead+os.join(' · ')+trail}
  return d}
-var SKIP='.q,.mpage,.ml,.mh,.mb,.mw,.mpn,.stars,svg';
-function walk(n){if(n.nodeType==3){var p=n.parentElement;if(p&&p.closest&&p.closest(SKIP))return;var o=n.nodeValue,x=tr(o);if(x!==o)n.nodeValue=x;return}
+var SKIP='.q,.mpage,.ml,.mh,.mb,.mw,.mpn,.stars,svg,.hkp,.tln,.thead,.tbasm,#mpw,.mpwr,.arname';
+function walk(n){if(L!='en')return;if(n.nodeType==3){var p=n.parentElement;if(p&&p.closest&&p.closest(SKIP))return;var o=n.nodeValue,x=tr(o);if(x!==o)n.nodeValue=x;return}
  if(n.nodeType!=1)return;if(n.closest&&n.closest(SKIP))return;
- if(n.tagName=='IMG'&&n.alt){var a=tr(n.alt);if(a!==n.alt)n.alt=a}
+ if(n.nodeType==1){['aria-label','placeholder','title','alt'].forEach(function(A){var v=n.getAttribute&&n.getAttribute(A);if(v){var t2=tr(v);if(t2!==v)n.setAttribute(A,t2)}})}
  if(n.tagName=='SCRIPT'||n.tagName=='STYLE')return;
  for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
 var ob=new MutationObserver(function(ms){ob.disconnect();try{ms.forEach(function(m){if(m.type=='characterData')walk(m.target);else m.addedNodes.forEach(walk)})}finally{ob.observe(document.body,{childList:true,subtree:true,characterData:true})}});
 var _al=window.alert;window.alert=function(m){_al.call(window,tr(String(m)))};
-document.title='The Teaching Mushaf for Kids';
-ready(function(){document.querySelectorAll('meta[name=description]').forEach(function(m){});setBtn();walk(document.body);ob.observe(document.body,{childList:true,subtree:true,characterData:true})});
+if(L=='en')document.title='The Teaching Mushaf for Kids';
+window.hkSetLang=function(l){
+ l=(l==='en')?'en':'ar';L=l;window.LANG=l;
+ try{localStorage.setItem('hk_lang',JSON.stringify(l))}catch(e){}
+ applyDir();try{setBtn()}catch(e){}
+ try{if(typeof route==='function')route()}catch(e){}
+ setTimeout(function(){try{walk(document.body);placeBtn();if(window.hkFitTitle)window.hkFitTitle()}catch(e){}},40);
+};
+ready(function(){document.querySelectorAll('meta[name=description]').forEach(function(m){});setBtn();try{placeBtn()}catch(e){};walk(document.body);ob.observe(document.body,{childList:true,subtree:true,characterData:true});
+ try{new MutationObserver(function(){clearTimeout(window.__pt);window.__pt=setTimeout(placeBtn,60)}).observe(document.getElementById('app'),{childList:true})}catch(e){}
+ window.addEventListener('hashchange',function(){setTimeout(placeBtn,80);setTimeout(function(){try{walk(document.body)}catch(e){}},120);setTimeout(function(){try{walk(document.body)}catch(e){}},450)});});
 })();
