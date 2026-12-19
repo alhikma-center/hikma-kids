@@ -155,7 +155,7 @@ window.hkReadMode=function(v){
   const k=HL; if(!k)return;
   const p=k.split(':'), sn=+p[0], an=+p[1], txt=ayahText(k);
   closeMenu();
-  if(a==='play'){playOne(sn,an);return}
+  if(a==='play'){tpPlayOne(sn,an);return}
   if(a==='copy'){try{navigator.clipboard.writeText(txt);toast('اتنقلت الآية')}catch(e){toast('مش قادر أنسخ')}return}
   if(a==='share'){
    if(navigator.share){navigator.share({text:txt}).catch(function(){})}
@@ -201,17 +201,17 @@ window.hkReadMode=function(v){
   }
   const a=Q[QI];
   markAyah(QSN,a); prog(QI,Q.length);
-  try{AUD=new Audio(audSrc(QSN,a-1))}catch(e){tpStop();return}
+  try{AUD=window.regAudio?window.regAudio(new Audio(audSrc(QSN,a-1))):new Audio(audSrc(QSN,a-1))}catch(e){tpStop();return}
   AUD.onended=function(){QI++;step()};
   AUD.ontimeupdate=function(){try{if(AUD&&AUD.duration)prog(QI+AUD.currentTime/AUD.duration,Q.length)}catch(_){}};
   AUD.onerror=function(){toast('الصوت مش متاح للصفحة دي');tpStop()};
   AUD.play().catch(function(){toast('مش قادر يشغّل الصوت');tpStop()});
  }
- function playOne(sn,a){
+ function tpPlayOne(sn,a){
   tpStop();STOP=false;QSN=sn;Q=[a];QI=0;LEFT=1;
   const b=document.getElementById('tprpl'); if(b)b.textContent='❚❚';
   markAyah(sn,a);
-  try{AUD=new Audio(audSrc(sn,a-1))}catch(e){tpStop();return}
+  try{AUD=window.regAudio?window.regAudio(new Audio(audSrc(sn,a-1))):new Audio(audSrc(sn,a-1))}catch(e){tpStop();return}
   AUD.onended=function(){QI++;step()};
   AUD.ontimeupdate=function(){try{if(AUD&&AUD.duration)prog(QI+AUD.currentTime/AUD.duration,Q.length)}catch(_){}};
   AUD.onerror=function(){toast('الصوت مش متاح');tpStop()};

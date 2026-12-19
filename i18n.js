@@ -44,7 +44,7 @@ var JM={};JN.forEach(function(n,i){JM[core(n)]=i+1});
 function norm2(t){return core(t).replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064a').replace(/\u0629/g,'\u0647').replace(/[\u064b-\u0652\u0670\u0640]/g,'')}
 var SN2={};Object.keys(SN).forEach(function(k){SN2[norm2(k)]=SN[k]});
 function sur(n){var k=core(n);if(SN[k])return SN[k];var k2=norm2(n);return SN2[k2]||n}
-function fmt(t){return t.replace(/(\d+)\s*دقيقة/g,'$1 min').replace(/(\d+)\s*دقائق/g,'$1 min').replace(/(\d+)\s*ثانية/g,'$1 s').replace(/(\d+)\s*ثواني/g,'$1 s').replace(/و\s*(\d+)\s*s/g,' $1 s')}
+function fmt(t){return t.replace(/(\d+)\s*دقيقة/g,'$1 min').replace(/(\d+)\s*دقائق/g,'$1 min').replace(/(\d+)\s*ثانية/g,'$1 s').replace(/(\d+)\s*ثواني/g,'$1 s').replace(/(\d+)\s*د(?=[\sو]|$)/g,'$1 min').replace(/(\d+)\s*ث(?=[\s•]|$)/g,'$1 s').replace(/\s*و\s*(?=\d+\s*(?:min|s))/g,' ').replace(/و\s*(\d+)\s*s/g,' $1 s')}
 var D={
 'المصحف المرتل':'Al-Mushaf Al-Murattal',
 'للشيخ محمد إبراهيم السكندري':'By Sheikh Mohamed Ibrahim Al-Sakandary',
@@ -330,6 +330,18 @@ R.unshift.apply(R,[
  [/^تحميل سورة (.+)$/,function(m,a){return 'Download surah '+sur(a)}],
  [/^سورة (.+) · الجزء (\d+)$/,function(m,a,b){return 'Surah '+sur(a)+' • juz '+b}]
 ]);
+var D4={'منزل':'Saved','استماع':'Listen','الأحد':'Sunday','الاثنين':'Monday','الثلاثاء':'Tuesday','الأربعاء':'Wednesday','الخميس':'Thursday','الجمعة':'Friday','السبت':'Saturday',
+'آخر 7 أيام':'Last 7 days','آخر ٧ أيام':'Last 7 days','عن التطبيق والمصادر':'About the app and sources','اسم المصدر ونوع الرخصة وروابطها':'Source name, licence type and links',
+'افتح الألعاب ←':'Games ←','🎮 روح للألعاب':'🎮 Go to the games','رجوع للسورة':'Back to the surah','رحلة الكنز':'Treasure journey'};
+Object.keys(D4).forEach(function(k){DK[core(k)]=D4[k]});
+R.unshift.apply(R,[
+ [/^★ رصيدك في رحلة الكنز: (.+)$/,function(m,a){return '★ Your treasure-journey balance: '+fmt(a)}],
+ [/^رصيدك (?!:)([0-9\u0660-\u0669].*)$/,function(m,a){return 'Balance: '+fmt(a)}],
+ [/^نجوم جديدة: ?(.+)$/,'New stars: $1'],
+ [/^(\d+) د و(\d+) ث$/,'$1 min $2 s'],
+ [/^(\d+) د$/,'$1 min'],
+ [/^(\d+) ث$/,'$1 s']
+]);
 function tr(t){if(L!='en')return t;var d=digits(t),c=core(d);if(!/[\u0600-\u06FF]/.test(d)){return d}
  var lead=d.match(/^\s*/)[0],trail=d.match(/\s*$/)[0];
  if(DK[c]!==undefined)return lead+DK[c]+trail;
@@ -350,6 +362,7 @@ window.hkSetLang=function(l){
  try{localStorage.setItem('hk_lang',JSON.stringify(l))}catch(e){}
  applyDir();try{setBtn()}catch(e){}
  try{if(typeof route==='function')route()}catch(e){}
+ try{window.__chRefresh&&window.__chRefresh()}catch(e){}
  setTimeout(function(){try{walk(document.body);placeBtn();if(window.hkFitTitle)window.hkFitTitle()}catch(e){}},40);
 };
 ready(function(){document.querySelectorAll('meta[name=description]').forEach(function(m){});setBtn();try{placeBtn()}catch(e){};walk(document.body);ob.observe(document.body,{childList:true,subtree:true,characterData:true});

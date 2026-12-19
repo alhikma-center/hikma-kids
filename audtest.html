@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>t</title><script>
+var a=new Audio('a78-1.mp3');
+a.onerror=function(){document.title='ERR code='+(a.error&&a.error.code)};
+a.onloadedmetadata=function(){document.title='OK dur='+a.duration};
+a.play().then(function(){document.title=(document.title==='t'?'PLAYING ':'')+document.title}).catch(function(e){document.title='PLAYFAIL '+e.name});
+setTimeout(function(){if(document.title==='t')document.title='pending readyState='+a.readyState+' net='+a.networkState},3000);
+</script>
