@@ -53,7 +53,7 @@
    try{a.pause()}catch(e){}
    try{a.playbackRate=rateNow();a.volume=volNow()}catch(e){}
    a.onloadedmetadata=function(){
-    try{if(startAt>0&&isFinite(a.duration)&&startAt<a.duration-0.6)a.currentTime=startAt}catch(e){}
+    try{if(startAt>0&&isFinite(a.duration)&&startAt<a.duration-0.1)a.currentTime=startAt}catch(e){}
     try{a.playbackRate=rateNow()}catch(e){}
     try{if(window.hkPos)window.hkPos.t=a.currentTime||0}catch(e){}
    };
