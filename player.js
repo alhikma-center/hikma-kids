@@ -24,6 +24,7 @@
  function stop(){
   tok++;
   var a=get();
+  try{if(a&&cur&&isFinite(a.currentTime)&&a.currentTime>0){localStorage.setItem('hk_pos',JSON.stringify({sn:cur.sn,i:cur.i,t:a.currentTime,ts:Date.now()}));if(window.hkPos){window.hkPos.sn=cur.sn;window.hkPos.i=cur.i;window.hkPos.t=a.currentTime}}}catch(e){}
   try{a.pause()}catch(e){}
   finish();
   cur=null;
@@ -36,6 +37,7 @@
   finish();
   clearWd();
   cur={sn:+sn,i:+i};
+  try{if(window.hkPos){window.hkPos.sn=+sn;window.hkPos.i=+i;window.hkPos.t=+(startAt||0)}}catch(e){}
   return new Promise(function(res){
    var done=false;
    fin=res;
@@ -53,6 +55,7 @@
    a.onloadedmetadata=function(){
     try{if(startAt>0&&isFinite(a.duration)&&startAt<a.duration-0.6)a.currentTime=startAt}catch(e){}
     try{a.playbackRate=rateNow()}catch(e){}
+    try{if(window.hkPos)window.hkPos.t=a.currentTime||0}catch(e){}
    };
    a.onplaying=function(){try{onStart&&onStart()}catch(e){};try{if(my===tok&&!done)armWd()}catch(e){}};
    a.onended=finOnce;
@@ -72,7 +75,7 @@
    };
    try{a.src=audSrc(sn,i)}catch(e){finOnce();return}
    function armWd(){clearWd();wd=setTimeout(function(){if(my===tok&&!done){try{window.__hkPush&&window.__hkPush('audio-timeout','a'+sn+'-'+(i+1))}catch(e){};finOnce()}},9000)}
-   try{a.ontimeupdate=function(){if(my===tok&&!done)armWd()}}catch(e){}
+   try{a.ontimeupdate=function(){if(my===tok&&!done){armWd();try{if(window.hkPos)window.hkPos.t=a.currentTime;var _n=Date.now();if(_n-(window.__hkPosW||0)>2000){window.__hkPosW=_n;try{localStorage.setItem('hk_pos',JSON.stringify({sn:+sn,i:+i,t:a.currentTime||0,ts:_n}))}catch(_){}}}catch(_){}}}}catch(e){}
    armWd();
    a.play().catch(function(){
     setTimeout(function(){if(my===tok&&!done)a.play().catch(finOnce)},220);
