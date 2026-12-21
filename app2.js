@@ -136,23 +136,25 @@ window.__hkBg=function(cmd){
    var _lp=false;try{if(window.learnState){var _L=learnState();_lp=!!(_L&&_L.on)}}catch(_){}
    try{if(_lp&&window.hkLearnPause)hkLearnPause()}catch(e){}
    window.__hkInterrupted=1;
-   try{st.listening=false}catch(e){}
-   try{if(window.__audFin)window.__audFin()}catch(e){}
-   try{window.__hkWasPlaying=(aud&&!aud.paused)?1:0}catch(e){};try{window.__hkResume={sn:(st.playSn||(st.cur&&st.cur.n)),i:(st.lastAyah!=null?st.lastAyah:0),t:(aud?aud.currentTime:0)}}catch(e){};try{if(aud){window.__hkSelfPause=1;aud.pause()}}catch(e){}
-   try{window.__audFin=null}catch(e){}
-   try{paintListen(false)}catch(e){}
-   if(!_lp){try{stopAll()}catch(e){}}
+   var _E=null;try{_E=(window.HKP&&HKP.element)||aud||null}catch(_){}
+   try{window.__hkWasPlaying=1}catch(e){}
+   try{window.__hkResumeEl=_E}catch(e){}
+   try{window.__hkResume={sn:(st.playSn||(st.cur&&st.cur.n)),i:(st.lastAyah!=null?st.lastAyah:0),t:(_E?_E.currentTime:0)}}catch(e){}
+   try{if(window.hkPos){hkPos.sn=+(st.playSn||(st.cur&&st.cur.n)||0);hkPos.i=+(st.lastAyah||0);hkPos.t=+(_E?_E.currentTime:0);localStorage.setItem('hk_pos',JSON.stringify({sn:hkPos.sn,i:hkPos.i,t:hkPos.t,ts:Date.now()}))}}catch(e){}
+   try{if(_E){window.__hkSelfPause=1;_E.pause()}}catch(e){}
+   if(_lp){try{paintListen(false)}catch(e){}}
+   /* 1.4.77: وقفة في المكان — مفيش stopAll ومفيش __audFin، فالحلقة تفضل على نفس الآية ومش بتقدّم */
   }catch(e){}
  };
  window.hkInterruptResume=function(){
   if(!window.__hkInterrupted)return;
   window.__hkInterrupted=0;
   try{
+   if(window.__hkWasPlaying!==1){window.__hkPush&&window.__hkPush('resume-skip','مفيش تشغيل قبل المقاطعة');return}
+   var A=null;try{A=(window.HKP&&HKP.element)||window.__hkResumeEl||null}catch(_){}
+   if(A&&A.paused&&A.src){A.play().catch(function(){});window.__hkPush&&window.__hkPush('resume-inplace','i='+(st.lastAyah!=null?st.lastAyah:'-')+' ct='+Math.round((A.currentTime||0)*10)/10);return}
    var _h=location.hash||'#/';
    if(!/^#\/(listen|run|s\/|learn\/)/.test(_h)){window.__hkPush&&window.__hkPush('resume-skip','خارج المشغّل '+_h);return}
-   if(window.__hkWasPlaying!==1){window.__hkPush&&window.__hkPush('resume-skip','مفيش تشغيل قبل المقاطعة');return}
-   var A=null;try{var L=window.__audAll||[];A=L[L.length-1]||null}catch(_){}
-   if(A&&A.paused&&A.src){A.play().catch(function(){});window.__hkPush&&window.__hkPush('resume-inplace','i='+(st.lastAyah!=null?st.lastAyah:'-')+' ct='+Math.round((A.currentTime||0)*10)/10);return}
   }catch(_){}
   try{
    var h=location.hash||'';

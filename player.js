@@ -74,7 +74,7 @@
     finOnce();
    };
    try{a.src=audSrc(sn,i)}catch(e){finOnce();return}
-   function armWd(){clearWd();wd=setTimeout(function(){if(my===tok&&!done){try{window.__hkPush&&window.__hkPush('audio-timeout','a'+sn+'-'+(i+1))}catch(e){};finOnce()}},9000)}
+   function armWd(){clearWd();wd=setTimeout(function(){if(my===tok&&!done){if(a.paused){armWd();return}try{window.__hkPush&&window.__hkPush('audio-timeout','a'+sn+'-'+(i+1))}catch(e){};finOnce()}},9000)}
    try{a.ontimeupdate=function(){if(my===tok&&!done){armWd();try{if(window.hkPos)window.hkPos.t=a.currentTime;var _n=Date.now();if(_n-(window.__hkPosW||0)>2000){window.__hkPosW=_n;try{localStorage.setItem('hk_pos',JSON.stringify({sn:+sn,i:+i,t:a.currentTime||0,ts:_n}))}catch(_){}}}catch(_){}}}}catch(e){}
    armWd();
    a.play().catch(function(){
