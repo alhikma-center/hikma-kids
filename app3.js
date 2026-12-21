@@ -205,12 +205,12 @@ window.listenAll=async()=>{
  const s=st.cur;if(!s||s.noaudio||!s.ayat)return;
  if(st.listening){window.__hkUserStop=1;window.__hkPush&&window.__hkPush('stop-btn','user');stopAll();return}
  try{if((window.__audAll||[]).some(function(x){return x&&!x.paused})){window.__hkUserStop=1;stopAll()}}catch(_){};st.listening=true;st.playSn=+s.n;window.__hkPlayedSn=+s.n;st.lastSurah=+s.n;paintListen(true);
- let rp=null;try{window.hkPosClear&&hkPosClear()}catch(e){}   /* 1.4.67: الاستماع يبدأ دايماً من أول السورة */
+ let rp=null;try{rp=(window.hkPosGet?hkPosGet(s.n):null)}catch(e){}   /* 1.4.68: الرجوع يكمّل من نفس الآية والثانية */
  try{
   if(s.full){await playFile(s.full)}
-  else{const myRun={stop:false};st.run=myRun;for(let i=0;i<s.ayat.length;i++){
+  else{const myRun={stop:false};st.run=myRun;for(let i=((rp&&rp.i>0&&rp.i<s.ayat.length)?rp.i:0);i<s.ayat.length;i++){
     if(myRun.stop||st.run!==myRun||!st.listening)break;
-    const off=0;
+    const off=(rp&&i===rp.i)?Math.max(0,+(rp.t||0)):0;
     try{st.lastAyah=i;window.hkPosSet2&&window.hkPosSet2(s.n,i,0)}catch(_){}
     await playAyah(s.n,i,s.ayat[i].split(' ').length,()=>mark(i),off);
     /* لو stopAll أنهى الآية مفيش انتقال: لا موضع ولا مسح لتعليم الآية ولا سطر next وهمي */

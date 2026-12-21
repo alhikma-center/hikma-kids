@@ -185,7 +185,8 @@
     if(!HK.listening||my!==tok)return;
     HK.i=i;HK.sn=+s.n;try{st.lastAyah=i;st.listening=true;st.playSn=+s.n}catch(e){}
     try{mark(i)}catch(e){};paint();
-    await playAyah(s.n,i,s.ayat[i].split(' ').length,function(){try{mark(i)}catch(e){}});
+    await playAyah(s.n,i,s.ayat[i].split(' ').length,function(){try{mark(i)}catch(e){}},(i===from?(HK.resumeT||0):0));
+    try{HK.resumeT=0}catch(e){}
     if(!HK.listening||my!==tok)return;
    }
    var nx=nextSurah(s.n);
@@ -270,7 +271,7 @@
   toggle:function(){
    if(HK.rep&&HK.rep.on){HK.stopRepeat();return}
    if(HK.listening){HK.stop()}
-   else{HK.i=0;try{window.hkPosClear&&hkPosClear()}catch(e){};loop()}
+   else{var _rp=null;try{var _c=curS();if(_c&&window.hkPosGet)_rp=hkPosGet(_c.n)}catch(e){};HK.i=(_rp&&_rp.i>0)?+_rp.i:0;HK.resumeT=(_rp?Math.max(0,+(_rp.t||0)):0);loop()}
   },
   stop:function(){
    tok++;HK.listening=false;rep.on=false;

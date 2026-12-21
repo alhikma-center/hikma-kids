@@ -102,11 +102,13 @@ window.hkPosSave=function(){try{
  if(sn!=null)hkPos.sn=sn;
  if(i!=null&&i>=0)hkPos.i=i;
  if(aud&&isFinite(aud.currentTime))hkPos.t=aud.currentTime;
+ try{if(hkPos.sn!=null)S.set('pos',{sn:+hkPos.sn,i:+hkPos.i||0,t:+(hkPos.t||0),ts:Date.now()})}catch(_){}
 }catch(e){}};
-window.hkPosClear=function(){try{hkPos.sn=null;hkPos.i=0;hkPos.t=0}catch(e){}};
+window.hkPosClear=function(){try{hkPos.sn=null;hkPos.i=0;hkPos.t=0;try{S.set('pos',null)}catch(_){}}catch(e){}};
+window.hkPosRestore=function(){try{var p=S.get('pos',null);if(p&&p.sn&&(Date.now()-(p.ts||0))<86400000){hkPos.sn=+p.sn;hkPos.i=+p.i||0;hkPos.t=+p.t||0;hkPos.sess=window.__hkSessionId;return true}}catch(_){}return false};
 window.hkPosSet2=function(sn,i,t){try{hkPos.sn=+sn;hkPos.i=+i;hkPos.t=t||0;hkPos.sess=window.__hkSessionId;window.hkPosSave&&hkPosSave()}catch(e){}};
-window.hkPosGet=function(sn){try{if(hkPos.sess&&hkPos.sess!==window.__hkSessionId)return null;return (hkPos.sn==+sn&&(hkPos.i>0||hkPos.t>0.05))?{i:hkPos.i,t:hkPos.t}:null}catch(e){return null}};
-window.hkPosTick=function(){try{clearInterval(window.__hkTick)}catch(e){};window.__hkTick=setInterval(function(){try{if(aud&&!aud.paused&&isFinite(aud.currentTime)){hkPos.t=aud.currentTime}}catch(e){}},400)};
+window.hkPosGet=function(sn){try{if(hkPos.sn==null&&!window.__hkPosLoaded){window.__hkPosLoaded=1;try{window.hkPosRestore&&hkPosRestore()}catch(_){}}if(hkPos.sess&&hkPos.sess!==window.__hkSessionId)return null;return (hkPos.sn==+sn&&(hkPos.i>0||hkPos.t>0.05))?{i:hkPos.i,t:hkPos.t}:null}catch(e){return null}};
+window.hkPosTick=function(){try{clearInterval(window.__hkTick)}catch(e){};var _lp=0;window.__hkTick=setInterval(function(){try{if(aud&&!aud.paused&&isFinite(aud.currentTime)){hkPos.t=aud.currentTime;var _n=Date.now();if(_n-_lp>2000){_lp=_n;try{if(hkPos.sn!=null)S.set('pos',{sn:+hkPos.sn,i:+hkPos.i||0,t:+(hkPos.t||0),ts:_n})}catch(_){}}}}catch(e){}},400)};
 
 /* ---- تشغيل في الخلفية (نسخة الأندرويد فقط) ---- */
 window.__hkBgOn=false;
